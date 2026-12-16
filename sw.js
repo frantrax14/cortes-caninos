@@ -1,0 +1,24 @@
+// Guarda la ficha completa en el teléfono para que funcione sin internet.
+// Archivo generado por build-sw.py: no editar a mano.
+const VERSION = 'cortes-11327f863a';
+const FILES = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/fonts.css', 'fonts/fredoka-latin-ext.woff2', 'fonts/fredoka-latin.woff2', 'fonts/inter-latin-ext.woff2', 'fonts/inter-latin.woff2', 'img/s-antes.jpg', 'img/s-barba.jpg', 'img/s-cabeza.jpg', 'img/s-cejas.jpg', 'img/s-cepillado.jpg', 'img/s-cola.jpg', 'img/s-cuello.jpg', 'img/s-faldon.jpg', 'img/s-higiene.jpg', 'img/s-lomo.jpg', 'img/s-muslos.jpg', 'img/s-oidos.jpg', 'img/s-orejas.jpg', 'img/s-patas.jpg', 'img/s-pies.jpg', 'img/s-secado.jpg', 'img/s-unas.jpg', 'img/schnauzer-final.jpg'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(['./', ...FILES])).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.mode === 'navigate') {
+    e.respondWith(caches.match('index.html').then(c => c || fetch(r)));
+    return;
+  }
+  e.respondWith(caches.match(r, {ignoreSearch: true}).then(c => c || fetch(r)));
+});
