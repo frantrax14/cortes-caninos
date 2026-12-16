@@ -136,7 +136,7 @@ footer{padding:20px 0 40px;color:var(--soft);font-size:13px}
 </head>
 <body>
 <main id="app"></main>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="bar"><span>Desliza para mover la foto</span><button id="lbx">Cerrar ✕</button></div><div class="pan" id="lbp"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="bar"><span>Desliza para mover la foto</span><button id="lbx">Cerrar foto ✕</button></div><div class="pan" id="lbp"></div></div>
 <script>
 {
 const SRC={
@@ -367,10 +367,14 @@ function schnauzer(x){
 }
 
 const lb=document.getElementById('lb'),lbp=document.getElementById('lbp');
-function openLb(k){lbp.innerHTML=figure(k,true)+`<div style="flex:none;width:16px"></div>`;lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
-function closeLb(){lb.classList.remove('open');lbp.innerHTML='';document.body.style.overflow=''}
-document.getElementById('lbx').addEventListener('click',closeLb);
-addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+// Al ampliar una foto se añade un paso al historial: el botón «atrás» del teléfono cierra la foto y no sale de la ficha.
+let lbFrom=null;
+function openLb(k){if(lb.classList.contains('open'))return;lbFrom=document.activeElement;lbp.innerHTML=figure(k,true)+`<div style="flex:none;width:16px"></div>`;lb.classList.add('open');document.body.style.overflow='hidden';history.pushState({lb:1},'');document.getElementById('lbx').focus()}
+function closeLb(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lbp.innerHTML='';document.body.style.overflow='';if(lbFrom&&lbFrom.focus)lbFrom.focus({preventScroll:true});lbFrom=null}
+function shutLb(){if(!lb.classList.contains('open'))return;history.state&&history.state.lb?history.back():closeLb()}
+addEventListener('popstate',closeLb);
+document.getElementById('lbx').addEventListener('click',shutLb);
+addEventListener('keydown',e=>{if(e.key==='Escape')shutLb()});
 app.addEventListener('click',e=>{const f=e.target.closest('.fig');if(f)openLb(f.dataset.fig)});
 app.addEventListener('keydown',e=>{const f=e.target.closest('.fig');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(f.dataset.fig)}});
 
