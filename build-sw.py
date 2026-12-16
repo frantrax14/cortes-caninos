@@ -9,8 +9,8 @@ import os
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-         'apple-touch-icon.png', 'fonts/fonts.css']
+files = ['index.html', 'app.webmanifest', 'bichon-192.png', 'bichon-512.png',
+         'bichon-180.png', 'fonts/fonts.css']
 files += ['fonts/' + f for f in sorted(os.listdir('fonts')) if f.endswith('.woff2')]
 files += ['img/' + f for f in sorted(os.listdir('img')) if f.endswith('.jpg')]
 
@@ -22,11 +22,12 @@ version = 'cortes-' + h.hexdigest()[:10]
 
 sw = """// Guarda la ficha completa en el teléfono para que funcione sin internet.
 // Archivo generado por build-sw.py: no editar a mano.
+// cache:'reload' evita guardar copias viejas que el navegador tenga de hace unos minutos.
 const VERSION = '%s';
 const FILES = %r;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(['./', ...FILES])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(['./', ...FILES].map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
