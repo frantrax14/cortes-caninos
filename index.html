@@ -214,13 +214,13 @@ const FIG={
 };
 
 const steps=[
- {t:'Cepillado y desenredado',fig:'cepillado',do:[`Cepilla y quita nudos y pelo muerto <b>antes</b> de bañar: un manto con nudos no se lava nunca ${ref('ag')}`,`Carda para el cuerpo y peine fino para patas y barba ${ref('vb')}`],spec:['Carda','Peine fino']},
- {t:'Baño y secado',fig:'secado',do:[`Baño y secado completo con secador: el pelo limpio y seco se corta mejor ${ref('vb')}`,`Seca bien también las orejas: la humedad que queda tras el baño puede dar problemas de oídos ${ref('akc')}`],spec:['Secador']},
  {t:'Uñas y almohadillas',fig:'unas',do:[`Si las uñas suenan al pisar el suelo, están demasiado largas ${ref('akc')}`,`Corta solo la parte que sobresale por delante de la vena (la parte viva de la uña) ${ref('akc')}`,`Almohadillas: cuchilla #15 ${ref('andis')}, o tijera entre almohadillas y alrededor de las uñas ${ref('ag')}`],spec:['Cortaúñas','Cuchilla #15 o tijera']},
  {t:'Limpieza de oídos',fig:'oidos',do:[`Limpia solo la parte visible del oído, con un paño húmedo o un algodón ligeramente humedecido ${ref('akc')}`,`Nunca introduzcas nada hacia dentro del conducto auditivo ${ref('akc')}`],spec:['Algodón']},
+ {t:'Zona higiénica',fig:'higiene',do:[`Deja corto el pelo de la zona genital por higiene ${ref('vb')}`,`Cuchilla #10 para la zona higiénica ${ref('andis')}`,`No vacíes las glándulas anales si no tienes formación veterinaria para hacerlo ${ref('akc')}`],spec:['Cuchilla #10']},
+ {t:'Cepillado y desenredado',fig:'cepillado',do:[`Cepilla y quita nudos y pelo muerto <b>antes</b> de bañar: un manto con nudos no se lava nunca ${ref('ag')}`,`Carda para el cuerpo y peine fino para patas y barba ${ref('vb')}`],spec:['Carda','Peine fino']},
+ {t:'Baño y secado',fig:'secado',do:[`Baño y secado completo con secador: el pelo limpio y seco se corta mejor ${ref('vb')}`,`Seca bien también las orejas: la humedad que queda tras el baño puede dar problemas de oídos ${ref('akc')}`],spec:['Secador']},
  {t:'Lomo y costados',fig:'lomo',do:[`Cuchilla #10 <b>a favor del pelo</b> en el lomo y el patrón ${ref('g2g')}`,`Recorrido: desde la base del cráneo, por el lomo hasta la cola; después, hacia abajo por los costados ${ref('ag')}`,`Si el cliente lo quiere más largo: #7F ${ref('gb')}, o de #7FC a #5FC ${ref('andis')}`,`Toca la cuchilla a menudo para comprobar que no se calienta ${ref('l2g')}`],spec:['Cuchilla #10 (o #7F–#5F)','A favor del pelo']},
  {t:'Muslos, zona trasera y unión con el vientre',fig:'muslos',do:[`Sigue el mismo patrón por el muslo y por detrás de las patas traseras; en mascotas esta zona se deja muy corta por higiene ${ref('g2g')}`,`Para fundir con el pelo de debajo del cuerpo: tensa la piel de un lado y guía la cuchilla con un ligero ángulo ${ref('g2g')}`],spec:['Misma cuchilla del cuerpo','Piel tensa']},
- {t:'Zona higiénica',fig:'higiene',do:[`Deja corto el pelo de la zona genital por higiene ${ref('vb')}`,`Cuchilla #10 para la zona higiénica ${ref('andis')}`,`No vacíes las glándulas anales si no tienes formación veterinaria para hacerlo ${ref('akc')}`],spec:['Cuchilla #10']},
  {t:'Cola',fig:'cola',do:[`Opción 1: toda la cola a una misma longitud corta, a favor del pelo ${ref('ag')}`,`Opción 2: solo la parte de arriba a máquina y algo más larga por debajo, rematada con tijera de entresacar ${ref('ag')}`,`Forma natural según el estándar: de sable o de hoz ${ref('fci')}`],spec:['Cuchilla del cuerpo','Tijera de entresacar']},
  {t:'Barbilla, cuello y pecho',fig:'cuello',do:[`Corta apurado bajo la barbilla y baja por el cuello hasta la parte delantera del hombro ${ref('g2g')}`,`Garganta a #10 siguiendo el crecimiento del pelo ${ref('gb','andis')}`,`El estándar pide cuello y hombros «limpios» ${ref('rkc')}`],spec:['Cuchilla #10','Hacia abajo, a favor del pelo']},
  {t:'Pies',fig:'pies',do:[`Quita todo el pelo que toca el suelo ${ref('g2g')}`,`Recorta entre las almohadillas y da al pie forma redondeada; recorta pegado alrededor de las uñas ${ref('ag')}`,`Si el perro no se deja coger el pie: levanta el otro y recorta este con el peso apoyado ${ref('g2g')}`],spec:['Tijera recta']},
@@ -253,6 +253,8 @@ const app=document.getElementById('app');
 const KEY='schnauzer-pasos-hechos';
 let done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){done=[]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+// Diciembre 2026: uñas, oídos y zona higiénica pasan a ser los pasos 1, 2 y 3. Se traducen los pasos ya marcados con el orden anterior.
+try{if(localStorage.getItem(KEY+'-orden')!=='2'){const M=[3,4,0,1,5,6,2];done=done.map(i=>i<7?M[i]:i);save();localStorage.setItem(KEY+'-orden','2')}}catch(e){}
 
 function figure(k,big){
  const F=FIG[k];
@@ -317,7 +319,7 @@ function schnauzer(x){
  <div class="warn"><b>Las fuentes no coinciden en todas las cuchillas</b>Cuerpo: #10 en Groomer to Groomer ${ref('g2g')}; #7F en GroomBoard ${ref('gb')}; de #7FC a #5FC (incluso #4) en la tabla de Andis ${ref('andis')}. Cabeza: #10 en casi todas ${ref('g2g','gb','andis')}, pero la tabla de terriers de Andis da #7 o #5 ${ref('andist')}. Elige según el largo que quiera el cliente: cuanto más alto el número, más corto queda.</div>
  </section>
  <section id="s2"><h2>Paso a paso</h2>
- <p>Orden basado en la secuencia de Groomer to Groomer ${ref('g2g')}, con la preparación delante. Marca cada paso al terminarlo; se guarda en este móvil.</p>
+ <p>Primero uñas, oídos y zona higiénica, como se trabaja en la peluquería; después la preparación del pelo y el corte, en el orden de Groomer to Groomer ${ref('g2g')}. Marca cada paso al terminarlo; se guarda en este móvil.</p>
  <div class="prog"><div class="tr"><i id="pi"></i></div><b id="pb"></b><button id="rst">Reiniciar</button></div>
  ${steps.map((s,i)=>`<article class="step${done.includes(i)?' done':''}" id="p${i}">${figure(s.fig)}<div class="bd"><p class="ai">Foto generada con IA, orientativa</p><h3><span class="n">${i+1}</span>${s.t}</h3>
  ${legend(s.fig)}<ul class="do">${s.do.map(d=>`<li>${d}</li>`).join('')}</ul>

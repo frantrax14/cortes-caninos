@@ -1,7 +1,7 @@
 // Guarda la ficha completa en el teléfono para que funcione sin internet.
 // Archivo generado por build-sw.py: no editar a mano.
 // cache:'reload' evita guardar copias viejas que el navegador tenga de hace unos minutos.
-const VERSION = 'cortes-c5a8ce0581';
+const VERSION = 'cortes-95c087e849';
 const FILES = ['index.html', 'app.webmanifest', 'bichon-192.png', 'bichon-512.png', 'bichon-180.png', 'fonts/fonts.css', 'fonts/fredoka-latin-ext.woff2', 'fonts/fredoka-latin.woff2', 'fonts/inter-latin-ext.woff2', 'fonts/inter-latin.woff2', 'img/s-antes.jpg', 'img/s-barba.jpg', 'img/s-cabeza.jpg', 'img/s-cejas.jpg', 'img/s-cepillado.jpg', 'img/s-cola.jpg', 'img/s-cuello.jpg', 'img/s-faldon.jpg', 'img/s-higiene.jpg', 'img/s-lomo.jpg', 'img/s-muslos.jpg', 'img/s-oidos.jpg', 'img/s-orejas.jpg', 'img/s-patas.jpg', 'img/s-pies.jpg', 'img/s-secado.jpg', 'img/s-unas.jpg', 'img/schnauzer-final.jpg'];
 
 self.addEventListener('install', e => {

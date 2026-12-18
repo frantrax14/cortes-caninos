@@ -22,6 +22,9 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 4. **No saltarse ningún paso y que cada paso tenga su foto.** También van los pasos de
    preparación: cepillado, baño y secado, uñas y almohadillas, oídos (solo la parte visible),
    zona higiénica y repaso final.
+6. **Orden de los pasos (lo pidió la dueña):** 1) uñas y almohadillas, 2) limpieza de oídos,
+   3) zona higiénica; después cepillado, baño y secado, y el resto del corte. Las fotos de estos
+   tres pasos deben mostrar al perro todavía sin cortar (pelo largo).
 5. **Primero el móvil.** Se comprueba a 390 px de ancho, sin desplazamiento horizontal.
 
 ## Estructura de una ficha (copiar la del schnauzer)
