@@ -36,7 +36,7 @@ Use the reference image for the dog's identity: the exact same salt-and-pepper m
 
 ## Zona higiénica — con referencia
 
-Use the reference image for the dog's identity: the exact same salt-and-pepper miniature schnauzer (same colours, size). Photorealistic, discreet photo in a professional grooming salon: the dog stands on a grooming table, the groomer gently lifts one hind leg a little and uses a small electric clipper to clip the hair short on the lower belly just in front of the hind leg (sanitary trim). Modest framing, nothing explicit shown. Body already clipped short. Sharp detail. No text.
+Use the reference image for the dog's identity: the exact same salt-and-pepper miniature schnauzer (same colours, size). Photorealistic, discreet photo in a professional grooming salon: the dog stands on a grooming table, the groomer gently lifts one hind leg a little and uses a small electric clipper to clip the hair short on the lower belly just in front of the hind leg (sanitary trim). Modest framing, nothing explicit shown. The rest of the coat is still long and untrimmed. Sharp detail. No text.
 
 ## Cola — con referencia
 
