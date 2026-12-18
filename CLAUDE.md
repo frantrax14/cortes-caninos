@@ -69,17 +69,19 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 
 ## Código: dónde está cada cosa (`index.html`, todo en un archivo)
 
-- `SRC`: fuentes (`t` título, `u` enlace, `d` qué aporta). `ref('clave', …)` pone las citas `[n]`.
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
   «En preparación». Pendientes: cachorro, osito, león, caniche continental, bichón cabeza redonda,
   westie, yorkshire, cocker y shih tzu de verano.
-- `FIG`: cada foto con su `alt`, sus marcas `m` y, si las tiene, `arrows` y `lines`.
-- `steps`, `tools` y `blades`: los pasos, las herramientas y las cuchillas en mm.
-- `route()` decide qué se pinta según el `#` de la dirección.
-- **Al hacer la segunda ficha:** ahora `schnauzer()`, `FIG`, `steps`, la clave del `localStorage` y
-  los textos de portada son específicos del schnauzer. Hay que pasarlos a datos por corte (por
-  ejemplo, `FICHAS[id] = {fig, steps, tools, facts, ...}`) y que una sola función pinte cualquier
-  ficha, sin cambiar el aspecto ni el comportamiento de la del schnauzer.
+- `FICHAS[id]`: una entrada por ficha terminada (ahora `schnauzer` y `maltes`). Cada una lleva sus
+  propias fuentes `src` (`t` título, `u` enlace, `d` qué aporta), fotos `fig` (`alt`, marcas `m` y, si
+  las tiene, `arrows` y `lines`), `steps`, `tools`, `blades` (cuchillas en mm), la clave del
+  `localStorage` (`<id>-pasos-hechos`), las dos fotos del comparador `ba`, los tres datos rápidos
+  `facts` y los textos de cada pestaña (`s1` … `s5`, `gl` glosario, `nota` «Qué no se ha incluido»,
+  `foot`). Dentro de cada ficha, `ref('clave', …)` pone las citas `[n]` según el orden de sus fuentes.
+- `ficha(x)` pinta cualquier ficha con el mismo aspecto; `route()` elige según el `#` de la dirección.
+- **Para añadir una ficha:** copiar el bloque `FICHAS.maltes=(()=>{…})();`, cambiar los datos y añadir
+  su entrada en `cuts` con el mismo `id` y la foto final en `img`.
+- Al reorganizar el código (dic. 2026) se comprobó que la ficha del schnauzer sale idéntica.
 
 ## Fotos con IA (ElevenLabs) — receta que funcionó
 
@@ -91,6 +93,8 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
   image for the dog's identity: the exact same <raza y color> (same face, colours, size)».
 - **Foto «antes»:** con la referencia, misma pose, fondo y luz, pero con el pelo largo y sin
   arreglar.
+- **Pasos con el pelo largo** (uñas, oídos, higiénica, cepillado, secado): usar como referencia la foto
+  «antes», no la final, y decir «identity AND coat». Con la final, el perro sale ya cortado.
 - **Fotos de los pasos:** «Photorealistic photo in a professional grooming salon», qué hace
   exactamente la peluquera, con qué herramienta, en qué dirección y qué partes ya están cortadas o
   siguen largas. Terminan con «Sharp detail, soft background. No text.»
@@ -103,7 +107,8 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
   generar, decirle a la dueña cuántas fotos y cuántos créditos**, y comprobarlo con
   `estimate_only`. No repetir una generación para reintentar: cobra otra vez.
 - **Archivos:** los PNG originales van fuera del repositorio. Aquí solo van los JPG en `img/`,
-  con nombres `<prefijo>-<paso>.jpg` (para el schnauzer, `s-*.jpg` y `schnauzer-final.jpg`).
+  con nombres `<prefijo>-<paso>.jpg` (schnauzer: `s-*.jpg` y `schnauzer-final.jpg`; maltés: `m-*.jpg` y
+  `maltes-final.jpg`). Los prompts de cada ficha están en `docs/prompts-fotos-<raza>.md`.
 
 ## Funcionar sin internet y publicar
 
