@@ -17,7 +17,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#16101c);--ink:light-dark(#22142b,#f4eef7);--soft:light-dark(#6d5d78,#b9aac4);
---plum:#3d1a52;--plum2:light-dark(#f3ecf8,#2a1d35);--coral:#ff5a5f;--line:light-dark(#e6dcec,#3a2c46);--card:light-dark(#ffffff,#1f1628);--done:light-dark(#e9f7ef,#183024)}
+--plum:#3d1a52;--plum2:light-dark(#f3ecf8,#2a1d35);--coral:#ff5a5f;--line:light-dark(#e6dcec,#3a2c46);--card:light-dark(#ffffff,#1f1628);--done:light-dark(#e9f7ef,#183024);--ok:light-dark(#1b7a43,#6fd69b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -44,7 +44,7 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .card .tx{padding:10px 12px 14px}
 .card h3{font-size:18px}
 .card small{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:4px}
-.ok{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--coral)}
+.ok{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--ok)}
 .card.off .ok{color:var(--soft)}
 /* ficha */
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;text-decoration:none;font-weight:500}
@@ -2207,12 +2207,12 @@ function list(){
  const g=r.filter((x,i)=>r.findIndex(y=>y.b===x.b)===i);
  document.getElementById('res').innerHTML=g.map(x=>{
   const h=hermanos(x),v=h.length>1,ci=h.filter(c=>c.img).length,img=x.img||(h.find(c=>c.img)||{}).img;
-  const estado=v&&ci&&ci<h.length?`${ci} de ${h.length} cortes con fotos`:ci?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación';
+  const estado=v&&ci&&ci<h.length?'':ci?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación';
   const foto=`<div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>`;
   if(!v)return `<a class="card${img?'':' off'}" href="#${x.id}">${foto}
   <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${estado}</span></div></a>`;
   return `<div class="card${img?'':' off'}"><a class="ir" href="#${x.id}">${foto}<h3>${perro(x)}</h3></a>
-  <div class="tx"><select class="elige" aria-label="Elige el corte de ${perro(x)}"><option value="" selected disabled hidden>Cortes (${h.length})</option>${h.map(c=>`<option value="${c.id}">${corte(c)}</option>`).join('')}</select><span class="ok">${estado}</span></div></div>`}).join('')||'<p>No hay cortes con esa búsqueda.</p>';
+  <div class="tx"><select class="elige" aria-label="Elige el corte de ${perro(x)}"><option value="" selected disabled hidden>Cortes (${h.length})</option>${h.map(c=>`<option value="${c.id}">${corte(c)}</option>`).join('')}</select>${estado?`<span class="ok">${estado}</span>`:''}</div></div>`}).join('')||'<p>No hay cortes con esa búsqueda.</p>';
  document.querySelectorAll('.elige').forEach(e=>e.addEventListener('change',()=>{if(e.value)location.hash=e.value}));
  document.getElementById('cnt').textContent=`${g.length} ${g.length===1?'ficha':'fichas'} · ${r.length} ${r.length===1?'corte':'cortes'}`;
 }

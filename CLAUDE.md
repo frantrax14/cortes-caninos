@@ -89,6 +89,8 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
   portada, con un desplegable justo debajo del nombre que abre el corte elegido; dentro de la ficha hay otro para cambiar de corte. Para añadir otro corte a un perro, usar
   exactamente el mismo `b` y un nombre `n` con la forma «Perro: corte tal». Cada corte guarda sus propios pasos hechos.
 - `ficha(x)` pinta cualquier ficha con el mismo aspecto; `route()` elige según el `#` de la dirección.
+- **Estado en las tarjetas de la portada (lo pidió la dueña):** «Ficha completa» va en verde (`--ok`). Si un perro tiene solo algunos
+  cortes con fotos, no se pone cuántos: queda solo el desplegable con el número de cortes.
 - **Para añadir una ficha:** copiar el bloque `FICHAS.maltes=(()=>{…})();`, cambiar los datos y añadir
   su entrada en `cuts` con el mismo `id` y la foto final en `img`.
 - Al reorganizar el código (dic. 2026) se comprobó que la ficha del schnauzer sale idéntica.
