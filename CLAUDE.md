@@ -70,9 +70,13 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 ## Código: dónde está cada cosa (`index.html`, todo en un archivo)
 
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
-  «En preparación». Pendientes: cachorro, león, caniche continental, bichón cabeza redonda,
-  westie, yorkshire, cocker y shih tzu de verano.
-- `FICHAS[id]`: una entrada por ficha con el texto hecho (`schnauzer`, `maltes` y `osito`; esta última, caniche toy, aún sin fotos: una foto sin `img` sale como «Foto pendiente»). Cada una lleva sus
+  «En preparación». Pendientes: cachorro, león, caniche continental, bichón cabeza redonda, cocker, shih tzu de verano
+  y caniche gigante (la dueña aún tiene que elegir el corte).
+- `FICHAS[id]`: una entrada por ficha con el texto hecho. Con fotos: `schnauzer` y `maltes`. Sin fotos todavía
+  (la dueña lo pidió así el 22 dic. 2026): `habanero`, `maltes-asiatico`, `osito` (caniche, corte Teddy),
+  `caniche-asiatico`, `yorkshire`, `yorkshire-asiatico` y `westie`. Una foto sin `img` sale como «Foto pendiente»;
+  `pf(alt, …marcas)` la prepara y, al tenerla, se cambia por `{img, alt, m:[[x,y,'texto'],…]}`. `COMUN`, `GL` y `SEG` guardan las
+  fuentes, el glosario y los avisos que comparten las fichas nuevas. Cada una lleva sus
   propias fuentes `src` (`t` título, `u` enlace, `d` qué aporta), fotos `fig` (`alt`, marcas `m` y, si
   las tiene, `arrows` y `lines`), `steps`, `tools`, `blades` (cuchillas en mm), la clave del
   `localStorage` (`<id>-pasos-hechos`), las dos fotos del comparador `ba`, los tres datos rápidos

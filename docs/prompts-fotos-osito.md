@@ -1,6 +1,6 @@
-# Textos para las fotos del caniche toy (corte osito)
+# Textos para las fotos del caniche (corte Teddy u osito)
 
-**Estado: fotos sin generar.** Son 20 fotos. Raza propuesta, pendiente de que Fran la confirme.
+**Estado: fotos sin generar.** Son 20 fotos. El perro de las fotos sería un caniche toy; la ficha vale para cualquier caniche.
 
 Modelo `gpt-image-2.5-sunburst`, una variación por foto. Igual que en el maltés: primero la foto final; después la de «antes»; y el resto con la referencia que se indica, conectada con `connect_from`. Los pasos con el pelo largo usan la foto «antes» para que el perro no salga ya cortado.
 
