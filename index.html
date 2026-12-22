@@ -65,6 +65,9 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .bahint{font-size:13px;color:#cdb9da;margin:6px 2px 0}
 .fig{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#000}
+.nofig{aspect-ratio:16/9;display:grid;place-items:center;border-radius:16px;background:var(--plum2);color:var(--soft)}
+.step .nofig{border-radius:0}
+.nofigt{margin:12px 0 0;color:var(--soft);font-size:14px}
 .fig img{display:block;width:100%;height:auto}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .zoom{position:absolute;left:8px;top:8px;width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:18px;border-radius:50%}
@@ -143,7 +146,7 @@ const cuts=[
  {id:'schnauzer',n:'Schnauzer clásico',b:'Schnauzer miniatura, mediano y gigante',t:['Pequeño','Mediano','Grande','Máquina','Tijera'],img:'img/schnauzer-final.jpg'},
  {id:'maltes',n:'Bichón maltés: corte cachorro',b:'Bichón maltés',t:['Pequeño','Máquina','Tijera'],img:'img/maltes-final.jpg'},
  {id:'cachorro',n:'Corte cachorro',b:'Mestizos, caniche, bichón, shih tzu',t:['Pequeño','Mediano','Máquina','Tijera']},
- {id:'osito',n:'Corte osito (teddy)',b:'Caniche toy, bichón maltés, shih tzu',t:['Pequeño','Tijera']},
+ {id:'osito',n:'Caniche toy: corte osito',b:'Caniche toy',t:['Pequeño','Máquina','Tijera']},
  {id:'leon',n:'Corte león',b:'Pomerania, lhasa apso, chow chow',t:['Pequeño','Mediano','Grande','Máquina']},
  {id:'continental',n:'Caniche continental',b:'Caniche',t:['Pequeño','Mediano','Grande','Máquina','Tijera']},
  {id:'bichon',n:'Bichón cabeza redonda',b:'Bichón frisé',t:['Pequeño','Tijera']},
@@ -394,6 +397,139 @@ return {src:SRC,fig,steps,tools,key:'maltes-pasos-hechos',ba:['img/m-antes.jpg',
  foot:'Fuentes consultadas en diciembre de 2026. Fotos generadas con IA: las marcas y los textos son los que valen.'};
 })();
 
+FICHAS.osito=(()=>{
+const SRC={
+ rose:{t:'Groomer to Groomer: «Poodle in a Teddy», Kathy Rose (revista profesional, dic. 2013)',u:'https://www.groomertogroomer.com/?p=3171',d:'Fuente principal: corte osito de mascota en un caniche, figura a figura (cuerpo, garganta, pies, patas, ojos, hocico, mejillas, orejas y cola).'},
+ rose16:{t:'Groomer to Groomer: «Standard Poodle Teddy», Kathy Rose (revista profesional, feb. 2016)',u:'https://www.groomertogroomer.com/standard-poodle-teddy/',d:'Osito en un caniche grande: preparación, peine más largo en patas y cabeza, pies, columnas de las patas, ojos y cola.'},
+ l2g:{t:'Learn2GroomDogs: «How to Do a Toy Poodle in a Teddy Bear Trim», parte 1: cuerpo y patas, Amy Triezenberg',u:'https://learn2groomdogs.com/?p=10549',d:'Escuela online de peluquería, con un caniche toy: cuerpo con peines de máquina y patas a tijera, más llenas. Solo se ha podido leer la descripción del vídeo.'},
+ l2g2:{t:'Learn2GroomDogs: «How to Do a Toy Poodle in a Teddy Bear Trim», parte 2: la cabeza, Amy Triezenberg',u:'https://www.learn2groomdogs.com/?p=10582',d:'La cabeza del osito en un caniche toy, entera a tijera. Solo se ha podido leer la descripción del vídeo.'},
+ bh:{t:'Groomer to Groomer: «Standard Poodle Teddy Trim», Blake Hernandez (revista profesional, jul. 2021)',u:'https://www.groomertogroomer.com/standard-poodle-teddy-trim/',d:'Primer corte osito de un cachorro de caniche grande: peine de ¾″ en el cuerpo y repaso de las patas a tijera.'},
+ bh26:{t:'Groomer to Groomer: «Executing a Trophy-Worthy Teddy Trim», Blake Hernandez (revista profesional, may. 2026)',u:'https://digital.groomertogroomer.com/issue/may-2026/executing-a-trophy-worthy-teddy-trim/',d:'Osito de concurso en un caniche: peine de ⅝″ en el cuerpo, pies en bisel y cabeza redonda con las orejas dentro del contorno.'},
+ andis:{t:'Andis: Grooming Chart y guía de cuchillas',u:'https://cdn.shopify.com/s/files/1/0466/1777/files/andis-ag-groomers-blade-guide.pdf',d:'Fabricante de máquinas: cuchillas para el caniche, zona higiénica, almohadillas y milímetros que deja cada cuchilla.'},
+ wahl:{t:'Jeffers: juego de 8 peines metálicos Wahl (ficha de la tienda)',u:'https://jefferspet.com/products/wahl-stainless-steel-attachment-combs-8-sizes',d:'Medida de cada peine de la numeración antigua (#0, #1, #A, #E) y con qué cuchilla se usan.'},
+ wahl2:{t:'Wahl Australia: juego de 8 peines metálicos anchos 3031224',u:'https://au.wahl.com/shop/km-wide-stainless-steel-combs-3031224',d:'Fabricante: numeración nueva de los peines (del 1 al 8), con milímetros y colores.'},
+ ag:{t:'Allgroom: guía de máquinas y cuchillas para caniches',u:'https://allgroom.co.nz/blogs/breed-guides/poodle-clippers-blades-grooming-guide',d:'Cepillado, nudos, secado, oídos, ojos y tijeras en el caniche.'},
+ cd:{t:'Christies Direct: «How to Groom a Poodle» (tienda profesional de peluquería)',u:'https://christiesdirect.ie/blog/how-to-groom-a-poodle.html',d:'Nudos, baño, secado, cepillado por capas y descripción del corte osito.'},
+ akcp:{t:'American Kennel Club: «How to Groom a Standard Poodle»',u:'https://www.akc.org/expert-advice/health/how-to-groom-a-standard-poodle/',d:'Cepillado hasta la piel y frecuencia del baño y del corte en el caniche.'},
+ akc:{t:'American Kennel Club: «How to Groom Your Dog at Home»',u:'https://www.akc.org/learn/dog-health/good-grooming-techniques/',d:'Uñas, limpieza de oídos, ojos y glándulas anales.'},
+ irr:{t:'Learn2GroomDogs: «How to Avoid Clipper Irritation»',u:'https://www.learn2groomdogs.com/avoid-clipper-irritation/',d:'Escuela online de peluquería: temperatura de la cuchilla e irritación de la piel.'},
+ fci:{t:'FCI: Estándar n.º 172, Caniche (en español)',u:'https://www.fci.be/Nomenclature/Standards/172g09-es.pdf',d:'Estándar oficial: talla del toy, orejas, pies, pelo y arreglos admitidos en exposición.'},
+ rkc:{t:'Royal Kennel Club: estándar del Poodle (Toy)',u:'https://www.royalkennelclub.com/breed-standards/utility/poodle-toy',d:'Estándar británico: talla, pies, orejas y pelo.'}
+};
+const ref=mkref(SRC);
+// Fotos pendientes: sin «img» sale el hueco «Foto pendiente». Al tener la foto, añadir img:'img/o-….jpg' y poner las coordenadas de cada marca en lugar de null.
+const fig={
+ antes:{alt:'Caniche toy de perfil con el pelo largo antes del corte',
+  m:[[null,null,'Pelo de la cabeza sobre los ojos'],[null,null,'Hocico y mejillas sin forma'],[null,null,'Orejas largas y cargadas de pelo'],[null,null,'Cuerpo con el rizo largo y desigual'],[null,null,'Pies tapados por el pelo']]},
+ final:{alt:'El mismo caniche toy de perfil con el corte osito terminado',
+  m:[[null,null,'Cabeza redonda'],[null,null,'Ojos despejados, visibles de perfil'],[null,null,'Hocico redondo y con pelo'],[null,null,'Orejas redondeadas, fundidas con la cabeza'],[null,null,'Cuerpo corto e igualado'],[null,null,'Patas llenas, en columna'],[null,null,'Pies redondos y con pelo'],[null,null,'Cola en pompón']]},
+ unas:{alt:'Corte de la punta de una uña del caniche toy',
+  m:[[null,null,'Cortar solo la punta, antes de la vena'],[null,null,'Pelo entre las almohadillas, corto']]},
+ oidos:{alt:'Limpieza de la parte visible del oído del caniche toy con un algodón',
+  m:[[null,null,'Algodón solo en la parte visible'],[null,null,'Levantar la oreja con suavidad']]},
+ higiene:{alt:'Corte higiénico en el bajo vientre del caniche toy',
+  m:[[null,null,'Bajo vientre e ingles cortos'],[null,null,'Levantar un poco la pata trasera']]},
+ cepillado:{alt:'Peluquera cepillando por capas el pelo rizado del caniche toy',
+  m:[[null,null,'Carda por capas, hasta la piel y sin arañar'],[null,null,'Levantar una capa de pelo con la mano']]},
+ secado:{alt:'Peluquera secando y estirando el rizo del caniche toy',
+  m:[[null,null,'Secador: estirar el rizo mientras se seca'],[null,null,'Cepillar justo donde da el aire']]},
+ lomo:{alt:'Peluquera pasando la máquina con peine por el lomo del caniche toy',
+  m:[[null,null,'Empezar detrás del hueso de la nuca'],[null,null,'Peine de ⅝″ hacia la cola, a favor del pelo'],[null,null,'Seguir por los costados']]},
+ traseras:{alt:'Peluquera pasando la máquina por la grupa y el muslo del caniche toy',
+  m:[[null,null,'Grupa y muslo, a favor del pelo'],[null,null,'Parte de atrás del muslo, más corta para marcar la curva']]},
+ cuello:{alt:'Peluquera pasando la máquina por la garganta del caniche toy',
+  m:[[null,null,'Levantar la oreja'],[null,null,'Garganta y cuello, a favor del pelo']]},
+ vientre:{alt:'Peluquera igualando la línea del vientre del caniche toy con tijera de entresacar',
+  m:[[null,null,'Quitar los pelos sueltos de la barriga'],[null,null,'Línea natural que sube hacia el pecho']]},
+ pies:{alt:'Peluquera redondeando con tijera curva el pie del caniche toy',
+  m:[[null,null,'Tijera curva alrededor del pie'],[null,null,'Pie recogido y redondo, con pelo']]},
+ columnas:{alt:'Vista trasera: peluquera recortando con tijera curva el interior de las patas de atrás del caniche toy',
+  m:[[null,null,'Interior de las patas: dos líneas paralelas'],[null,null,'Corvejón redondeado hacia arriba']]},
+ delanteras:{alt:'Peluquera dando forma de columna con tijera a las patas delanteras del caniche toy',
+  m:[[null,null,'Peinar el pelo y quitar lo que sobresale'],[null,null,'Columna recta y llena hasta el pie']]},
+ cola:{alt:'Peluquera redondeando la cola del caniche toy en forma de pompón',
+  m:[[null,null,'Sujetar la cola'],[null,null,'Redondear en forma de pompón']]},
+ ojos:{alt:'Peluquera despejando con tijera de entresacar el ángulo del ojo del caniche toy',
+  m:[[null,null,'Ángulo del ojo despejado'],[null,null,'No dejar calvo el puente de la nariz']]},
+ frente:{alt:'Peluquera recortando con tijera curva la visera de pelo sobre los ojos del caniche toy',
+  m:[[null,null,'Tijera curva inclinada hacia fuera'],[null,null,'De un ángulo del ojo al otro']]},
+ hocico:{alt:'Peluquera redondeando el hocico del caniche toy con el pulgar bajo la nariz',
+  m:[[null,null,'Pulgar bajo la nariz para proteger la lengua'],[null,null,'Redondear desde la nariz hacia la mejilla y la oreja']]},
+ cabeza:{alt:'Peluquera redondeando con tijera curva las mejillas y la coronilla del caniche toy',
+  m:[[null,null,'Fundir la mejilla con la oreja y la coronilla'],[null,null,'Contorno redondo']]},
+ orejas:{alt:'Peluquera redondeando el borde de la oreja del caniche toy',
+  m:[[null,null,'Fundir la coronilla con la oreja'],[null,null,'Redondear la parte de abajo']]}
+};
+const steps=[
+ {t:'Uñas y almohadillas',fig:'unas',do:[`Si las uñas suenan al pisar el suelo, probablemente están demasiado largas ${ref('akc','akcp')}`,`Corta solo la punta, por delante de la vena (la parte viva de la uña) ${ref('akc')}`,`Ten a mano polvo cortasangre por si tocas la vena ${ref('akc','akcp')}`,`Almohadillas: cuchilla #15 ${ref('andis')} o #10 ${ref('ag')}`],spec:['Cortaúñas','Cuchilla #15 o #10']},
+ {t:'Limpieza de oídos',fig:'oidos',do:[`Limpia solo la parte visible, con un limpiador de oídos en un disco de algodón ${ref('ag')}`,`Nunca metas nada dentro del conducto auditivo ${ref('akc')}`,`Una vez al mes, más o menos ${ref('akc','ag')}`],spec:['Algodón','Limpiador de oídos']},
+ {t:'Zona higiénica',fig:'higiene',do:[`Cuchilla #10 para la zona higiénica ${ref('andis','ag')}`,`Déjala hecha antes de empezar a dar forma al corte ${ref('rose16')}`,`No vacíes las glándulas anales si un veterinario no te ha enseñado a hacerlo ${ref('akc')}`],spec:['Cuchilla #10']},
+ {t:'Cepillado y desenredado',fig:'cepillado',do:[`Quita los nudos importantes antes del baño ${ref('cd')}`,`Carda hasta la piel, sin arañarla ${ref('akcp')}`,`Nudos: sepáralos con los dedos, pulveriza desenredante y usa la carda desde la punta hacia la piel ${ref('ag')}`,`Comprueba con un peine: si el peine no pasa, el peine de la máquina tampoco pasará ${ref('ag')}`],spec:['Carda','Desenredante','Peine metálico']},
+ {t:'Baño y secado',fig:'secado',do:[`Baño a fondo con champú y acondicionador ${ref('rose16')}`,`Seca con el secador hasta que el pelo quede estirado: es imprescindible antes de cortar ${ref('rose16')}`,`Primero quita el agua con toalla y aire, de la grupa hacia delante y con el aire hacia abajo para no enredar ${ref('cd')}`,`Termina cepillando justo la zona donde da el aire, para que el pelo quede esponjoso ${ref('cd')}`],spec:['Secador','Carda']},
+ {t:'Lomo y costados',fig:'lomo',do:[`Peine #0 (⅝″, unos 16 mm) puesto sobre la cuchilla #30 ${ref('rose','wahl')}`,`Empieza unos 5 cm por detrás del hueso de la nuca y ve hacia la cola, a favor del pelo ${ref('rose')}. La fuente no dice la talla del perro: en un toy, deja sin tocar solo el pelo que necesites para fundir la cabeza`,`Sigue por los costados y la barriga ${ref('rose')}`,`Peina entre pasada y pasada para sacar el pelo ya cortado: el acabado queda mejor ${ref('bh26')}`],spec:['Peine #0 (⅝″)','Cuchilla #30','A favor del pelo']},
+ {t:'Grupa y muslos',fig:'traseras',do:[`Con el mismo peine, baja por la grupa y las patas traseras, a favor del pelo ${ref('rose')}`,`Con tijera de entresacar, acorta la parte de atrás del muslo, arriba y abajo, para que se note la curva de la pata ${ref('rose')}`,`Funde también la zona de las costillas ${ref('rose')}`],spec:['Peine #0 (⅝″)','Tijera de entresacar']},
+ {t:'Garganta, cuello y pecho',fig:'cuello',do:[`Levanta la oreja y pasa la máquina por la garganta y el cuello, a favor del pelo ${ref('rose')}`,`Si hay remolinos, ahí pásala en la dirección contraria ${ref('rose')}`,`Baja por delante del pecho y por los lados del cuello y los hombros ${ref('rose16')}`],spec:['Peine #0 (⅝″)','A favor del pelo']},
+ {t:'Línea del vientre',fig:'vientre',do:[`Con tijera de entresacar, quita los pelos sueltos de la barriga ${ref('rose')}`,`Deja una línea natural que suba hacia el pecho ${ref('rose')}`,`Para llegar a la axila, gira el codo hacia fuera ${ref('bh26')}`],spec:['Tijera de entresacar']},
+ {t:'Pies',fig:'pies',do:[`Tijera curva: pies recogidos y redondos ${ref('rose')}`,`Una forma de hacerlo: recorta recto por delante, cuadra los lados y luego redondea las esquinas ${ref('rose16')}`,`En el osito los pies quedan redondos y con pelo; no se afeitan ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Patas traseras en columna',fig:'columnas',do:[`Recorta el interior con tijera curva para que las dos patas se vean paralelas ${ref('rose')}`,`Levanta la pata contraria para llegar bien al interior ${ref('rose16')}`,`Redondea el corvejón hacia arriba ${ref('rose16')}`,`Funde la cadera y la parte alta del muslo con el lomo ${ref('rose16')}`],spec:['Tijera curva']},
+ {t:'Patas delanteras en columna',fig:'delanteras',do:[`Levanta un poco la pata para trabajar la pata y el pie ${ref('rose')}`,`Quita lo que sobra hasta formar una columna ${ref('rose')}`,`En el caniche toy, Learn2GroomDogs hace las patas a tijera, más llenas y algo esponjosas ${ref('l2g')}`,`Por fuera, tijera recta trabajando hacia abajo ${ref('rose16')}`],spec:['Tijera recta','Tijera curva','Peine']},
+ {t:'Cola',fig:'cola',do:[`Redondea la cola en forma de pompón, fundida con tijera de entresacar ${ref('rose')}`,`Levanta la cola y repasa los bordes ${ref('rose16')}`],spec:['Tijera de entresacar']},
+ {t:'Ojos',fig:'ojos',do:[`Recorta el ángulo de los ojos con tijera de entresacar ${ref('rose16')}`,`No dejes calvo el puente de la nariz ${ref('rose16')}`,`Otra opción: cuchilla #10 rozando solo el pelo, sin tocar la piel ${ref('rose')}`,`Si algún pelo de la ceja o de las pestañas toca el ojo, recórtalo ${ref('ag')}`],spec:['Tijera de entresacar','Cuchilla #10 (opcional)']},
+ {t:'Frente y entrecejo',fig:'frente',do:[`Con la tijera curva inclinada hacia fuera, recorta de un ángulo del ojo al otro ${ref('rose')}`,`Está bien cuando los ojos se ven mirando al perro de lado ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Hocico y mandíbula',fig:'hocico',do:[`Pon el pulgar justo debajo de la nariz para proteger la lengua ${ref('rose')}`,`Con tijera curva, redondea desde la nariz hacia la mejilla y la oreja ${ref('rose')}`,`El pelo de justo debajo de la nariz se recorta con la cuchilla #30 ${ref('rose')}`],spec:['Tijera curva','Cuchilla #30']},
+ {t:'Mejillas y coronilla',fig:'cabeza',do:[`Funde la mejilla con la oreja y la coronilla con tijera curva ${ref('rose')}`,`En el caniche toy, la cabeza se hace entera a tijera, creando capas ${ref('l2g2')}`,`Busca un contorno redondo, con las orejas dentro de ese contorno ${ref('bh26')}`],spec:['Tijera curva','Peine']},
+ {t:'Orejas',fig:'orejas',do:[`Dobla la oreja hacia atrás y recorta el pelo de debajo hacia arriba, hacia el cráneo ${ref('rose')}`,`Funde la coronilla con la oreja usando tijera de entresacar ${ref('rose')}`,`Redondea la parte de abajo de la oreja ${ref('rose')}`],spec:['Tijera de entresacar','Tijera curva']},
+ {t:'Repaso final',fig:'final',do:[`Suaviza toda la cara con tijera de entresacar ${ref('rose')}`,`Borra las marcas de máquina y de tijera con tijera de entresacar, sobre todo en la cara ${ref('ag')}`,`Con la tijera, solo ordena y da forma; el largo ya lo ha dado la máquina ${ref('rose16')}`],spec:['Peine','Tijera de entresacar']}
+];
+const tools=[
+ ['Máquina con cuchilla #30 y peine #0 (⅝″)','Cuerpo, garganta, cuello y muslos',['rose','wahl']],
+ ['Peine más largo, #E (1″)','Patas y coronilla, si se quieren más largas a máquina',['rose16','wahl']],
+ ['Cuchilla #10','Zona higiénica',['andis','ag']],
+ ['Cuchilla #15 o #10','Almohadillas',['andis','ag']],
+ ['Tijera curva','Pies, patas, hocico, mejillas y cabeza',['rose']],
+ ['Tijera recta larga','Parte de fuera de las patas delanteras',['rose16']],
+ ['Tijera de entresacar','Ojos, muslos, barriga, orejas, cola y repaso',['rose','rose16']],
+ ['Carda y peine metálico','Cepillar hasta la piel y comprobar que no quedan nudos',['akcp','ag','cd']],
+ ['Cortaúñas y polvo cortasangre','Solo la punta de la uña',['akc','akcp']],
+ ['Secador','Estirar el rizo antes de cortar',['rose16','cd']]
+];
+return {src:SRC,fig,steps,tools,key:'osito-pasos-hechos',ba:[],
+ blades:[['#30',.5],['#15',1.2],['#10',1.5],['#7FC',3.2],['#1',13],['#0',16],['#A',19],['#E',25]],
+ sub:'corte de mascota con máquina, peine y tijera',
+ facts:[['Cuerpo',`Peine #0 (unos 16 mm) sobre cuchilla #30 ${ref('rose','wahl')}`],['Cabeza',`Redonda, a tijera ${ref('l2g2')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Corto, a máquina con peine:</b> lomo, costados, barriga, garganta y muslos ${ref('rose')}.</li><li><b>Más lleno, a tijera:</b> patas ${ref('l2g')} y cabeza ${ref('l2g2')}.</li><li><b>Redondos y con pelo:</b> cara y pies, que en el osito no se afeitan ${ref('rose')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3>
+ <ul class="list"><li>Talla del toy: más de 24 cm (se admite 1 cm menos) y hasta 28 cm a la cruz ${ref('fci')}; menos de 28 cm en el estándar británico ${ref('rkc')}.</li><li>Pies pequeños, en óvalo corto, y orejas largas que caen junto a las mejillas ${ref('fci')}.</li><li>Pelo abundante, denso y rizado ${ref('fci','rkc')}.</li><li>El osito es un corte de compañía: no está entre los arreglos que la FCI admite en exposición, y presentarse con otro corte descalifica ${ref('fci')}. No lo hagas a un perro que vaya a competir.</li></ul>
+ <div class="warn"><b>Las fuentes no coinciden en el largo del cuerpo</b>Kathy Rose usa el peine #0 sobre la #30 ${ref('rose')}, que deja unos 16 mm ${ref('wahl')}, y Blake Hernandez usa la misma medida, ⅝″, en un osito de concurso ${ref('bh26')}. En un cachorro de caniche grande, Hernandez deja más: ¾″, unos 19 mm ${ref('bh')}. Learn2GroomDogs, con un caniche toy, usa peines de máquina, pero su descripción no dice cuáles ${ref('l2g')}. Andis da para el cuerpo del caniche desde la #7 (3,2 mm) hasta la ¾″HT (19 mm), y después peines ${ref('andis')}. Cuanto más largo el peine, más trabajo de tijera ${ref('rose')}.</div>
+ <div class="warn"><b>Tampoco coinciden en las patas y la cabeza</b>Patas: con el mismo peine que el cuerpo y repaso a tijera ${ref('rose')}, con un peine más largo, el #E ${ref('rose16')}, o a tijera y más llenas ${ref('l2g')}. Cabeza: entera a tijera ${ref('l2g2')}, o primero la coronilla con el peine #E, de atrás hacia delante, y luego tijera ${ref('rose16')}.</div>
+ <div class="warn"><b>Ni en la cola ni en los ojos</b>Cola: en pompón ${ref('rose')}, fundida con el lomo y sin escalón ${ref('rose16')}, o del mismo largo que el cuerpo ${ref('cd')}. Ojos: tijera de entresacar ${ref('rose16')}, o cuchilla #10 sin tocar la piel ${ref('rose')}.</div>`,
+ s2:`<p>Primero uñas, oídos y zona higiénica, como se trabaja en la peluquería; después la preparación del pelo y el corte, siguiendo a Kathy Rose ${ref('rose')}. Marca cada paso al terminarlo; se guarda en este móvil.</p>`,
+ s3:`<li>No pases la máquina con peine por un manto con nudos: el peine no avanza. Quítalos antes o corta más corto ${ref('ag')}.</li>
+ <li>Los nudos apelmazados pegados a la piel son trabajo para un profesional ${ref('ag')}.</li>
+ <li>Lengua: pulgar bajo la nariz siempre que recortes el hocico ${ref('rose')}.</li>
+ <li>Ojos: con la #10, roza solo el pelo, sin tocar la piel ${ref('rose')}. Si hay secreción constante, al veterinario ${ref('ag')}.</li>
+ <li>Comprueba la temperatura de la cuchilla en el antebrazo o la mejilla. Si molesta, enfríala o cámbiala ${ref('irr')}.</li>
+ <li>No aprietes la máquina ni repitas muchas veces la misma zona: irrita la piel, y los perros pequeños suelen tenerla más sensible ${ref('irr')}.</li>
+ <li>No pongas los peines Wahl sobre cuchillas #40 o #50: se pueden romper los dientes ${ref('wahl')}.</li>
+ <li>Oídos: solo la parte visible ${ref('akc')}. Uñas: solo por delante de la vena ${ref('akc')}.</li>`,
+ s4:`<div><b>Osito corto</b><p>Un solo peine, el #0, en todo menos la cabeza y la cola; es el más fácil de mantener en casa ${ref('rose')}.</p></div>
+ <div><b>Osito con patas llenas</b><p>Cuerpo con peine de máquina y patas a tijera, más llenas y esponjosas ${ref('l2g')}.</p></div>
+ <div><b>Patas y coronilla a máquina</b><p>Peine #0 en el cuerpo y #E en las patas y la coronilla; mejillas con el #1 ${ref('rose16')}.</p></div>
+ <div><b>Primer osito de un cachorro</b><p>Más suave: solo se despeja el entrecejo y se recorta la visera; las orejas no se tocan ${ref('bh')}.</p></div>`,
+ s5:`<p>Las cuatro primeras son cuchillas, con las medidas de Andis ${ref('andis')}. Las cuatro últimas (#1, #0, #A y #E) son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>
+ <div class="warn"><b>Ojo con el número del peine</b>Wahl tiene dos numeraciones. El peine de 16 mm es el #0 en la antigua ${ref('wahl')} y el #5 en la nueva ${ref('wahl2')}, pero en la antigua el #5 deja solo unos 3 mm ${ref('wahl')}. Mira siempre los milímetros antes de empezar.</div>`,
+ gl:`<dt>A favor del pelo</dt><dd>Pasar la máquina en la misma dirección en la que crece el pelo.</dd>
+ <dt>Peine de máquina</dt><dd>Peine de plástico o metal que se encaja sobre la cuchilla para dejar el pelo más largo.</dd>
+ <dt>Carda</dt><dd>Cepillo plano con púas finas de alambre; abre el rizo y deshace nudos.</dd>
+ <dt>Coronilla</dt><dd>El pelo de la parte de arriba de la cabeza.</dd>
+ <dt>Corvejón</dt><dd>La articulación de la pata trasera que hace de «talón».</dd>
+ <dt>Tijera de entresacar</dt><dd>Tijera con dientes; sirve para fundir zonas y borrar marcas.</dd>
+ <dt>Tijera curva</dt><dd>Tijera con las hojas curvadas; ayuda a redondear cara, patas y pies.</dd>`,
+ nota:`De los vídeos de Learn2GroomDogs solo se ha podido leer la descripción pública; el vídeo completo es de pago, así que no se indica qué peines usan ${ref('l2g','l2g2')}. Varias guías del corte son de caniche grande o no dicen la talla: se han usado para la técnica, y así se avisa. Quitar el pelo de dentro del oído lo aconseja alguna guía ${ref('akcp','cd')}, pero no se incluye: consúltalo con el veterinario. Tampoco se indica una medida para la cabeza a tijera, porque ninguna fuente la da. Christies Direct nombra una guía de peine sobre la #7F para el cuerpo, pero no queda claro cuánto pelo deja, así que no se ha usado ${ref('cd')}.`,
+ foot:'Fuentes consultadas en diciembre de 2026.'};
+})();
+
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const filters=['Todos','Pequeño','Mediano','Grande','Máquina','Tijera','Stripping'];
 let q='',f='Todos';
@@ -405,20 +541,21 @@ try{const K='schnauzer-pasos-hechos';if(localStorage.getItem(K+'-orden')!=='2'){
 
 function figure(k,big){
  const F=CUR.fig[k];
+ if(!F.img)return '<div class="nofig">Foto pendiente</div>';
  const lines=(F.lines||[]).map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#fff" stroke-width="6" stroke-dasharray="18 12"/>`).join('');
  const arrows=(F.arrows||[]).map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".85"/><line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#ff5a5f" stroke-width="8" marker-end="url(#ah-${k})"/>`).join('');
  const marks=F.m.map((m,i)=>`<g><circle cx="${m[0]}" cy="${m[1]}" r="30" fill="#ff5a5f" stroke="#fff" stroke-width="5"/><text x="${m[0]}" y="${m[1]+11}" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${i+1}</text></g>`).join('');
  return `<div class="fig" data-fig="${k}" tabindex="${big?-1:0}" role="button" aria-label="Ampliar foto"><img src="${F.img}" alt="${F.alt}" width="1280" height="720" loading="lazy">
  <svg viewBox="0 0 1280 720" aria-hidden="true"><defs><marker id="ah-${k}${big?'b':''}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a5f"/></marker></defs>${lines}${arrows.replaceAll(`#ah-${k})`,`#ah-${k}${big?'b':''})`)}${marks}</svg>${big?'':'<span class="zoom" title="Tocar para ampliar">⤢</span>'}</div>`;
 }
-const legend=k=>`<ol class="legend">${CUR.fig[k].m.map((m,i)=>`<li><i>${i+1}</i><span>${m[2]}</span></li>`).join('')}</ol>`;
+const legend=k=>(CUR.fig[k].img?'':'<p class="nofigt">En la foto se marcará:</p>')+`<ol class="legend">${CUR.fig[k].m.map((m,i)=>`<li><i>${i+1}</i><span>${m[2]}</span></li>`).join('')}</ol>`;
 
 function list(){
  const s=norm(q);
  const r=cuts.filter(x=>(f==='Todos'||x.t.includes(f))&&(!s||norm(x.n+' '+x.b+' '+x.t.join(' ')).includes(s)));
  document.getElementById('res').innerHTML=r.map(x=>`<a class="card${x.img?'':' off'}" href="#${x.id}">
   <div class="ph">${x.img?`<img src="${x.img}" alt="${x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>
-  <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${x.img?'Ficha completa':'En preparación'}</span></div></a>`).join('')||'<p>No hay cortes con esa búsqueda.</p>';
+  <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${x.img?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación'}</span></div></a>`).join('')||'<p>No hay cortes con esa búsqueda.</p>';
  document.getElementById('cnt').textContent=r.length+(r.length===1?' corte':' cortes');
 }
 
@@ -455,8 +592,8 @@ function ficha(x){
  const S=[['s1','Antes y después'],['s2','Paso a paso'],['s3','Seguridad'],['s4','Variantes'],['s5','Cuchillas'],['s6','Herramientas'],['s7','Fuentes']];
  app.innerHTML=`<div class="hero"><div class="wrap"><a class="back" href="#">← Todos los cortes</a>
  <h1>${x.n}</h1><p>${x.b} · ${F.sub}</p>
- <div class="ba" id="ba"><img src="${F.ba[1]}" alt="Después del corte" width="1280" height="720"><div class="top" id="bat"><img src="${F.ba[0]}" alt="Antes del corte" width="1280" height="720"></div><span class="bar" id="bab"></span><span class="lab" style="left:10px">Antes</span><span class="lab" style="right:10px">Después</span><input type="range" min="0" max="100" value="50" id="bar" aria-label="Comparar antes y después"></div>
- <p class="bahint">Desliza sobre la foto para comparar el antes y el después. Toca cualquier otra foto (⤢) para ampliarla. Fotos generadas con IA, orientativas.</p>
+ ${F.ba.length?`<div class="ba" id="ba"><img src="${F.ba[1]}" alt="Después del corte" width="1280" height="720"><div class="top" id="bat"><img src="${F.ba[0]}" alt="Antes del corte" width="1280" height="720"></div><span class="bar" id="bab"></span><span class="lab" style="left:10px">Antes</span><span class="lab" style="right:10px">Después</span><input type="range" min="0" max="100" value="50" id="bar" aria-label="Comparar antes y después"></div>
+ <p class="bahint">Desliza sobre la foto para comparar el antes y el después. Toca cualquier otra foto (⤢) para ampliarla. Fotos generadas con IA, orientativas.</p>`:'<p class="bahint">Las fotos de esta ficha están pendientes.</p>'}
  <div class="facts">${F.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div></div>
  <nav class="tabs"><div class="wrap">${S.map((s,i)=>`<a href="#${x.id}" data-s="${s[0]}"${i?'':' class="on"'}>${s[1]}</a>`).join('')}</div></nav>
  <div class="wrap">
@@ -467,7 +604,7 @@ ${F.s1}
  <section id="s2"><h2>Paso a paso</h2>
 ${F.s2}
  <div class="prog"><div class="tr"><i id="pi"></i></div><b id="pb"></b><button id="rst">Reiniciar</button></div>
- ${steps.map((s,i)=>`<article class="step${done.includes(i)?' done':''}" id="p${i}">${figure(s.fig)}<div class="bd"><p class="ai">Foto generada con IA, orientativa</p><h3><span class="n">${i+1}</span>${s.t}</h3>
+ ${steps.map((s,i)=>`<article class="step${done.includes(i)?' done':''}" id="p${i}">${figure(s.fig)}<div class="bd">${F.fig[s.fig].img?'<p class="ai">Foto generada con IA, orientativa</p>':''}<h3><span class="n">${i+1}</span>${s.t}</h3>
  ${legend(s.fig)}<ul class="do">${s.do.map(d=>`<li>${d}</li>`).join('')}</ul>
  <div class="spec">${s.spec.map(p=>`<span>${p}</span>`).join('')}</div>
  <label class="chk"><input type="checkbox" data-i="${i}"${done.includes(i)?' checked':''}> Hecho</label></div></article>`).join('')}
@@ -486,8 +623,8 @@ ${F.gl}</dl></section>
  <footer>${F.foot}</footer></div>`;
  scrollTo(0,0);
  const ba=document.getElementById('bar'),bt=document.getElementById('bat'),bb=document.getElementById('bab');
- const setBa=()=>{bt.style.clipPath=`inset(0 ${100-ba.value}% 0 0)`;bb.style.left=ba.value+'%'};
- ba.addEventListener('input',setBa);setBa();
+ if(ba){const setBa=()=>{bt.style.clipPath=`inset(0 ${100-ba.value}% 0 0)`;bb.style.left=ba.value+'%'};
+ ba.addEventListener('input',setBa);setBa()}
  const tabs=[...app.querySelectorAll('nav.tabs a')];
  tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView()}));
  const secs=tabs.map(a=>document.getElementById(a.dataset.s));

@@ -70,9 +70,9 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 ## Código: dónde está cada cosa (`index.html`, todo en un archivo)
 
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
-  «En preparación». Pendientes: cachorro, osito, león, caniche continental, bichón cabeza redonda,
+  «En preparación». Pendientes: cachorro, león, caniche continental, bichón cabeza redonda,
   westie, yorkshire, cocker y shih tzu de verano.
-- `FICHAS[id]`: una entrada por ficha terminada (ahora `schnauzer` y `maltes`). Cada una lleva sus
+- `FICHAS[id]`: una entrada por ficha con el texto hecho (`schnauzer`, `maltes` y `osito`; esta última, caniche toy, aún sin fotos: una foto sin `img` sale como «Foto pendiente»). Cada una lleva sus
   propias fuentes `src` (`t` título, `u` enlace, `d` qué aporta), fotos `fig` (`alt`, marcas `m` y, si
   las tiene, `arrows` y `lines`), `steps`, `tools`, `blades` (cuchillas en mm), la clave del
   `localStorage` (`<id>-pasos-hechos`), las dos fotos del comparador `ba`, los tres datos rápidos
