@@ -149,12 +149,20 @@ const cuts=[
  {id:'maltes-asiatico',n:'Bichón maltés: corte asiático',b:'Bichón maltés',t:['Pequeño','Máquina','Tijera']},
  {id:'osito',n:'Caniche: corte Teddy (osito)',b:'Caniche',t:['Pequeño','Mediano','Máquina','Tijera']},
  {id:'caniche-asiatico',n:'Caniche: corte asiático',b:'Caniche',t:['Pequeño','Mediano','Máquina','Tijera']},
+ {id:'gigante-cordero',n:'Caniche gigante: corte cordero',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-teddy',n:'Caniche gigante: corte Teddy',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-deportivo',n:'Caniche gigante: corte deportivo',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-cachorro',n:'Caniche gigante: corte cachorro',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-moderno',n:'Caniche gigante: corte moderno',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-aleman',n:'Caniche gigante: corte alemán',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-holandes',n:'Caniche gigante: corte holandés',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-continental',n:'Caniche gigante: corte continental',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
+ {id:'gigante-ingles',n:'Caniche gigante: corte inglés',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
  {id:'yorkshire',n:'Yorkshire: corte cachorro',b:'Yorkshire terrier',t:['Pequeño','Máquina','Tijera']},
  {id:'yorkshire-asiatico',n:'Yorkshire: corte asiático',b:'Yorkshire terrier',t:['Pequeño','Máquina','Tijera']},
  {id:'westie',n:'Westie: corte clásico',b:'West highland white terrier',t:['Pequeño','Máquina','Tijera']},
  {id:'cachorro',n:'Corte cachorro',b:'Mestizos, caniche, bichón, shih tzu',t:['Pequeño','Mediano','Máquina','Tijera']},
  {id:'leon',n:'Corte león',b:'Pomerania, lhasa apso, chow chow',t:['Pequeño','Mediano','Grande','Máquina']},
- {id:'continental',n:'Caniche continental',b:'Caniche',t:['Pequeño','Mediano','Grande','Máquina','Tijera']},
  {id:'bichon',n:'Bichón cabeza redonda',b:'Bichón frisé',t:['Pequeño','Tijera']},
  {id:'cocker',n:'Cocker',b:'Cocker spaniel inglés y americano',t:['Mediano','Máquina','Tijera']},
  {id:'shihtzu',n:'Shih tzu de verano',b:'Shih tzu, lhasa apso',t:['Pequeño','Máquina']}
@@ -1063,6 +1071,527 @@ ${SEG(ref)}`,
  gl:GL.favor+GL.peine+'<dt>Faldón</dt><dd>El pelo más largo que cuelga por los costados y la barriga.</dd><dt>Crisantemo</dt><dd>Forma redonda y llena de la cabeza del westie, como la flor.</dd><dt>Rastrillo</dt><dd>Peine de púas largas que saca el pelo muerto de debajo.</dd>'+GL.entre+GL.curva+GL.fundir,
  nota:`La guía principal no dice qué cuchilla usar en la garganta, solo que sea más corta que la del lomo ${ref('bh')}. No se explica cómo arrancar el pelo a mano: es una técnica distinta. Quitar el pelo de dentro del oído lo nombra alguna guía ${ref('ag')}, pero no se incluye: consúltalo con el veterinario.`,
  foot:FOOT};
+})();
+
+// ---- Caniche gigante: fuentes, fotos y pasos que comparten sus fichas ----
+const GS={
+ lamb:{t:'Groomer to Groomer: «Poodle in a Short Lamb Trim», Kathy Rose (revista profesional, ago. 2015)',u:'https://www.groomertogroomer.com/poodle-in-a-short-lamb-trim/',d:'Corte cordero corto, figura a figura: cara, garganta, pies, base de la cola, cuerpo, patas, moño y orejas. No dice la talla del caniche.'},
+ dutch:{t:'Groomer to Groomer: «Standard Poodle in a Dutch», Kathy Rose (revista profesional, abr. 2015)',u:'https://www.groomertogroomer.com/?p=16747',d:'Corte holandés en un caniche gigante, en 26 figuras: cara, franja del lomo, cintura, chaqueta, patas, cola y moño.'},
+ pup:{t:'Groomer to Groomer: «The Poodle», Kathy Rose (revista profesional, nov./dic. 2013)',u:'https://www.groomertogroomer.com/the-poodle/',d:'Corte cachorro de mascota, figura a figura: cuerpo corto, patas más llenas y nuca a tijera. No dice la talla del caniche.'},
+ rose16:{t:'Groomer to Groomer: «Standard Poodle Teddy», Kathy Rose (revista profesional, feb. 2016)',u:'https://www.groomertogroomer.com/standard-poodle-teddy/',d:'Fuente principal: corte Teddy en un caniche gigante, en 22 figuras.'},
+ bh:{t:'Groomer to Groomer: «Standard Poodle Teddy Trim», Blake Hernandez (revista profesional, jul. 2021)',u:'https://www.groomertogroomer.com/standard-poodle-teddy-trim/',d:'Primer Teddy de un cachorro de caniche gigante de 4 meses, con las medidas de cada peine.'},
+ bh26:{t:'Groomer to Groomer: «Executing a Trophy-Worthy Teddy Trim», Blake Hernandez (revista profesional, may. 2026)',u:'https://digital.groomertogroomer.com/issue/may-2026/executing-a-trophy-worthy-teddy-trim/',d:'Teddy de concurso en un caniche: cuerpo, pies en bisel, axila y cabeza redonda.'},
+ bhs:{t:'Groomer to Groomer: «Miniature Poodle in Modified English Saddle Trim», Blake Hernandez (revista profesional, ene. 2021)',u:'https://www.groomertogroomer.com/miniature-poodle-in-modified-english-saddle-trim/',d:'Corte inglés modificado, figura a figura, en un caniche mediano: líneas afeitadas, brazaletes, chaqueta y grupa.'},
+ retro:{t:'Groomer to Groomer: «So Retro: Identifying and Executing Popular Poodle Trims», Blake Hernandez (revista profesional, jul. 2026)',u:'https://digital.groomertogroomer.com/issue/july-2026/so-retro-identifying-and-executing-popular-poodle-trims/',d:'Variantes clásicas del caniche: holandés de Chicago, de Pittsburgh, bolero y otras.'},
+ igs:{t:'iGroomHub: «The Sporting Trim», Julie Wilkins',u:'https://igroomhub-squarespace.squarespace.com/everything-poodle/sporting-trim',d:'Escuela online de peluquería: corte deportivo del caniche, paso a paso, con cuchillas y peines.'},
+ igm:{t:'iGroomHub: «Masterclass: The Modern Trim», Julie Wilkins',u:'https://igroomhub-squarespace.squarespace.com/everything-poodle/modern-trim',d:'Escuela online de peluquería: corte moderno del caniche, paso a paso, con los peines de cada zona.'},
+ igg:{t:'iGroomHub: corte alemán del caniche, Julie Wilkins Pantages',u:'https://igroomhub-squarespace.squarespace.com/everything-poodle/german-trim',d:'Escuela online de peluquería: corte alemán paso a paso, con orejas y cola cortas.'},
+ igc:{t:'iGroomHub: corte continental del caniche, Allison Foley',u:'https://igroomhub-squarespace.squarespace.com/everything-poodle/continental-trim',d:'Escuela online de peluquería: cómo colocar la chaqueta, los rosetones y los brazaletes al pasar de cachorro a continental.'},
+ zc:{t:'Dog Grooming Tutorial: «Continental Poodle Clip Step by Step», Zsolt (abr. 2020)',u:'https://www.doggroomingtutorial.com/?p=4111',d:'Continental paso a paso, con medidas según la talla (toy, mediano y gigante).'},
+ zs:{t:'Dog Grooming Tutorial: «How to Get English Saddle Clip for a Poodle», Zsolt (abr. 2020)',u:'https://www.doggroomingtutorial.com/?p=4105',d:'Corte inglés paso a paso: bandas, brazaletes, grupa, media luna de la ijada y melena, con medidas para el gigante.'},
+ l2c:{t:'Learn2GroomDogs: «Modified Pet Poodle Continental Trim Using a Guard Comb», Misty Fowler',u:'https://learn2groomdogs.com/?p=213197',d:'Continental de mascota hecho con peines de máquina en un caniche gigante. Solo se ha podido leer la descripción del vídeo.'},
+ l2l:{t:'Learn2GroomDogs: «Grooming the Topknot, Crest and Tail of a Standard Poodle in a Lamb Trim», Misty Fowler',u:'https://learn2groomdogs.com/?p=10971',d:'Moño, nuca y cola de un caniche gigante en corte cordero. Solo se ha podido leer la descripción del vídeo.'},
+ shy:{t:'Shyre Poodles: guía de peluquería (criador de caniches)',u:'https://sites.google.com/site/shyrepoodles/general-information/grooming',d:'Cara, pies y cola con máquina: por dónde empezar y dónde parar, y qué cuchilla evita quemar la piel.'},
+ dogs:{t:'Dogster: estilos de corte del caniche',u:'https://www.dogster.com/lifestyle/poodle-grooming-styles/',d:'Qué cortes se usan más en perros de compañía y cuáles en exposición.'},
+ akcp:{t:'American Kennel Club: «How to Groom a Standard Poodle»',u:'https://www.akc.org/expert-advice/health/how-to-groom-a-standard-poodle/',d:'Caniche gigante: cepillado hasta la piel, uñas, cuchillas de la cara y los pies y frecuencia del corte.'},
+ cd:{t:'Christies Direct: «How to Groom a Poodle» (tienda profesional de peluquería)',u:'https://christiesdirect.ie/blog/how-to-groom-a-poodle.html',d:'Nudos, baño y secado del caniche.'},
+ ag:{t:'Allgroom: guía de máquinas y cuchillas para caniches',u:'https://allgroom.co.nz/blogs/breed-guides/poodle-clippers-blades-grooming-guide',d:'Nudos, limpieza de oídos y uso del peine antes de la máquina.'},
+ pca:{t:'Poodle Club of America: estándar AKC del caniche',u:'https://poodleclubofamerica.org/akc-breed-standard/',d:'Club de la raza en Estados Unidos: talla y descripción oficial de los cortes cachorro, inglés, continental y deportivo.'},
+ ukc:{t:'United Kennel Club: cortes admitidos del caniche',u:'https://ukcdogs.com/docs/breeds/poodle-companion-group.clips.document.pdf',d:'Qué se afeita y qué se deja largo en los cortes cachorro, inglés, moderno, continental modificado, alemán, escandinavo y deportivo.'},
+ fci:{t:'FCI: Estándar n.º 172, Caniche (en español)',u:'https://www.fci.be/Nomenclature/Standards/172g09-es.pdf',d:'Estándar oficial: talla del gigante y arreglos admitidos en exposición.'},
+ andis:COMUN.andis,wahl:COMUN.wahl,wahl2:COMUN.wahl2,akc:COMUN.akc,irr:COMUN.irr
+};
+const gsrc=(...k)=>Object.fromEntries([...k,'akcp','akc','andis','cd','ag','irr','fci','pca'].map(x=>[x,GS[x]]));
+const GFIG={
+ unas:pf('Corte de la punta de una uña del caniche gigante, todavía con el pelo largo','Cortar solo la punta, antes de la vena','Pelo entre las almohadillas, corto'),
+ oidos:pf('Limpieza de la parte visible del oído del caniche gigante con un algodón','Algodón solo en la parte visible','Levantar la oreja con suavidad'),
+ higiene:pf('Corte higiénico en el bajo vientre del caniche gigante','Bajo vientre e ingles cortos','Levantar un poco la pata trasera'),
+ cepillado:pf('Peluquera cepillando por capas el pelo largo del caniche gigante','Carda por capas, hasta la piel y sin arañar','Levantar una capa de pelo con la mano'),
+ secado:pf('Peluquera secando y estirando el rizo del caniche gigante','Secador: estirar el rizo mientras se seca','Cepillar justo donde da el aire')
+};
+const GCARA={
+ cara:pf('Peluquera afeitando la cara del caniche gigante','Línea recta del ángulo del ojo a la oreja','Estirar el labio hacia atrás','Garganta en V, por debajo de la nuez'),
+ pies:pf('Peluquera afeitando el pie del caniche gigante','Separar los dedos con el pulgar','Parar justo debajo de la muñeca')
+};
+const GCOLA={colabase:pf('Peluquera afeitando la base de la cola del caniche gigante','V invertida sobre la grupa','El resto de la cola queda largo para el pompón')};
+const gPrep=ref=>[
+ {t:'Uñas y almohadillas',fig:'unas',do:[`Si las uñas suenan al pisar el suelo, probablemente están demasiado largas ${ref('akc','akcp')}`,`Corta solo la punta, por delante de la vena (la parte viva de la uña) ${ref('akc')}`,`Ten a mano polvo cortasangre por si tocas la vena ${ref('akc','akcp')}`,`Pelo de las almohadillas: cuchilla #15 ${ref('andis')}`],spec:['Cortaúñas','Cuchilla #15']},
+ {t:'Limpieza de oídos',fig:'oidos',do:[`Limpia solo la parte visible, con un limpiador de oídos en un disco de algodón ${ref('ag')}`,`Nunca metas nada dentro del conducto auditivo ${ref('akc')}`,`Una vez al mes, más o menos ${ref('akc','ag')}`],spec:['Algodón','Limpiador de oídos']},
+ {t:'Zona higiénica',fig:'higiene',do:[`Cuchilla #10 para la zona higiénica ${ref('andis','ag')}`,`No vacíes las glándulas anales si un veterinario no te ha enseñado a hacerlo ${ref('akc')}`],spec:['Cuchilla #10']},
+ {t:'Cepillado y desenredado',fig:'cepillado',do:[`Quita los nudos importantes antes del baño ${ref('cd')}`,`Carda hasta la piel, sin arañarla ${ref('akcp')}`,`Nudos: sepáralos con los dedos, pulveriza desenredante y usa la carda desde la punta hacia la piel ${ref('ag')}`,`Comprueba con un peine: si el peine no pasa, el de la máquina tampoco pasará ${ref('ag')}`],spec:['Carda','Desenredante','Peine metálico']},
+ {t:'Baño y secado',fig:'secado',do:[`Quita primero el agua con toalla y aire, de la grupa hacia delante y con el aire hacia abajo para no enredar ${ref('cd')}`,`Termina cepillando justo la zona donde da el aire, para que el pelo quede esponjoso ${ref('cd')}`],spec:['Champú','Secador','Carda']}
+];
+const gCara=(ref,...extra)=>({t:'Cara y garganta afeitadas',fig:'cara',do:[`Línea recta desde el ángulo de fuera del ojo hasta la oreja ${ref('lamb')}`,`Cuchilla #10: a favor del pelo en las mejillas y a contrapelo en el hocico y los labios ${ref('lamb')}`,`Estira el labio hacia atrás para afeitar bien los pliegues, de la base del hocico a la nariz ${ref('lamb')}`,`Garganta: collar en V, a favor del pelo, hasta justo debajo de la nuez; más o menos el largo del hocico ${ref('lamb')}`,...extra],spec:['Cuchilla #10']});
+const gPies=(ref,...extra)=>({t:'Pies afeitados',fig:'pies',do:[`Afeita el pie a contrapelo, hasta justo debajo de los huesos de la muñeca ${ref('lamb')}`,`Separa los dedos con el pulgar para llegar al pelo de en medio, y repasa también por debajo ${ref('shy')}`,...extra],spec:['Cuchilla #10','A contrapelo']});
+const gColaBase=(ref,...extra)=>({t:'Base de la cola',fig:'colabase',do:[`Afeita la base de la cola y termina en una V invertida sobre la grupa ${ref('lamb')}`,`Si la cola nace baja, sube un poco la V hacia el lomo ${ref('lamb')}`,...extra],spec:['Cuchilla #10']});
+const gTalla=ref=>`<li>Talla del caniche gigante: más de 45 cm y hasta 60 cm a la cruz, con 2 cm de margen ${ref('fci')}. En Estados Unidos, más de 15 pulgadas, unos 38 cm ${ref('pca')}.</li>`;
+const gNoExpo=ref=>`<li>Es un corte de compañía: no está entre los arreglos que la FCI admite en exposición, y presentarse con otro corte descalifica ${ref('fci')}.</li>`;
+const gAvisoCara=ref=>`<div class="warn"><b>No coinciden en la cuchilla de cara y pies</b>Kathy Rose usa la #10 en la cara ${ref('lamb')}, y un criador avisa de que la #20, la #30 y la #40 pueden quemar la piel ${ref('shy')}. El American Kennel Club propone la #15 o la #30 ${ref('akcp')}, y Andis, de la #10 a la #15 y la #30 ${ref('andis')}. Si no conoces la piel del perro, la #10 es la que más pelo deja.</div>`;
+const gSeg=(ref,x='')=>`${x}<li>No pases la máquina con peine por un manto con nudos: el peine no avanza. Quítalos antes o corta más corto ${ref('ag')}.</li>${SEG(ref)}`;
+const gIntro=(ref,k,quien)=>`<p>Primero uñas, oídos y zona higiénica, como se trabaja en la peluquería; después la preparación del pelo y el corte, siguiendo a ${quien} ${ref(...k)}. Marca cada paso al terminarlo; se guarda en este móvil.</p>`;
+const gTools=[['Carda y peine metálico','Cepillar hasta la piel y comprobar que no quedan nudos',['akcp','ag']],['Cortaúñas y polvo cortasangre','Solo la punta de la uña',['akc','akcp']],['Secador','Estirar el rizo antes de cortar',['cd']],['Cuchilla #15','Almohadillas',['andis']]];
+const gMonio='<dt>Moño</dt><dd>El pelo largo de la parte de arriba de la cabeza del caniche; aquí se recorta en redondo, sin goma.</dd>';
+const gCruz='<dt>Cruz</dt><dd>El punto más alto del lomo, entre los hombros.</dd>';
+const gBisel='<dt>Bisel</dt><dd>Borde cortado en inclinado, para que no se vea un escalón.</dd>';
+const gPuno='<dt>Puño</dt><dd>El borde del pelo de la pata, justo encima del pie afeitado.</dd>';
+const gBraz='<dt>Brazalete</dt><dd>Bola de pelo que se deja en la parte baja de la pata, entre zonas afeitadas.</dd>';
+const MMCUCH=[['#40',.25],['#30',.5],['#15',1.2],['#10',1.5]];
+
+FICHAS['gigante-cordero']=(()=>{
+const SRC=gsrc('lamb','pup','l2l','shy','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,...GCOLA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño y orejas sin forma','Cara y garganta con pelo','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte cordero terminado','Moño redondo','Cara y garganta afeitadas','Cuerpo corto e igualado','Patas más llenas, en cilindro','Pies afeitados','Cola en pompón'),
+ cuerpo:pf('Peluquera pasando la máquina con peine por el lomo del caniche gigante','Empezar unos centímetros por debajo de la nuca','Peine #0 hacia la cola','Parar a unos 5 cm por encima del corvejón'),
+ patas:pf('Peluquera pasando la máquina con un peine más largo por la pata del caniche gigante','Peine #A, más largo que el del cuerpo','Salir antes de llegar al borde de la pata'),
+ lomo:pf('Peluquera igualando el lomo del caniche gigante con tijera recta','Lomo recto, a nivel','Bisel junto a la base de la cola'),
+ vientre:pf('Peluquera marcando la línea del vientre del caniche gigante con tijera curva','Ijada: donde sube la línea','Seguir la barriga hacia el pecho'),
+ traseras:pf('Peluquera dando forma a la pata trasera del caniche gigante','Cadera y muslo redondeados','Curva hacia dentro hasta encima del corvejón','Puño igualado'),
+ delanteras:pf('Peluquera dando forma de cilindro a las patas delanteras del caniche gigante','Pata estirada hacia delante','Línea recta por detrás, hasta la cruz'),
+ cola:pf('Peluquera redondeando el pompón de la cola del caniche gigante','Peinar hacia la punta y recortar','Bola redonda'),
+ monio:pf('Peluquera recortando el moño del caniche gigante con tijera recta','Tijera inclinada unos 45° hacia fuera','Visera sobre los ojos','Punto más alto, justo delante de la nuca'),
+ orejas:pf('Peluquera igualando el borde de la oreja del caniche gigante','Peinar hacia abajo','Recortar solo el borde')
+};
+const steps=[...gPrep(ref),gCara(ref),gPies(ref),gColaBase(ref),
+ {t:'Cuerpo con máquina',fig:'cuerpo',do:[`Peine #0 (unos 16 mm) sobre la cuchilla #30 ${ref('lamb','wahl')}`,`Empieza unos centímetros por debajo de la nuca y sigue por cuello, lomo, costados y barriga ${ref('lamb')}`,`Si el lomo se hunde detrás de la cruz, usa ahí un peine algo más largo ${ref('lamb')}`,`Baja por la grupa y la parte de atrás del muslo hasta unos 5 cm por encima del corvejón, y sal antes del pelo de la pata ${ref('lamb')}`],spec:['Peine #0','Cuchilla #30']},
+ {t:'Patas con máquina',fig:'patas',do:[`Peine #A (unos 19 mm), algo más largo que el del cuerpo ${ref('lamb','wahl')}`,`Patas traseras: por dentro y por fuera. Delanteras: por delante y por los lados ${ref('lamb')}`,`Sal antes de llegar a la parte baja de delante de la pata trasera y a la de atrás de la delantera: así queda pelo para formar el cilindro ${ref('lamb')}`],spec:['Peine #A','Cuchilla #30']},
+ {t:'Lomo y grupa a tijera',fig:'lomo',do:[`Tijera recta: haz un bisel junto a la base de la cola y deja el lomo a nivel ${ref('lamb')}`,`Curva la cadera y redondea la parte de fuera del muslo ${ref('lamb')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Vientre y cintura',fig:'vientre',do:[`Tijera curva puesta al revés para marcar la ijada; después dale la vuelta y sigue la línea de la barriga ${ref('lamb')}`,`Entalla un poco la cintura, sin exagerar ${ref('lamb')}`],spec:['Tijera curva']},
+ {t:'Patas traseras',fig:'traseras',do:[`Curva hacia dentro la parte de atrás del muslo, hasta encima del corvejón ${ref('lamb')}`,`Levanta la pata con la rodilla doblada, recorta hasta la rodilla y gira hacia la ijada ${ref('lamb')}`,`Iguala el borde de abajo de los puños ${ref('lamb')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Pecho y patas delanteras',fig:'delanteras',do:[`Haz un bisel en el collar de la garganta para unirlo con el cuello ${ref('lamb')}`,`Lleva la pata hacia delante y quita los pelos sueltos ${ref('lamb')}`,`Por detrás, una línea recta que sube hacia la cruz ${ref('lamb')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Pompón de la cola',fig:'cola',do:[`Peina hacia la punta y recorta las puntas; si el hueso de la cola es corto, deja más pelo ${ref('lamb')}`,`Peina hacia la base, redondea el borde, ahueca y termina en bola ${ref('lamb')}`],spec:['Tijera curva','Peine']},
+ {t:'Moño',fig:'monio',do:[`Tijera recta larga, inclinada unos 45° hacia fuera, de lado a lado sobre el puente de la nariz: forma una visera sobre los ojos ${ref('lamb')}`,`Sigue por encima de las orejas, también hacia fuera, para que la cabeza no quede en punta ${ref('lamb')}`,`Redondea las esquinas y funde la parte de atrás con el cuello con tijera curva ${ref('lamb')}`,`El punto más alto queda justo delante de la nuca ${ref('lamb')}`],spec:['Tijera recta larga','Tijera curva']},
+ {t:'Orejas',fig:'orejas',do:[`Peina el pelo recto hacia abajo y recorta solo los bordes ${ref('lamb')}`],spec:['Tijera','Peine']},
+ {t:'Repaso final',fig:'final',do:[`Comprueba que cabeza y cola guardan equilibrio con el cuerpo ${ref('l2l')}`,`Con la tijera, solo repasa: el largo ya lo ha dado la máquina ${ref('pup')}`],spec:['Peine','Tijera curva']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Peine #0 sobre cuchilla #30','Cuerpo',['lamb','wahl']],['Peine #A sobre cuchilla #30','Patas',['lamb','wahl']],['Tijera recta larga','Lomo y moño',['lamb']],['Tijera curva','Vientre, muslos, moño y cola',['lamb']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-cordero-pasos-hechos',ba:[],
+ blades:[...MMCUCH.slice(1),['#0',16],['#A',19],['#E',25]],
+ sub:'cuerpo corto y patas más llenas',
+ facts:[['Cuerpo',`Peine #0 (unos 16 mm) sobre cuchilla #30 ${ref('lamb','wahl')}`],['Cabeza',`Cara con #10; moño a tijera ${ref('lamb')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies y base de la cola ${ref('lamb')}.</li><li><b>Corto, con peine:</b> cuello, lomo, costados y barriga ${ref('lamb')}.</li><li><b>Más lleno:</b> patas en forma de cilindro ${ref('lamb')}.</li><li><b>Redondo, a tijera:</b> moño y pompón de la cola ${ref('lamb')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}${gNoExpo(ref)}</ul>
+ <div class="warn"><b>No hay un único largo para el cuerpo</b>Kathy Rose usa el peine #0 en el cuerpo y el #A en las patas ${ref('lamb')}. En su corte cachorro, muy parecido, deja las patas aún más largas, con el #E ${ref('pup')}. Andis da para el cuerpo del caniche desde la #7 (3,2 mm) hasta la ¾″HT (19 mm), y después peines ${ref('andis')}. El American Kennel Club, de la #4 a la #7 ${ref('akcp')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['lamb'],'Kathy Rose'),
+ s3:gSeg(ref),
+ s4:`<div><b>Cordero corto</b><p>El de esta ficha: #0 en el cuerpo y #A en las patas ${ref('lamb')}.</p></div><div><b>Patas más llenas</b><p>Peine #E en las patas; se acerca al corte cachorro ${ref('pup')}.</p></div><div><b>Cuerpo más corto</b><p>Cuchillas de la #4 a la #7, sin peine ${ref('akcp')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #0, #A y #E son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:gMonio+gCruz+gBisel+gPuno+GL.contra+GL.peine+GL.corv+GL.ij+GL.fundir,
+ nota:`La guía principal no dice la talla del caniche: en un gigante, ajusta los centímetros a su tamaño ${ref('lamb')}. Del vídeo de Learn2GroomDogs, que sí es de un caniche gigante, solo se ha podido leer la descripción ${ref('l2l')}. No se da una medida para el moño porque ninguna fuente la indica.`,foot:FOOT};
+})();
+
+FICHAS['gigante-teddy']=(()=>{
+const SRC=gsrc('rose16','bh','bh26','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Pelo sobre los ojos','Hocico sin forma','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte Teddy terminado','Cabeza redonda','Hocico con pelo y redondeado','Orejas fundidas con la cabeza','Cuerpo corto e igualado','Patas en columna','Pies redondos, con pelo'),
+ cuello:pf('Peluquera pasando la máquina por la mandíbula y el pecho del caniche gigante','Levantar la cabeza','Peine #0 a favor del pelo, hacia el pecho'),
+ cuerpo:pf('Peluquera pasando la máquina con peine por el lomo del caniche gigante','Empezar 8-10 cm por detrás del cráneo','Peine #0, a favor del pelo'),
+ grupa:pf('Peluquera pasando la máquina por la grupa y el muslo del caniche gigante','Grupa y parte de atrás del muslo','Parar justo encima del corvejón'),
+ patas:pf('Peluquera pasando la máquina con un peine largo por la pata del caniche gigante','Peine #E, a favor del pelo'),
+ pies:pf('Peluquera redondeando el pie del caniche gigante con tijera curva','Recto por delante','Lados cuadrados y esquinas redondeadas'),
+ cola:pf('Peluquera fundiendo la cola del caniche gigante con el lomo','Sin escalón entre lomo y cola','Recortar por debajo'),
+ traseras:pf('Vista trasera del caniche gigante mientras se recortan las patas','Dos columnas paralelas','Corvejón redondeado hacia arriba'),
+ vientre:pf('Peluquera marcando la línea del vientre del caniche gigante','Ijada','Tijera curva siguiendo la barriga'),
+ delanteras:pf('Peluquera recortando la pata delantera del caniche gigante con tijera recta larga','Tijera recta, trabajando hacia abajo','Columna recta'),
+ ojos:pf('Peluquera despejando el ángulo del ojo del caniche gigante','Ángulo del ojo despejado','No dejar calvo el puente de la nariz'),
+ mejillas:pf('Peluquera recortando la mejilla del caniche gigante con la oreja doblada','Peine #1 delante de la oreja','Oreja doblada hacia atrás','Sujetar la mandíbula'),
+ cabeza:pf('Peluquera redondeando la cabeza del caniche gigante','Coronilla, de atrás hacia delante','Fundir con la oreja','Hocico redondo'),
+ orejas:pf('Peluquera recortando la oreja del caniche gigante con tijera curva larga','Borde redondeado')
+};
+const steps=[...gPrep(ref),
+ {t:'Mandíbula, cuello y pecho',fig:'cuello',do:[`Levanta la cabeza y pasa el peine #0 por la línea de la mandíbula, a favor del pelo ${ref('rose16')}`,`Baja por el pecho, los hombros y los lados del cuello ${ref('rose16')}`],spec:['Peine #0','Cuchilla #30','A favor del pelo']},
+ {t:'Lomo, costados y barriga',fig:'cuerpo',do:[`Empieza unos 8-10 cm por detrás del cráneo y sigue por cuello, lomo y costados, a favor del pelo ${ref('rose16')}`,`En la barriga, pasa el peine a contrapelo, de atrás hacia delante ${ref('rose16')}`],spec:['Peine #0','Cuchilla #30']},
+ {t:'Grupa y muslos',fig:'grupa',do:[`Con el mismo peine, baja por la grupa y la parte de atrás del muslo hasta justo encima del corvejón ${ref('rose16')}`],spec:['Peine #0']},
+ {t:'Patas con máquina',fig:'patas',do:[`Peine #E (unos 25 mm) en las patas traseras, a favor del pelo, y después en las delanteras ${ref('rose16','wahl')}`],spec:['Peine #E','A favor del pelo']},
+ {t:'Pies',fig:'pies',do:[`Tijera curva: recorta recto por delante, cuadra los lados y luego redondea las esquinas ${ref('rose16')}`,`En el Teddy los pies quedan redondos y con pelo; no se afeitan ${ref('rose16')}`],spec:['Tijera curva']},
+ {t:'Cola',fig:'cola',do:[`Funde la cola con el lomo y recorta la parte de abajo ${ref('rose16')}`,`No marques una franja afeitada en la base ${ref('rose16')}`],spec:['Tijera curva']},
+ {t:'Patas traseras',fig:'traseras',do:[`Recorta en dos columnas paralelas; levanta la pata contraria para llegar al interior ${ref('rose16')}`,`Con el corvejón al borde de la mesa, redondéalo hacia arriba ${ref('rose16')}`,`Funde la cadera y la parte alta del muslo ${ref('rose16')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Vientre',fig:'vientre',do:[`Con tijera curva, marca la ijada y sigue la línea de la barriga ${ref('rose16')}`,`Para llegar a la axila, gira el codo hacia fuera ${ref('bh26')}`],spec:['Tijera curva']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Por fuera, tijera recta larga trabajando hacia abajo ${ref('rose16')}`,`Después, el interior de las dos patas ${ref('rose16')}`],spec:['Tijera recta larga']},
+ {t:'Ojos',fig:'ojos',do:[`Recorta el ángulo de los ojos con tijera de entresacar ${ref('rose16')}`,`No dejes calvo el puente de la nariz ${ref('rose16')}`],spec:['Tijera de entresacar']},
+ {t:'Mejillas',fig:'mejillas',do:[`Peine #1 (unos 13 mm) en la mejilla, delante de la oreja ${ref('rose16','wahl')}`,`Dobla la oreja hacia atrás y sujeta la mandíbula ${ref('rose16')}`],spec:['Peine #1']},
+ {t:'Coronilla y hocico',fig:'cabeza',do:[`Coronilla con el peine #E, de atrás hacia delante ${ref('rose16')}`,`Funde las orejas con la coronilla y redondea el hocico y la mandíbula con tijera de entresacar de dientes anchos ${ref('rose16')}`,`Busca una cabeza redonda, con las orejas dentro de ese contorno ${ref('bh26')}`],spec:['Peine #E','Tijera de entresacar']},
+ {t:'Orejas',fig:'orejas',do:[`Recorta el borde con tijera curva larga ${ref('rose16')}`],spec:['Tijera curva larga']},
+ {t:'Repaso final',fig:'final',do:[`Levanta la cola y repasa los bordes ${ref('rose16')}`,`Peina entre pasada y pasada para sacar el pelo ya cortado ${ref('bh26')}`],spec:['Peine','Tijera de entresacar']}
+];
+const tools=[['Peine #0 sobre cuchilla #30','Cuerpo, cuello, pecho y muslos',['rose16','wahl']],['Peine #E','Patas y coronilla',['rose16','wahl']],['Peine #1','Mejillas',['rose16','wahl']],['Cuchilla #10','Zona higiénica',['andis']],['Tijera curva','Pies, vientre y orejas',['rose16']],['Tijera recta larga','Patas delanteras',['rose16']],['Tijera de entresacar','Ojos, cabeza y hocico',['rose16']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-teddy-pasos-hechos',ba:[],
+ blades:[...MMCUCH.slice(1),['#1',13],['#0',16],['#A',19],['#E',25]],
+ sub:'cara y pies con pelo, todo redondeado',
+ facts:[['Cuerpo',`Peine #0 (unos 16 mm) sobre cuchilla #30 ${ref('rose16','wahl')}`],['Cabeza',`Coronilla con peine #E (unos 25 mm) y tijera ${ref('rose16','wahl')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Corto, con peine #0:</b> cuerpo, cuello, pecho y muslos ${ref('rose16')}.</li><li><b>Más lleno, con peine #E:</b> patas y coronilla ${ref('rose16')}.</li><li><b>Con pelo y redondos:</b> cara y pies; no se afeitan ${ref('rose16')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}${gNoExpo(ref)}</ul>
+ <div class="warn"><b>Las fuentes no coinciden en el largo</b>Kathy Rose usa el peine #0, unos 16 mm, en todo el cuerpo ${ref('rose16','wahl')}. Blake Hernandez, en un cachorro de caniche gigante, deja ¾″ (unos 19 mm) en el cuerpo, ½″ (unos 13 mm) en la parte de atrás del muslo y ⅝″ (unos 16 mm) en la punta del pecho ${ref('bh')}. En un Teddy de concurso usa ⅝″ en el cuerpo ${ref('bh26')}.</div>`,
+ s2:gIntro(ref,['rose16'],'Kathy Rose'),
+ s3:gSeg(ref,`<li>Mejillas: sujeta la mandíbula mientras pasas la máquina ${ref('rose16')}.</li>`),
+ s4:`<div><b>Primer Teddy de un cachorro</b><p>Cuerpo a ¾″; solo se despeja el entrecejo y se recorta la visera, y las orejas no se tocan ${ref('bh')}.</p></div><div><b>Teddy de concurso</b><p>Cuerpo a ⅝″, pies en bisel y cabeza redonda con las orejas dentro del contorno ${ref('bh26')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #1, #0, #A y #E son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:GL.favor+GL.contra+GL.peine+GL.cor+GL.corv+GL.ij+GL.entre+GL.fundir,
+ nota:`Hay otra ficha, «Caniche: corte Teddy (osito)», con la versión de Kathy Rose de 2013 sin talla concreta. Esta sigue su guía para caniche gigante ${ref('rose16')}. Kathy Rose avisa de que, con una máquina con aspiración, el peine deja el pelo más o menos una medida más corto ${ref('rose16')}.`,foot:FOOT};
+})();
+
+FICHAS['gigante-deportivo']=(()=>{
+const SRC=gsrc('igs','lamb','shy','ukc','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,...GCOLA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño sin forma','Cara con pelo','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte deportivo terminado','Moño corto y redondeado','Cara afeitada','Cuerpo corto','Patas en cilindro','Pies afeitados a la vista','Cola en pompón'),
+ cuello:pf('Peluquera pasando la máquina por el cuello y el hombro del caniche gigante','Empezar debajo de la oreja','Salir al llegar a la pata','Dejar el pecho y la nuca para después'),
+ lomo:pf('Peluquera pasando la máquina por el lomo del caniche gigante','De la cruz a las caderas','Dejar un saliente de pelo detrás de la cola'),
+ vientre:pf('Peluquera pasando la máquina por la axila y la barriga del caniche gigante','Limpiar la axila','Barriga corta'),
+ traseras:pf('Peluquera marcando con la máquina la curva de la pata trasera del caniche gigante','Desde debajo del hueso de la nalga','Curva hacia el corvejón'),
+ biseles:pf('Peluquera haciendo el bisel sobre el pie del caniche gigante','Peinar el pelo hacia abajo','Primero por detrás, luego por delante'),
+ patastij:pf('Peluquera recortando a tijera las patas traseras del caniche gigante','Tijera curva en el bisel','Tijera recta hacia arriba','Mismo final en las dos patas'),
+ delanteras:pf('Peluquera dando forma de cilindro a la pata delantera del caniche gigante','Cilindro recto, igual de ancho arriba y abajo'),
+ cola:pf('Peluquera redondeando el pompón de la cola del caniche gigante','Peinar de la base a la punta','Pompón redondo'),
+ pecho:pf('Peluquera fundiendo las patas con el pecho del caniche gigante','Tijera curva al revés, de la pata al pecho','Fundir con el cuello'),
+ monio:pf('Peluquera recortando la visera del moño del caniche gigante','Visera sobre los ojos','Bisel alrededor de la oreja','Sin línea entre moño y cuello'),
+ orejas:pf('Peluquera recortando la oreja del caniche gigante en media luna','Borde en media luna','Las dos orejas iguales')
+};
+const steps=[...gPrep(ref),gCara(ref),gPies(ref),gColaBase(ref),
+ {t:'Cuello y hombros',fig:'cuello',do:[`Peina el pelo hacia arriba y hacia fuera ${ref('igs')}`,`Baja desde debajo de la oreja por el cuello y el hombro, y ve separando la máquina al llegar a la pata ${ref('igs')}`,`Deja el pecho y la nuca para después ${ref('igs')}`],spec:['Peine #1 o #2','Cuchilla #30']},
+ {t:'Lomo',fig:'lomo',do:[`Corto de la cruz a las caderas; luego roza solo por encima hasta el hueso de la nalga ${ref('igs')}`,`Deja un saliente de pelo detrás de la cola ${ref('igs')}`],spec:['Peine #1 o #2','Cuchilla #30']},
+ {t:'Axilas y barriga',fig:'vientre',do:[`Limpia bien la axila ${ref('igs')}`,`Levanta al perro por las patas delanteras y pasa la máquina por la barriga ${ref('igs')}`],spec:['Peine #1 o #2']},
+ {t:'Patas traseras con máquina',fig:'traseras',do:[`Peine #1 sobre la cuchilla #30 ${ref('igs')}`,`De debajo del hueso de la nalga hasta donde se dobla la pata; después, en curva hacia el corvejón, para que se note el ángulo ${ref('igs')}`],spec:['Peine #1','Cuchilla #30']},
+ {t:'Biseles de los pies',fig:'biseles',do:[`Peina el pelo hacia abajo, sobre la línea afeitada, y corta por detrás del pie y luego por delante ${ref('igs')}`],spec:['Tijera curva']},
+ {t:'Patas traseras a tijera',fig:'patastij',do:[`Tijera curva en el bisel y recta hacia arriba ${ref('igs')}`,`Marca hasta dónde llega la pata para que las dos terminen a la misma altura, y repasa el interior ${ref('igs')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Tijera recta: forma de cilindro ${ref('igs')}`,`Comprueba la redondez con la tijera curva ${ref('igs')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Pompón de la cola',fig:'cola',do:[`Peina de la base a la punta, recorta la punta y redondea con tijera curva ${ref('igs')}`],spec:['Tijera curva']},
+ {t:'Pecho',fig:'pecho',do:[`Tijera curva al revés, subiendo por delante de la pata para fundirla con el pecho; al llegar al esternón, dale la vuelta y funde con el cuello ${ref('igs')}`],spec:['Tijera curva']},
+ {t:'Moño y nuca',fig:'monio',do:[`Funde el cuello con el lomo con la tijera curva al revés ${ref('igs')}`,`Haz un bisel alrededor de la oreja y una visera sobre los ojos ${ref('igs')}`,`Funde el moño con el cuello, sin que se vea línea ${ref('igs')}`],spec:['Tijera curva']},
+ {t:'Orejas',fig:'orejas',do:[`Peina y recorta la parte de abajo en bisel, como una media luna ${ref('igs')}`,`Comprueba que las dos tienen el mismo largo y la misma forma ${ref('igs')}`],spec:['Tijera curva']},
+ {t:'Repaso final',fig:'final',do:[`Comprueba que cuerpo y patas siguen la silueta del perro ${ref('pca')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Peine #1 o #2 sobre cuchilla #30','Cuerpo y patas traseras',['igs','wahl']],['Cuchilla #5FC','Cuerpo más corto',['igs','andis']],['Tijera recta','Patas',['igs']],['Tijera curva','Biseles, cola, pecho, moño y orejas',['igs']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-deportivo-pasos-hechos',ba:[],
+ blades:[...MMCUCH.slice(1),['#5FC',6.3],['#2',10],['#1',13]],
+ sub:'corto y práctico, sigue la silueta',
+ facts:[['Cuerpo',`Peine #1 o #2 sobre cuchilla #30, o cuchilla #5F ${ref('igs')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño a tijera ${ref('igs')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies y base de la cola ${ref('pca','ukc')}.</li><li><b>Corto:</b> cuerpo y patas; las patas pueden quedar algo más largas ${ref('pca')}.</li><li><b>Redondeado:</b> moño a tijera y pompón en la punta de la cola ${ref('pca')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>En Estados Unidos, el pelo del cuerpo del corte deportivo no pasa de 1 pulgada, 2,5 cm. Solo se admite en algunas clases especiales ${ref('pca')}.</li><li>La FCI no lo nombra entre los arreglos admitidos en exposición, y otro corte descalifica ${ref('fci')}.</li></ul>
+ <div class="warn"><b>Largo del cuerpo: hay varias opciones</b>iGroomHub usa la cuchilla #5F para un cuerpo ceñido, y el peine #1 o #2 sobre la #30 si se quiere más largo ${ref('igs')}. El American Kennel Club propone cuchillas de la #4 a la #7 ${ref('akcp')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['igs'],'iGroomHub'),
+ s3:gSeg(ref),
+ s4:`<div><b>Con crin</b><p>Se puede dejar más pelo en la nuca, como una crin ${ref('igs')}.</p></div><div><b>Muy corto</b><p>Cuerpo con la cuchilla #5F ${ref('igs')}, unos 6 mm ${ref('andis')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #2 y #1 son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:gMonio+gCruz+gBisel+'<dt>Hueso de la nalga</dt><dd>La punta de hueso que se toca detrás, debajo de la cola.</dd>'+GL.peine+GL.corv+GL.fundir,
+ nota:`iGroomHub no explica cómo afeitar la cara, los pies y la base de la cola: esos tres pasos salen de la guía del corte cordero de Kathy Rose ${ref('lamb')}. Tampoco dice los milímetros de sus peines; se han puesto los de la numeración antigua de Wahl ${ref('wahl')}, así que compruébalos.`,foot:FOOT};
+})();
+
+FICHAS['gigante-continental']=(()=>{
+const SRC=gsrc('zc','igc','lamb','shy','l2c','ukc','dogs');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,
+ antes:pf('Caniche gigante de perfil con todo el pelo largo antes del corte','Melena larga, sin separar del resto','Cara con pelo','Parte trasera con pelo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte continental terminado','Moño','Melena redonda (chaqueta)','Rosetón sobre la cadera','Parte trasera afeitada','Brazalete trasero','Brazalete delantero','Cola en pompón'),
+ cola:pf('Peluquera dando forma al pompón de la cola del caniche gigante','Primer cuarto de la cola, afeitado','Pompón lleno y redondo'),
+ linea:pf('Peluquera separando el pelo del caniche gigante detrás de las costillas','Última costilla','Línea que separa la melena','Melena recogida hacia delante'),
+ traseras:pf('Peluquera afeitando la pata trasera del caniche gigante','Empezar unos 2,5 cm por encima del corvejón','Línea algo más baja por delante'),
+ vientre:pf('Peluquera afeitando la barriga del caniche gigante','Hasta la línea de la melena'),
+ rosetones:pf('Peluquera marcando los rosetones sobre las caderas del caniche gigante','Rosetón sobre el hueso de la cadera','Franja estrecha en el centro del lomo'),
+ redondear:pf('Peluquera redondeando un rosetón del caniche gigante con tijera','Círculo algo abombado','Los dos iguales y bajos'),
+ braztras:pf('Peluquera dando forma al brazalete trasero del caniche gigante','Forma ovalada','Más bajo por delante'),
+ brazdel:pf('Peluquera afeitando la pata delantera por encima del brazalete','A la altura del brazalete trasero','Afeitar hasta la punta del codo'),
+ melena:pf('Peluquera redondeando la melena del caniche gigante','Melena en bola redonda','Más corta en el codo y el pecho'),
+ cabeza:pf('Peluquera arreglando el moño y las orejas del caniche gigante','Moño en equilibrio con la melena','Puntas de las orejas igualadas')
+};
+const steps=[...gPrep(ref),gCara(ref,`Garganta sensible: afeita desde la oreja hacia abajo ${ref('zc')}`),gPies(ref,`Termina la línea en el pie, sin subir por el tobillo; si dudas, déjala más baja ${ref('zc')}`),
+ {t:'Cola',fig:'cola',do:[`Afeita más o menos el primer cuarto de la cola y deja el resto para el pompón ${ref('zc')}`,`Redondea el pompón, lleno, con tijera curva ${ref('zc')}`],spec:['Máquina','Tijera curva']},
+ {t:'Marcar la línea de la melena',fig:'linea',do:[`Con el perro de pie y cuadrado, separa el pelo alrededor del cuerpo a la altura de la última costilla ${ref('zc','igc')}`,`En un gigante: de 4 a 5 cm por detrás de la última costilla, según Dog Grooming Tutorial ${ref('zc')}. iGroomHub la pone algo por delante de la costilla: lee el aviso de «Antes y después» ${ref('igc')}`,`Recoge la melena hacia delante para no cortarla ${ref('zc')}`,`Aléjate y mira el equilibrio antes de cortar: decide la silueta primero ${ref('igc')}`],spec:['Peine','Venda o laca para recoger']},
+ {t:'Afeitar las patas traseras',fig:'traseras',do:[`Empieza unos 2,5 cm por encima del corvejón ${ref('zc')}`,`Inclina la línea un poco hacia abajo por delante, para marcar el ángulo de la pata ${ref('zc')}`],spec:['Máquina, cuchilla corta']},
+ {t:'Afeitar la barriga',fig:'vientre',do:[`Desde justo encima de los genitales hasta la línea de la melena ${ref('zc')}`],spec:['Máquina, cuchilla corta']},
+ {t:'Marcar los rosetones',fig:'rosetones',do:[`Colócalos sobre los huesos de la cadera, con 0,5-2,5 cm entre uno y otro ${ref('zc')}`,`En un gigante, cada rosetón mide unos 9-10 cm de ancho; usa una plantilla ${ref('zc')}`,`Marca primero el círculo entero con tijera y pasa la máquina solo por las líneas ya marcadas ${ref('igc')}`,`Franja estrecha por el centro del lomo, de la cola a la melena ${ref('zc','igc')}`],spec:['Plantilla redonda','Tijera','Cuchilla #40']},
+ {t:'Redondear los rosetones',fig:'redondear',do:[`Afeita lo que queda alrededor, hasta la línea de la melena ${ref('zc')}`,`Peina hacia arriba y hacia fuera y recorta en círculo, algo abombado y bajo ${ref('zc')}`,`Los dos tienen que ser iguales ${ref('zc')}`],spec:['Cuchilla #40','Tijera curva']},
+ {t:'Brazaletes traseros',fig:'braztras',do:[`Forma ovalada alrededor del corvejón, más baja por delante ${ref('zc')}`,`Reparte el pelo: un tercio por dentro de la pata y dos tercios por fuera ${ref('igc')}`],spec:['Tijera curva']},
+ {t:'Patas delanteras y brazaletes',fig:'brazdel',do:[`Empieza a la altura del brazalete trasero y afeita hasta la punta del codo ${ref('zc')}`,`Los brazaletes de delante son más redondos que los de atrás, en proporción con ellos ${ref('zc')}`],spec:['Máquina','Tijera curva']},
+ {t:'Melena',fig:'melena',do:[`Peina y recorta la melena en bola redonda ${ref('zc')}`,`Más ceñida en los codos y el pecho; levanta las orejas para recortar debajo ${ref('zc')}`,`Repasa la línea de la barriga y las axilas ${ref('igc')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Moño y orejas',fig:'cabeza',do:[`Recoge el moño; si es demasiado largo para el conjunto, recórtalo ${ref('zc')}`,`Peina el pelo de las orejas hacia abajo e iguala las puntas ${ref('zc')}`],spec:['Gomas','Tijera','Peine']},
+ {t:'Repaso final',fig:'final',do:[`Mira el equilibrio: pompón de la cola con moño, y brazaletes de delante con los de atrás ${ref('zc')}`,`Demasiado pelo hace que el caniche parezca tosco ${ref('zc')}`],spec:['Peine','Tijera curva']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Cuchilla #40','Alrededor de los rosetones (lee el aviso)',['zc']],['Tijera curva','Pompón, rosetones, brazaletes y melena',['zc']],['Tijera recta','Melena',['igc']],['Plantilla redonda','Que los dos rosetones salgan iguales',['zc']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-continental-pasos-hechos',ba:[],
+ blades:MMCUCH,
+ sub:'corte clásico de exposición, con melena',
+ facts:[['Cuerpo',`Melena a tijera; parte trasera afeitada ${ref('zc')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño recogido ${ref('zc')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies, base de la cola y parte trasera ${ref('pca')}.</li><li><b>Largo:</b> melena, brazaletes en las cuatro patas y pompón en la cola ${ref('pca','zc')}.</li><li><b>Opcional:</b> los rosetones sobre las caderas ${ref('pca')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>En Estados Unidos es uno de los cortes de exposición a partir de los 12 meses ${ref('pca')}.</li><li>La FCI no usa el nombre «continental». Su arreglo «León» también lleva la parte trasera rasurada hasta las costillas ${ref('fci')}. Para competir, consulta antes el reglamento.</li><li>Es sobre todo un corte de exposición: pide mucho trabajo y casi no se elige para perros de compañía ${ref('dogs')}.</li></ul>
+ <div class="warn"><b>No coinciden en dónde acaba la melena</b>Dog Grooming Tutorial pone la línea de 4 a 5 cm por detrás de la última costilla en un gigante ${ref('zc')}. iGroomHub la pone por delante de la última costilla, a la distancia del ancho de un peine ${ref('igc')}.</div>
+ <div class="warn"><b>Ni en la altura de los brazaletes</b>Traseros: unos 2,5 cm por encima del corvejón ${ref('zc')}, o dos dedos ${ref('igc')}. Delanteros: a la misma altura que los de atrás ${ref('zc')}; para iGroomHub eso es media pata o un poco más ${ref('igc')}.</div>
+ <div class="warn"><b>Ni en la cuchilla de la parte trasera</b>Dog Grooming Tutorial usa la #40 ${ref('zc')}. iGroomHub avisa de que la #40 puede quemar una piel que nunca ha estado al aire, y en cachorros usa la #10 o la #15 ${ref('igc')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['zc','igc'],'Dog Grooming Tutorial e iGroomHub'),
+ s3:gSeg(ref,`<li>La primera vez que se afeita la parte trasera, evita la #40: esa piel no está acostumbrada al sol ${ref('igc')}.</li>`),
+ s4:`<div><b>Sin rosetones</b><p>Se afeita toda la parte trasera hasta la línea de la melena ${ref('zc')}.</p></div><div><b>Continental de mascota</b><p>El mismo dibujo, pero más corto y hecho con peines de máquina: menos trabajo, y va bien a perros activos y nadadores ${ref('l2c')}.</p></div><div><b>Continental modificado</b><p>Más corto que el tradicional, con el moño recortado en redondo ${ref('ukc')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}. La melena, los rosetones y los brazaletes van a tijera, sin peine de máquina ${ref('zc')}.</p>`,
+ gl:gBraz+'<dt>Rosetón</dt><dd>Círculo de pelo que se deja sobre cada cadera.</dd><dt>Melena o chaqueta</dt><dd>El pelo largo que cubre el pecho, los hombros y las costillas.</dd>'+gMonio.replace('; aquí se recorta en redondo, sin goma','')+GL.corv,
+ nota:`Dog Grooming Tutorial es una web de tutoriales y su autor solo firma como Zsolt; por eso se ha comparado con iGroomHub ${ref('zc','igc')}. Learn2GroomDogs tiene un continental de mascota en un caniche gigante, pero el vídeo es de pago y no se sabe qué peines usa ${ref('l2c')}. No se da un largo para la melena porque ninguna fuente lo indica, ni se ha podido confirmar qué pide la FCI sobre el bigote ${ref('fci')}.`,foot:FOOT};
+})();
+
+FICHAS['gigante-ingles']=(()=>{
+const SRC=gsrc('zs','bhs','lamb','shy','ukc');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,
+ antes:pf('Caniche gigante de perfil con todo el pelo largo antes del corte','Melena sin separar del resto','Cara con pelo','Parte trasera con pelo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte inglés terminado','Moño','Melena redonda','Media luna afeitada en la ijada','Grupa con pelo corto','Dos brazaletes en cada pata trasera','Brazalete delantero','Cola en pompón'),
+ cola:pf('Peluquera dando forma al pompón de la cola del caniche gigante','Primer cuarto de la cola, afeitado','Pompón lleno y redondo'),
+ linea:pf('Peluquera separando el pelo del caniche gigante detrás de las costillas','Última costilla','Línea que separa la melena'),
+ vientre:pf('Peluquera afeitando la barriga del caniche gigante','Hasta la línea de la melena'),
+ bandabaja:pf('Peluquera marcando la banda baja en la pata trasera del caniche gigante','Banda estrecha, justo encima del corvejón'),
+ bandaalta:pf('Peluquera marcando la banda alta en la pata trasera del caniche gigante','Banda a la altura de la rodilla','Misma altura en las dos patas'),
+ brazaletes:pf('Peluquera dando forma a los brazaletes traseros del caniche gigante','Brazalete de abajo, ovalado','Brazalete de arriba, algo mayor'),
+ grupa:pf('Peluquera recortando la grupa del caniche gigante a tijera','Pelo plano y tupido','Bordes redondeados'),
+ luna:pf('Peluquera afeitando la media luna de la ijada del caniche gigante','Media luna marcada antes','Unida por delante a la línea de la melena'),
+ delanteras:pf('Peluquera afeitando la pata delantera del caniche gigante','Hasta la punta del codo','Brazalete a la altura del trasero de abajo'),
+ melena:pf('Peluquera redondeando la melena del caniche gigante','Trabajar de abajo hacia arriba','Más corta en el codo'),
+ cabeza:pf('Peluquera arreglando el moño y las orejas del caniche gigante','Moño en equilibrio con el conjunto','Puntas de las orejas igualadas')
+};
+const steps=[...gPrep(ref),gCara(ref,`Garganta sensible: afeita desde la oreja hacia abajo ${ref('zs')}`),gPies(ref,`Termina la línea en el pie, sin subir por el tobillo ${ref('zs')}`),
+ {t:'Cola',fig:'cola',do:[`Afeita más o menos un cuarto de la cola y deja tres cuartos para el pompón ${ref('zs')}`,`Por arriba y por los lados, hacia el cuerpo; por debajo, al revés, del cuerpo hacia fuera ${ref('zs')}`,`Peina y redondea el pompón con tijera curva ${ref('zs')}`],spec:['Máquina','Tijera curva']},
+ {t:'Marcar la línea de la melena',fig:'linea',do:[`Con el perro de pie, separa el pelo alrededor del cuerpo, por detrás de la última costilla ${ref('zs')}`,`En un gigante, unos 4-5 cm por detrás de la costilla; aléjate y ajusta ${ref('zs')}`,`Recoge la melena hacia delante con una venda ${ref('zs')}`,`Recorta un poco el pelo de la parte trasera para preparar la grupa y los brazaletes ${ref('zs')}`],spec:['Peine de púa','Venda']},
+ {t:'Barriga',fig:'vientre',do:[`Con la máquina hacia arriba, desde justo encima de los genitales hasta la línea de la melena ${ref('zs')}`],spec:['Máquina']},
+ {t:'Banda de abajo',fig:'bandabaja',do:[`Marca con tijera una banda estrecha justo encima del corvejón, alrededor de toda la pata ${ref('zs')}`,`Pasa una cuchilla estrecha hacia arriba: la banda queda de unos 6 mm ${ref('zs')}`,`Hazla fina al principio; ya la ensancharás si hace falta ${ref('bhs')}`],spec:['Tijera','Cuchilla estrecha']},
+ {t:'Banda de arriba',fig:'bandaalta',do:[`Busca con los dedos el centro de la rodilla y marca ahí otra banda, a la misma altura en todo el contorno ${ref('zs')}`,`Pasa la cuchilla estrecha hacia arriba, unos 6 mm ${ref('zs')}`,`Repite en la otra pata y míralo desde atrás: las bandas tienen que coincidir ${ref('zs')}`],spec:['Tijera','Cuchilla estrecha']},
+ {t:'Brazaletes traseros',fig:'brazaletes',do:[`Abajo: peina, quita las puntas sueltas y dale forma ovalada con tijera curva, inclinada de atrás hacia delante ${ref('zs')}`,`Arriba: un poco mayor que el de abajo ${ref('zs')}`,`Desde atrás, las patas se tienen que ver rectas y paralelas ${ref('zs')}`],spec:['Tijera curva']},
+ {t:'Grupa',fig:'grupa',do:[`Peina hacia arriba y recorta plano y tupido, a unos 1,3-2,5 cm según la talla ${ref('zs')}`,`Redondea el borde de atrás y únelo con el lomo ${ref('zs','bhs')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Media luna de la ijada',fig:'luna',do:[`Márcala antes con tiza o con la tijera ${ref('zs')}`,`Por delante se une a la línea de la melena; por detrás, la curva no pasa de donde la pata se une al cuerpo ${ref('zs')}`,`Afeita con cuchilla estrecha y repasa el borde ${ref('zs')}`],spec:['Tiza','Cuchilla estrecha']},
+ {t:'Patas delanteras y brazaletes',fig:'delanteras',do:[`Desde la altura del brazalete trasero de abajo, afeita por delante y por los lados hasta la punta del codo ${ref('zs')}`,`Por detrás, al revés: del codo hacia abajo ${ref('zs')}`,`Empieza con la línea algo alta: bajarla luego es más fácil ${ref('zs')}`,`Brazalete más largo que ancho, con bisel arriba y abajo ${ref('zs')}`],spec:['Máquina','Tijera curva']},
+ {t:'Melena',fig:'melena',do:[`Peina y da forma en círculos, de abajo hacia arriba ${ref('zs')}`,`Corta y ceñida en los codos; pecho redondo ${ref('zs')}`,`Levanta cada oreja y recorta debajo para que quede plana ${ref('zs')}`],spec:['Tijera curva']},
+ {t:'Moño y orejas',fig:'cabeza',do:[`Recoge el moño; acórtalo si es demasiado largo para el conjunto ${ref('zs')}`,`Peina el pelo de las orejas hacia abajo e iguala las puntas ${ref('zs')}`],spec:['Gomas','Tijera','Peine']},
+ {t:'Repaso final',fig:'final',do:[`Comprueba que los brazaletes de las dos patas son iguales y que se ve todo el pie afeitado ${ref('zs','pca')}`],spec:['Peine','Tijera curva']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Cuchilla #15, #30 o #40','Zonas afeitadas (lee el aviso)',['zs']],['Cuchilla estrecha','Bandas y media luna',['zs']],['Tijera curva','Pompón, brazaletes y melena',['zs','bhs']],['Tijera recta','Grupa y línea del vientre',['zs','bhs']],['Tiza','Marcar la media luna antes de afeitar',['zs']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-ingles-pasos-hechos',ba:[],
+ blades:MMCUCH,
+ sub:'clásico de exposición, con grupa y dobles brazaletes',
+ facts:[['Cuerpo',`Melena a tijera; grupa a 1,3-2,5 cm ${ref('zs')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño recogido ${ref('zs')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies, patas delanteras, base de la cola, una media luna en cada ijada y dos bandas en cada pata trasera ${ref('pca','ukc')}.</li><li><b>Corto, a tijera:</b> la grupa, como una manta de pelo ${ref('pca')}.</li><li><b>Largo:</b> melena, brazaletes y pompón de la cola ${ref('pca')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>En Estados Unidos es corte de exposición a partir de los 12 meses ${ref('pca')}.</li><li>La FCI admite un arreglo «Inglés»: parte del «León» y añade brazaletes en las patas traseras y un moño. Prohíbe la laca y cualquier otro producto para fijar el moño ${ref('fci')}.</li></ul>
+ <div class="warn"><b>La cuchilla depende de la piel y del color</b>Dog Grooming Tutorial usa la #40 en perros oscuros, 3-4 días antes de la exposición, y la #15 o la #30 en perros claros o de piel delicada, el día anterior ${ref('zs')}.</div>
+ <div class="warn"><b>No coinciden en cómo marcar las líneas</b>Dog Grooming Tutorial marca la banda de abajo igual de alta en todo el contorno de la pata ${ref('zs')}. Blake Hernandez la inclina 45° hacia delante desde la punta del corvejón, con la #40, en un inglés modificado y en un caniche mediano ${ref('bhs')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['zs'],'Dog Grooming Tutorial'),
+ s3:gSeg(ref,`<li>Con la #40 la piel queda muy expuesta: úsala solo en perros que la toleren ${ref('zs')}.</li>`),
+ s4:`<div><b>Inglés modificado</b><p>Más corto, con la chaqueta recortada y la rodilla redondeada ${ref('bhs')}.</p></div><div><b>Cuerpo acortado</b><p>La melena se puede dejar completa o recortar para equilibrar ${ref('ukc')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}. La grupa, la melena y los brazaletes van a tijera ${ref('zs')}.</p>`,
+ gl:gBraz+'<dt>Grupa</dt><dd>La parte de atrás del lomo, sobre las caderas.</dd><dt>Melena</dt><dd>El pelo largo que cubre el pecho, los hombros y las costillas.</dd>'+gMonio.replace('; aquí se recorta en redondo, sin goma','')+gBisel+GL.corv+GL.ij,
+ nota:`La guía principal es de una web de tutoriales cuyo autor solo firma como Zsolt ${ref('zs')}; la segunda, de una revista profesional, es de un caniche mediano y de una versión modificada ${ref('bhs')}. No se han encontrado guías completas y gratuitas de una escuela para este corte en caniche gigante. No se han incluido las lociones para la piel que nombra la guía: consúltalas con el veterinario.`,foot:FOOT};
+})();
+
+FICHAS['gigante-holandes']=(()=>{
+const SRC=gsrc('dutch','lamb','shy','retro','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño sin forma','Cara con pelo','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte holandés terminado','Moño redondo','Franja afeitada en el cuello','Chaqueta','Franja afeitada en la cintura','Cadera y patas llenas','Pies afeitados','Cola en pompón'),
+ punos:pf('Peluquera recortando con la máquina el puño de la pata del caniche gigante','Sujetar el pelo de la pata con la mano','Cuchilla #40 solo en lo que sobresale'),
+ colabase:pf('Peluquera afeitando la base de la cola del caniche gigante','V invertida sobre la grupa','Franja de 5 a 7,5 cm'),
+ franja:pf('Peluquera afeitando la franja central del lomo del caniche gigante, vista desde atrás','De la cruz a la cola','Una pasada de ancho'),
+ collar:pf('Peluquera afeitando la franja del cuello del caniche gigante','Por delante de la cruz','Donde iría un collar'),
+ cintura:pf('Peluquera afeitando la franja de la cintura del caniche gigante','Justo detrás de la última costilla','Esquinas en ángulo'),
+ cuerpo:pf('Peluquera pasando la máquina con peine por la chaqueta del caniche gigante','Peine #E','Salir antes del pelo de la pata'),
+ biseles:pf('Peluquera haciendo el bisel de las líneas del dibujo','Peinar el pelo sobre la zona afeitada','Cortar el borde inclinado'),
+ vientre:pf('Peluquera marcando el vientre y el lomo del caniche gigante','Ijada','Lomo recto'),
+ traseras:pf('Peluquera dando forma a la pata trasera del caniche gigante','Nalga redondeada','Curva hasta el corvejón','Lados paralelos'),
+ punotras:pf('Peluquera dando forma al puño trasero del caniche gigante','Forma de pirámide al revés'),
+ chaqueta:pf('Peluquera redondeando la chaqueta y el pecho del caniche gigante','Chaqueta redondeada','Línea del pecho'),
+ delanteras:pf('Peluquera recortando la pata delantera del caniche gigante','Cilindros paralelos'),
+ cola:pf('Peluquera redondeando el pompón de la cola del caniche gigante','Recortar la punta','Bola redonda'),
+ monio:pf('Peluquera recortando el moño del caniche gigante','Tijera a 45° delante de los ojos','Redondear el cuadrado'),
+ orejas:pf('Peluquera limpiando la línea entre el moño y la oreja del caniche gigante','Línea limpia','Puntas igualadas')
+};
+const steps=[...gPrep(ref),
+ {t:'Cara y garganta afeitadas',fig:'cara',do:[`Del ángulo de fuera del ojo hacia la oreja, a favor del pelo; afeita también delante de la oreja ${ref('dutch')}`,`Cuchilla #10 en la cara ${ref('lamb')}`,`Mejillas y puente de la nariz hasta los ojos, con una pequeña V invertida entre ellos ${ref('dutch')}`,`Garganta: collar en U, más o menos del largo del hocico ${ref('dutch')}`,`Hocico: estira el labio hacia atrás y tapa con el pulgar los bultitos del labio para no afeitarlos ${ref('dutch')}`,`Repasa a contrapelo solo si la piel lo tolera ${ref('dutch')}`],spec:['Cuchilla #10']},
+ gPies(ref),
+ {t:'Puños de las patas',fig:'punos',do:[`Sujeta el pelo de la pata con una mano y recorta con la #40 lo que sobresale ${ref('dutch')}`,`No claves la cuchilla en la piel ${ref('dutch')}`],spec:['Cuchilla #40']},
+ {t:'Base de la cola',fig:'colabase',do:[`Franja de 5 a 7,5 cm desde la base, terminada en V invertida sobre la grupa ${ref('dutch')}`,`Si la cola nace baja, sube la línea hacia el lomo ${ref('dutch')}`],spec:['Máquina']},
+ {t:'Franja del lomo',fig:'franja',do:[`Con el perro recto, ponte detrás y afeita de la cruz a la base de la cola, a favor del pelo ${ref('dutch')}`,`En un gigante, basta el ancho de una cuchilla #10 ${ref('dutch')}`,`Repasa la línea desde delante para que quede recta ${ref('dutch')}`],spec:['Cuchilla #10','A favor del pelo']},
+ {t:'Franja del cuello',fig:'collar',do:[`Une el lomo con la garganta por delante de la cruz, donde iría un collar ${ref('dutch')}`,`No bajes demasiado ${ref('dutch')}`],spec:['Cuchilla #10']},
+ {t:'Franja de la cintura',fig:'cintura',do:[`Línea vertical justo detrás de la última costilla ${ref('dutch')}`,`Perro largo: algo más adelante. Lomo corto: algo más atrás ${ref('dutch')}`,`Corta en ángulo las esquinas del dibujo ${ref('dutch')}`],spec:['Cuchilla #10']},
+ {t:'Cuerpo con peine',fig:'cuerpo',do:[`Peine #E (unos 25 mm) desde la línea del cuello hacia atrás ${ref('dutch','wahl')}`,`Sigue por la grupa y la parte de atrás del muslo y para antes del corvejón; en la cadera, solo roza ${ref('dutch')}`,`En la chaqueta, sigue el hombro y sal por debajo de su punta ${ref('dutch')}`],spec:['Peine #E']},
+ {t:'Bisel de las líneas',fig:'biseles',do:[`Peina el pelo largo sobre cada línea afeitada y recorta el borde inclinado ${ref('dutch')}`],spec:['Tijera','Peine']},
+ {t:'Vientre y lomo',fig:'vientre',do:[`Tijera curva al revés para seguir la línea natural de la barriga ${ref('dutch')}`,`Lomo a nivel, con una ligera subida en la cruz ${ref('dutch')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Patas traseras',fig:'traseras',do:[`Redondea la nalga y la parte alta del muslo con tijera curva ${ref('dutch')}`,`Curva hacia dentro la parte de atrás hasta el corvejón ${ref('dutch')}`,`Tijera recta por fuera y por dentro, en líneas paralelas ${ref('dutch')}`,`Levanta la pata, recorta por delante hasta la rodilla y gira hacia la ijada ${ref('dutch')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Puños traseros',fig:'punotras',do:[`Recorta el puño con la pata levantada y da forma al corvejón con tijera curva ${ref('dutch')}`,`Con el pie en la mesa, termina en forma de pirámide al revés ${ref('dutch')}`],spec:['Tijera curva']},
+ {t:'Chaqueta y pecho',fig:'chaqueta',do:[`Redondea la chaqueta y el pecho con tijera curva ${ref('dutch')}`,`Sigue la línea natural de abajo hasta el pecho ${ref('dutch')}`],spec:['Tijera curva']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Levanta un poco la pata y recorta hasta el hombro: primero por delante y luego por dentro y por fuera, en cilindros paralelos ${ref('dutch')}`,`Lleva la pata hacia atrás para recortar por detrás, y repasa el puño con el pie apoyado ${ref('dutch')}`],spec:['Tijera recta']},
+ {t:'Pompón de la cola',fig:'cola',do:[`Peina hacia la punta y recorta según lo largo que sea el hueso ${ref('dutch')}`,`Sujeta la cola por la punta, recorta el borde como un puño y redondea ${ref('dutch')}`],spec:['Tijera curva']},
+ {t:'Moño',fig:'monio',do:[`Tijera recta a 45° delante de los ojos, para dejar una visera ${ref('dutch')}`,`Sigue la línea por encima de las orejas: queda un cuadrado que luego redondeas con tijera curva ${ref('dutch')}`,`Funde la parte de atrás con el cuello ${ref('dutch')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Orejas y líneas',fig:'orejas',do:[`Limpia con la #10 la parte de atrás del moño y todas las líneas del dibujo ${ref('dutch')}`,`Con la #40 al revés, marca la línea entre el moño y la oreja; iguala las puntas ${ref('dutch')}`],spec:['Cuchilla #10','Cuchilla #40','Tijera']},
+ {t:'Repaso final',fig:'final',do:[`Mira al perro de pie y recto: franja del lomo centrada y patas en líneas paralelas ${ref('dutch')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Cuchilla #10','Cara, líneas del dibujo y zona higiénica',['lamb','dutch','andis']],['Cuchilla #40','Puños y línea entre moño y oreja',['dutch']],['Peine #E','Cuerpo y chaqueta',['dutch','wahl']],['Tijera recta','Lomo, patas y moño',['dutch']],['Tijera curva','Vientre, muslos, chaqueta, cola y moño',['dutch']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-holandes-pasos-hechos',ba:[],
+ blades:[...MMCUCH,['#0',16],['#A',19],['#E',25]],
+ sub:'chaqueta y patas llenas, con franjas afeitadas',
+ facts:[['Cuerpo',`Peine #E (unos 25 mm); franjas con #10 ${ref('dutch','wahl')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño a tijera ${ref('dutch')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies, base de la cola y tres franjas: cuello, centro del lomo y cintura ${ref('dutch')}.</li><li><b>Largo:</b> chaqueta, caderas y patas ${ref('dutch')}.</li><li><b>Redondo, a tijera:</b> moño y pompón de la cola ${ref('dutch')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}${gNoExpo(ref)}</ul>
+ <div class="warn"><b>El dibujo cambia según la versión</b>Kathy Rose afeita el centro del lomo desde la cruz hasta la cola ${ref('dutch')}. En el holandés de Pittsburgh, la franja va solo del cuello a la cintura, y en el de Chicago, de la cola a la chaqueta ${ref('retro')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['dutch'],'Kathy Rose, que lo hace en un caniche gigante'),
+ s3:gSeg(ref,`<li>Con la #40, no claves la cuchilla en la piel ${ref('dutch')}.</li>`),
+ s4:`<div><b>Holandés de Chicago</b><p>Franja en la cintura y otra de la cola a la chaqueta ${ref('retro')}.</p></div><div><b>Holandés de Pittsburgh</b><p>Franja del lomo solo entre el cuello y la cintura ${ref('retro')}.</p></div><div><b>Bolero</b><p>El pelo de las patas delanteras acaba a media pata y se dejan brazaletes cuadrados; lleva bigote ${ref('retro')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #0, #A y #E son peines, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:'<dt>Chaqueta</dt><dd>El pelo que cubre el pecho, los hombros y las costillas.</dd>'+gMonio+gCruz+gBisel+gPuno+GL.favor+GL.peine+GL.corv+GL.ij,
+ nota:`Kathy Rose no dice qué cuchilla usa en los pies ni en la cara de este corte: esos datos salen de su guía del corte cordero ${ref('lamb')} y de un criador ${ref('shy')}. Tampoco dice qué cuchilla va debajo del peine #E; los peines Wahl no se ponen sobre la #40 ni la #50 ${ref('wahl')}. Los cortes retro crecen dejando ver el dibujo, así que pueden pedir visitas más seguidas ${ref('retro')}.`,foot:FOOT};
+})();
+
+FICHAS['gigante-cachorro']=(()=>{
+const SRC=gsrc('pup','lamb','shy','ukc','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño sin forma','Cara con pelo','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte cachorro terminado','Moño fundido con la nuca','Cara afeitada','Cuerpo corto','Patas llenas','Pies afeitados','Cola en bola'),
+ punos:pf('Peluquera recortando con la máquina el puño de la pata del caniche gigante','Sujetar la pata por la muñeca','Cuchilla #40 en el pelo que asoma'),
+ colabase:pf('Peluquera afeitando la base de la cola del caniche gigante','Franja en forma de pirámide, hacia delante'),
+ lomo:pf('Peluquera pasando la máquina con peine por el lomo del caniche gigante','Empezar unos centímetros detrás de la cruz','Peine #0','Salir justo encima de la nalga'),
+ cuello:pf('Peluquera pasando la máquina por el cuello y el hombro del caniche gigante','Empezar justo detrás de la oreja','Dejar un triángulo de pelo en la nuca'),
+ vientre:pf('Peluquera pasando la máquina por la barriga del caniche gigante','A contrapelo'),
+ patas:pf('Peluquera pasando la máquina con un peine largo por la pata del caniche gigante','Peine #E','Solo rozar la parte de atrás'),
+ grupa:pf('Peluquera repasando la grupa del caniche gigante a tijera','Bisel de la base de la cola','Saliente de pelo bajo la cola'),
+ silueta:pf('Peluquera marcando la ijada y la cintura del caniche gigante','Ijada: donde la rodilla toca la ingle','Línea continua del pecho a la barriga'),
+ pecho:pf('Peluquera recortando el pecho y los hombros del caniche gigante','Bisel en la V de la garganta','Punta del hombro muy ceñida'),
+ patastij:pf('Peluquera repasando las patas del caniche gigante a tijera','Quitar solo pelos sueltos','Patas paralelas desde atrás'),
+ monio:pf('Peluquera recortando el moño del caniche gigante','Tijera a 45° hacia fuera','Fundir con la nuca'),
+ cola:pf('Peluquera redondeando la cola del caniche gigante','Bola redonda')
+};
+const steps=[...gPrep(ref),gCara(ref,`Para medir la garganta, pon el pulgar en el hueco del cuello: ahí acaba la línea ${ref('pup')}`),gPies(ref),
+ {t:'Puños de las patas',fig:'punos',do:[`Sujeta la pata por la muñeca y recorta con la #40 el pelo que asoma por debajo de la mano ${ref('pup')}`,`Repasa el bisel con tijera ${ref('pup')}`],spec:['Cuchilla #40','Tijera']},
+ {t:'Base de la cola',fig:'colabase',do:[`Franja en forma de pirámide que apunta hacia delante ${ref('pup')}`,`Si la cola nace baja, ponla más arriba en la grupa ${ref('pup')}`],spec:['Máquina']},
+ {t:'Lomo y muslos',fig:'lomo',do:[`Peine #0 (unos 16 mm): empieza unos centímetros por detrás de la cruz y sal justo encima de la nalga ${ref('pup','wahl')}`,`Baja por la parte de atrás del muslo y para unos centímetros por encima del corvejón ${ref('pup')}`,`En el resto del cuerpo, peine #A (unos 19 mm) ${ref('pup','wahl')}`],spec:['Peine #0','Peine #A']},
+ {t:'Cuello y hombros',fig:'cuello',do:[`Peine #0 en el cuello: empieza justo detrás de la oreja y baja por cuello, garganta y hombro ${ref('pup')}`,`Deja un triángulo de pelo en la nuca que acabe un poco por detrás de la cruz ${ref('pup')}`,`Sal antes del pelo de la pata ${ref('pup')}`],spec:['Peine #0']},
+ {t:'Barriga',fig:'vientre',do:[`Peine #0 a contrapelo ${ref('pup')}`,`Perro delgado: peine algo más largo en costillas y barriga ${ref('pup')}`],spec:['Peine #0','A contrapelo']},
+ {t:'Patas con máquina',fig:'patas',do:[`Peine #E (unos 25 mm), al menos dos medidas más largo que el del cuerpo ${ref('pup','wahl')}`,`Delanteras: por delante y por los lados; por detrás, solo roza ${ref('pup')}`,`Traseras: por los lados, saliendo en el corvejón; por delante, solo roza ${ref('pup')}`,`Para el interior, levanta la pata contraria ${ref('pup')}`],spec:['Peine #E']},
+ {t:'Grupa a tijera',fig:'grupa',do:[`Haz el bisel de la base de la cola y limpia los bordes ${ref('pup')}`,`Repasa el muslo y deja un saliente de pelo entre el hueso de la nalga y la grupa ${ref('pup')}`],spec:['Tijera curva']},
+ {t:'Ijada, barriga y cintura',fig:'silueta',do:[`Levanta la pata trasera de forma natural: la ijada va donde la rodilla toca la ingle ${ref('pup')}`,`Una sola línea del pecho a la barriga, y cintura marcada ${ref('pup')}`],spec:['Tijera curva']},
+ {t:'Pecho y cuello a tijera',fig:'pecho',do:[`Bisel en la V de la garganta ${ref('pup')}`,`Pecho y hombros con tijera curva larga; la punta del hombro, muy ceñida ${ref('pup')}`,`Funde los lados del cuello con la nuca ${ref('pup')}`],spec:['Tijera curva larga']},
+ {t:'Patas a tijera',fig:'patastij',do:[`Quita solo los pelos sueltos ${ref('pup')}`,`Trasera levantada: recto hasta la rodilla y luego hacia la ijada ${ref('pup')}`,`Delantera: estírala hacia delante; después repasa lados y parte de atrás con el perro de pie ${ref('pup')}`],spec:['Tijera recta']},
+ {t:'Moño y nuca',fig:'monio',do:[`Tijera a 45° hacia fuera por delante; recorta los lados en rectángulo y redondea las esquinas con tijera curva larga ${ref('pup')}`,`Funde el moño con la nuca y el cuello, con la tijera curva al revés ${ref('pup')}`],spec:['Tijera recta','Tijera curva larga']},
+ {t:'Cola',fig:'cola',do:[`Peina hacia la punta y recorta; después levanta la cola, peina hacia la base y redondea en bola ${ref('pup')}`],spec:['Tijera curva']},
+ {t:'Orejas y repaso final',fig:'final',do:[`Orejas: peina hacia abajo y recorta solo los bordes ${ref('lamb')}`,`Con la tijera, solo ordena; no quites más largo ${ref('pup')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Cuchilla #40','Puños',['pup']],['Peine #0','Lomo, cuello, barriga y parte de atrás del muslo',['pup','wahl']],['Peine #A','Resto del cuerpo',['pup','wahl']],['Peine #E','Patas',['pup','wahl']],['Tijera curva larga','Pecho, hombros, moño y nuca',['pup']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-cachorro-pasos-hechos',ba:[],
+ blades:[...MMCUCH,['#0',16],['#A',19],['#E',25]],
+ sub:'cuerpo corto, patas llenas y nuca a tijera',
+ facts:[['Cuerpo',`Peines #0 y #A (unos 16 y 19 mm) ${ref('pup','wahl')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño a tijera ${ref('pup')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies y base de la cola ${ref('pup','ukc')}.</li><li><b>Corto, con peine:</b> cuerpo y cuello ${ref('pup')}.</li><li><b>Más lleno:</b> patas, nuca y moño ${ref('pup')}.</li><li><b>Redondo:</b> cola en bola ${ref('pup')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>El corte cachorro de exposición es otro: en Estados Unidos lleva el pelo largo y es para menores de 12 meses ${ref('pca')}. La UKC lo admite a cualquier edad ${ref('ukc')}.</li><li>La FCI también admite un arreglo «Cachorro», con sus propias normas para el moño, las patas y la cola ${ref('fci')}.</li></ul>
+ <div class="warn"><b>El mismo nombre, dos cortes distintos</b>Esta ficha es el cachorro de mascota, con el cuerpo corto ${ref('pup')}. El de exposición deja largo todo el manto y solo se iguala a tijera ${ref('pca','ukc')}. Pregunta al cliente cuál quiere.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['pup'],'Kathy Rose'),
+ s3:gSeg(ref),
+ s4:`<div><b>Cachorro de exposición</b><p>Pelo largo en todo el cuerpo, igualado a tijera en una línea continua ${ref('pca')}.</p></div><div><b>Patas más cortas</b><p>Con el peine #A en las patas se convierte en un cordero corto ${ref('lamb')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #0, #A y #E son peines, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:gMonio+gCruz+gBisel+gPuno+GL.contra+GL.peine+GL.corv+GL.ij+GL.fundir,
+ nota:`Kathy Rose no dice la talla ni la edad del caniche: en un gigante, ajusta los centímetros ${ref('pup')}. Su guía da los pies por afeitados y no nombra la cuchilla de la cara ni las orejas; esos pasos salen de su guía del corte cordero ${ref('lamb')}.`,foot:FOOT};
+})();
+
+FICHAS['gigante-moderno']=(()=>{
+const SRC=gsrc('igm','lamb','shy','ukc','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,...GCOLA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño sin forma','Cara con pelo','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo caniche gigante de perfil con el corte moderno terminado','Moño redondo con visera','Cuello y pecho en una sola línea','Cuerpo corto','Patas llenas, en A vistas desde atrás','Pies afeitados a la vista','Cola con forma'),
+ lomo:pf('Peluquera pasando la máquina con peine por el lomo del caniche gigante','Empezar justo detrás de los hombros','Peine #1, a favor del pelo'),
+ traseras:pf('Peluquera marcando con la máquina la curva de la pata trasera del caniche gigante','Del hueso de la nalga a la rodilla','Dejar más pelo hacia el corvejón'),
+ cuello:pf('Peluquera pasando la máquina por el cuello y el costado del caniche gigante','Peine #0 desde debajo de la oreja','Marcar la cintura','Dejar pecho y nuca'),
+ vientre:pf('Peluquera pasando la máquina por la barriga del caniche gigante','Peine #2, de la ijada al codo','Sujetar el pliegue de piel'),
+ fundir:pf('Peluquera fundiendo el lomo y la cadera del caniche gigante a tijera','Bisel en la V de la cola','Línea recta sobre la cadera'),
+ pecho:pf('Peluquera recortando el pecho del caniche gigante','Una sola línea hasta la pata','Unión con la barriga en el codo'),
+ biseles:pf('Peluquera haciendo el bisel de los pies del caniche gigante','Bisel alrededor del pie'),
+ delanteras:pf('Peluquera recortando la pata delantera del caniche gigante','Recta como un tubo'),
+ patastij:pf('Peluquera recortando a tijera la pata trasera del caniche gigante','Primero el ángulo del corvejón','Más pelo delante de la rodilla'),
+ cola:pf('Peluquera dando forma a la cola del caniche gigante','Cola en su posición natural','Base en bisel'),
+ cabeza:pf('Peluquera recortando la visera y el moño del caniche gigante','Visera sobre los ojos','Bisel delante de la oreja','Fundir con el cuello'),
+ orejas:pf('Peluquera recortando las orejas del caniche gigante','Bisel con tijera curva','Las dos iguales')
+};
+const steps=[...gPrep(ref),gCara(ref),gPies(ref),gColaBase(ref),
+ {t:'Lomo',fig:'lomo',do:[`Peine #1 sobre la cuchilla #30, desde justo detrás de los hombros hacia la cola, a favor del pelo ${ref('igm')}`,`Si el lomo se hunde o se arquea, corrige con el largo del pelo ${ref('igm')}`],spec:['Peine #1','Cuchilla #30','A favor del pelo']},
+ {t:'Patas traseras con máquina',fig:'traseras',do:[`Peine #1 por detrás de la pata, del hueso de la nalga hasta la altura de la rodilla ${ref('igm')}`,`Desde ahí hasta encima del corvejón, separa la máquina en curva para dejar más pelo ${ref('igm')}`,`Interior del muslo, corto ${ref('igm')}`],spec:['Peine #1']},
+ {t:'Cuello, hombro y costado',fig:'cuello',do:[`Peine #0 desde debajo de la oreja por el cuello y el hombro; roza solo al llegar a la pata ${ref('igm')}`,`Deja el pelo del pecho y de la nuca ${ref('igm')}`,`Marca la cintura con un movimiento en curva ${ref('igm')}`,`Con la pata levantada, limpia la axila ${ref('igm')}`],spec:['Peine #0']},
+ {t:'Barriga',fig:'vientre',do:[`Peine #2 de la ijada al codo ${ref('igm')}`,`Sujeta el pliegue de piel de la ijada para no cortarlo ${ref('igm')}`],spec:['Peine #2']},
+ {t:'Fundir lomo y cadera',fig:'fundir',do:[`Peina hacia la V de la cola y haz el bisel con tijera ${ref('igm')}`,`Tijera curva al revés por detrás de la pata; línea recta sobre la cadera ${ref('igm')}`,`Ciñe la ijada y endereza la línea de abajo hasta el pecho ${ref('igm')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Cuello y pecho',fig:'pecho',do:[`Quita el lazo de sujeción y levanta las orejas para limpiar la parte de delante del cuello con la tijera curva al revés ${ref('igm')}`,`Pecho en una sola línea hasta la pata, unido con la barriga a la altura del codo ${ref('igm')}`],spec:['Tijera curva']},
+ {t:'Biseles de los pies',fig:'biseles',do:[`Peina y haz el bisel alrededor de cada pie con una tijera pequeña ${ref('igm')}`,`No dejes demasiado pelo por detrás de las patas delanteras ${ref('igm')}`],spec:['Tijera pequeña']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Peina hacia arriba y hacia fuera, sacude la pata para que el pelo caiga y recorta todo alrededor, hasta la axila ${ref('igm')}`,`Tijera larga, sobre todo en un gigante. La pata, recta como un tubo ${ref('igm')}`],spec:['Tijera recta larga']},
+ {t:'Patas traseras a tijera',fig:'patastij',do:[`Primero el ángulo del corvejón, en bisel ${ref('igm')}`,`Tijera recta por fuera, hacia la cadera; curva por dentro ${ref('igm')}`,`Deja más pelo delante de la rodilla para marcar el ángulo ${ref('igm')}`],spec:['Tijera recta','Tijera curva']},
+ {t:'Cola',fig:'cola',do:[`Sujétala como la lleva el perro y recorta la punta ${ref('igm')}`,`Haz la base en bisel, como los pies, y une las dos partes con una línea curva ${ref('igm')}`],spec:['Tijera curva']},
+ {t:'Moño y cuello',fig:'cabeza',do:[`Peina el pelo hacia delante para formar la visera; bisel sobre los ojos y delante de la oreja ${ref('igm')}`,`Redondea la cabeza desde delante y funde el cuello con el lomo ${ref('igm')}`,`Compruébalo desde arriba y por los dos lados ${ref('igm')}`],spec:['Tijera curva','Peine']},
+ {t:'Orejas',fig:'orejas',do:[`Peina, haz el bisel con tijera curva y redondea hacia la cara ${ref('igm')}`,`Mira de frente que las dos tengan el mismo largo ${ref('igm')}`],spec:['Tijera curva']},
+ {t:'Repaso final',fig:'final',do:[`La línea del cuello sigue recta por delante de la pata ${ref('igm')}`,`Desde atrás, las patas forman una A ${ref('igm')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Cuchilla #10','Cara, garganta y zona higiénica',['lamb','andis']],['Peine #1 sobre cuchilla #30','Lomo y parte de atrás de las patas',['igm','wahl']],['Peine #0','Cuello, hombro y costado',['igm','wahl']],['Peine #2','Barriga',['igm','wahl']],['Tijera recta larga','Patas',['igm']],['Tijera curva','Cuello, pecho, cola, moño y orejas',['igm']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-moderno-pasos-hechos',ba:[],
+ blades:[...MMCUCH.slice(1),['#2',10],['#1',13],['#0',16],['#A',19]],
+ sub:'deportivo con más forma, a tijera',
+ facts:[['Cuerpo',`Peine #1 en el lomo y #0 en los costados, sobre cuchilla #30 ${ref('igm')}`],['Cabeza',`Cara con #10 ${ref('lamb')}; moño a tijera ${ref('igm')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta, pies y base de la cola ${ref('ukc')}.</li><li><b>Corto, con peine:</b> lomo, costados y barriga ${ref('igm')}.</li><li><b>Más largo y con forma:</b> cabeza, cuello, pecho y patas ${ref('igm','ukc')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>La FCI sí admite un arreglo «Moderno» en exposición. Pide al menos 1 cm de pelo en el lomo, más largo poco a poco en costillas y patas, y 4-7 cm en hombro y muslo con el pelo estirado ${ref('fci')}.</li></ul>
+ <div class="warn"><b>«Moderno» no significa lo mismo en todas partes</b>El de esta ficha es una versión más trabajada del deportivo, muy vista en concursos de peluquería ${ref('igm')}. El de la FCI tiene medidas propias ${ref('fci')}. Para exposición, sigue el reglamento y no esta ficha.</div>
+ <div class="warn"><b>El peine del costado se puede cambiar</b>iGroomHub usa el #0, pero propone el #A para más cuerpo y el #2 para dejarlo más corto ${ref('igm')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['igm'],'iGroomHub'),
+ s3:gSeg(ref,`<li>Sujeta el pliegue de piel entre la barriga y la pata antes de pasar la máquina ${ref('igm')}.</li>`),
+ s4:`<div><b>Más volumen</b><p>Peine #A en cuello y costados ${ref('igm')}.</p></div><div><b>Más corto</b><p>Peine #2 en cuello y costados ${ref('igm')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #2, #1, #0 y #A son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:gMonio+gBisel+'<dt>Hueso de la nalga</dt><dd>La punta de hueso que se toca detrás, debajo de la cola.</dd>'+GL.favor+GL.peine+GL.corv+GL.ij+GL.fundir,
+ nota:`iGroomHub da la preparación por hecha: el afeitado de cara, pies y cola sale de la guía de Kathy Rose ${ref('lamb')}. Tampoco dice los milímetros de sus peines; se han puesto los de la numeración antigua de Wahl ${ref('wahl')}, así que compruébalos. No se han incluido los productos de marca que nombra.`,foot:FOOT};
+})();
+
+FICHAS['gigante-aleman']=(()=>{
+const SRC=gsrc('igg','lamb','shy','ukc','wahl','wahl2');
+const ref=mkref(SRC);
+const fig={...GFIG,...GCARA,
+ antes:pf('Caniche gigante de perfil con el pelo largo antes del corte','Moño sin forma','Orejas con pelo largo','Cuerpo con el rizo largo','Cola con pelo largo'),
+ final:pf('El mismo caniche gigante de perfil con el corte alemán terminado','Moño con visera','Orejas cortas','Cuerpo corto','Cola corta, sin pompón','Patas llenas','Pies afeitados'),
+ orejascola:pf('Peluquera pasando la máquina por la oreja del caniche gigante','Misma cuchilla en orejas y cola','Rozar justo por encima del nacimiento de la oreja'),
+ lomo:pf('Peluquera pasando la máquina con peine por el lomo del caniche gigante','Empezar justo detrás de la cruz','Peine #1','Subir al llegar a la cola'),
+ traseras:pf('Peluquera marcando con la máquina la curva de la pata trasera del caniche gigante','Desde debajo del hueso de la nalga','Curva hacia el corvejón'),
+ cuerpo:pf('Peluquera pasando la máquina por el hombro y el costado del caniche gigante','Peine #0 desde debajo de la oreja','Rozar solo al llegar a la pata'),
+ vientre:pf('Peluquera pasando la máquina por la barriga del caniche gigante','Peine #1, a contrapelo, hacia el codo'),
+ fundir:pf('Peluquera igualando el lomo del caniche gigante a tijera','Lomo y cola en una sola línea','Corvejones cortos a la vista'),
+ pecho:pf('Peluquera fundiendo cuello, hombro y pecho del caniche gigante','Zona de la oreja, corta y ceñida','Pata fundida con el pecho'),
+ biseles:pf('Peluquera haciendo el bisel de los pies del caniche gigante','Primero por detrás, luego por delante'),
+ delanteras:pf('Peluquera recortando la pata delantera del caniche gigante','Recta como un tubo'),
+ patastij:pf('Peluquera recortando a tijera las patas traseras del caniche gigante','Mismo final en las dos patas'),
+ monio:pf('Peluquera recortando el moño del caniche gigante','Visera que cae sobre los ojos','Bisel sobre las orejas')
+};
+const steps=[...gPrep(ref),gCara(ref,`iGroomHub usa la #15 en cara y pies para este corte ${ref('igg')}`),gPies(ref),
+ {t:'Orejas y cola',fig:'orejascola',do:[`La misma cuchilla en las orejas y en la cola, para que hagan juego; iGroomHub usa la #5F ${ref('igg')}`,`Roza justo por encima del nacimiento de la oreja, sin tocar los pliegues: ahí caerá el bisel del moño ${ref('igg')}`,`Cola: no afeites la base. Deja la parte de delante algo más larga que la de atrás ${ref('igg')}`],spec:['Cuchilla #5F']},
+ {t:'Lomo',fig:'lomo',do:[`Peine #1 sobre la cuchilla #30, desde justo detrás de la cruz hacia la cola, y sube al llegar a ella ${ref('igg')}`],spec:['Peine #1','Cuchilla #30']},
+ {t:'Patas traseras con máquina',fig:'traseras',do:[`Peine #1: de debajo del hueso de la nalga hasta donde se dobla la pata; después, en curva hacia el corvejón ${ref('igg')}`,`Limpia el interior de cada pata desde el lado contrario ${ref('igg')}`],spec:['Peine #1']},
+ {t:'Cuello, hombro y costado',fig:'cuerpo',do:[`Peine #0 desde debajo de la oreja hasta medio hombro; desde ahí, solo roza hasta la pata ${ref('igg')}`,`Sigue de la cruz hacia atrás y deja pelo sobre la cruz y en la cadera para fundir después ${ref('igg')}`,`Limpia la axila con cuidado ${ref('igg')}`],spec:['Peine #0']},
+ {t:'Barriga',fig:'vientre',do:[`Peine #1 a contrapelo, en curva hacia el codo, donde acaba la línea ${ref('igg')}`],spec:['Peine #1','A contrapelo']},
+ {t:'Lomo y barriga a tijera',fig:'fundir',do:[`Tijera recta larga: lomo igualado de la cola a la cruz ${ref('igg')}`,`Tijera curva: baja la línea de la barriga hasta el codo y hacia el pecho ${ref('igg')}`,`Une la base de la cola con el lomo, sin corte ${ref('igg')}`],spec:['Tijera recta larga','Tijera curva']},
+ {t:'Hombro, pecho y cuello',fig:'pecho',do:[`Funde desde debajo de la oreja el pelo de máquina con el de tijera ${ref('igg')}`,`Deja corta y ceñida la zona donde nace la oreja ${ref('igg')}`,`Funde la pata delantera con el pecho ${ref('igg')}`],spec:['Tijera curva']},
+ {t:'Biseles de los pies',fig:'biseles',do:[`Peina hacia abajo y corta en la línea afeitada: primero por detrás y luego por delante ${ref('igg')}`],spec:['Tijera curva']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Empieza en el bisel con tijera curva corta ${ref('igg')}`,`Sigue con tijera recta larga, igualando todo alrededor: recta como un tubo ${ref('igg')}`],spec:['Tijera curva corta','Tijera recta larga']},
+ {t:'Patas traseras a tijera',fig:'patastij',do:[`Bisel con tijera curva y lados con tijera recta ${ref('igg')}`,`Marca el final a la misma altura en las dos patas ${ref('igg')}`,`El interior suele ser lo que más trabajo da ${ref('igg')}`],spec:['Tijera curva','Tijera recta']},
+ {t:'Moño',fig:'monio',do:[`Quita el lazo y peina el pelo hacia delante, sobre los ojos ${ref('igg')}`,`Recorta la visera con tijera curva, dejando que caiga sobre los ojos ${ref('igg')}`,`Bisel sobre las orejas; repite peinar y recortar hasta que quede a su medida ${ref('igg')}`,`Mantén la cabeza alta: si la baja, puede quedar un hueco en la nuca ${ref('igg')}`],spec:['Tijera curva','Peine']},
+ {t:'Repaso final',fig:'final',do:[`Sacude suavemente la cabeza y vuelve a mirar el moño, también desde atrás ${ref('igg')}`,`Comprueba que orejas y cola hacen juego ${ref('igg')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Cuchilla #10 o #15','Cara, pies y zona higiénica',['lamb','igg']],['Cuchilla #5F','Orejas y cola',['igg']],['Peine #1 sobre cuchilla #30','Lomo, patas traseras y barriga',['igg','wahl']],['Peine #0','Cuello, hombro y costado',['igg','wahl']],['Tijera recta larga','Lomo y patas',['igg']],['Tijera curva','Biseles, barriga, cuello y moño',['igg']],...gTools];
+return {src:SRC,fig,steps,tools,key:'gigante-aleman-pasos-hechos',ba:[],
+ blades:[...MMCUCH.slice(1),['#7FC',3.2],['#5FC',6.3],['#2',10],['#1',13],['#0',16]],
+ sub:'orejas y cola cortas, patas llenas',
+ facts:[['Cuerpo',`Peine #1 en el lomo y #0 en los costados, sobre cuchilla #30 ${ref('igg')}`],['Cabeza',`Cara con #10 ${ref('lamb')} o #15 ${ref('igg')}; orejas con #5F ${ref('igg')}`],['Repetir cada',`4-8 semanas ${ref('akcp')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3>
+ <ul class="list"><li><b>Afeitado:</b> cara, garganta y pies ${ref('ukc')}.</li><li><b>Corto:</b> orejas, cola y cuerpo; la cola no lleva pompón ${ref('igg','ukc')}.</li><li><b>Más lleno:</b> patas ${ref('igg')}.</li><li><b>A tijera:</b> moño con visera ${ref('igg')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list">${gTalla(ref)}<li>La UKC lo admite: cuerpo de 1 pulgada (2,5 cm) como máximo y patas algo más largas ${ref('ukc')}.</li><li>La FCI no lo nombra entre sus arreglos admitidos, y otro corte descalifica ${ref('fci')}.</li></ul>
+ <div class="warn"><b>Orejas: afeitadas o solo cortas</b>La UKC admite las orejas afeitadas o cortas a tijera ${ref('ukc')}. iGroomHub dice que sirve casi cualquier cuchilla, pero que para exposiciones americanas hay que dejar una capa de pelo y no bajar de la #7F ${ref('igg')}.</div>${gAvisoCara(ref)}`,
+ s2:gIntro(ref,['igg'],'iGroomHub'),
+ s3:gSeg(ref,`<li>Orejas: no pases la máquina por los pliegues ${ref('igg')}.</li>`),
+ s4:`<div><b>Con bigote</b><p>Hay una versión con bigote que también se llama corte alemán ${ref('igg')}.</p></div><div><b>Cuerpo más corto</b><p>Peine #2 en lugar del #0 ${ref('igg')}.</p></div>`,
+ s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #2, #1 y #0 son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
+ gl:gMonio+gCruz+gBisel+'<dt>Hueso de la nalga</dt><dd>La punta de hueso que se toca detrás, debajo de la cola.</dd>'+GL.contra+GL.peine+GL.corv+GL.fundir,
+ nota:`iGroomHub no detalla en qué dirección afeitar la cara y los pies: eso sale de la guía de Kathy Rose ${ref('lamb')}. Tampoco dice los milímetros de sus peines; se han puesto los de la numeración antigua de Wahl ${ref('wahl')}, así que compruébalos.`,foot:FOOT};
 })();
 
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');

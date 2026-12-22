@@ -70,11 +70,12 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 ## Código: dónde está cada cosa (`index.html`, todo en un archivo)
 
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
-  «En preparación». Pendientes: cachorro, león, caniche continental, bichón cabeza redonda, cocker, shih tzu de verano
-  y caniche gigante (la dueña aún tiene que elegir el corte).
+  «En preparación». Pendientes: cachorro, león, bichón cabeza redonda, cocker y shih tzu de verano.
 - `FICHAS[id]`: una entrada por ficha con el texto hecho. Con fotos: `schnauzer` y `maltes`. Sin fotos todavía
   (la dueña lo pidió así el 22 dic. 2026): `habanero`, `maltes-asiatico`, `osito` (caniche, corte Teddy),
-  `caniche-asiatico`, `yorkshire`, `yorkshire-asiatico` y `westie`. Una foto sin `img` sale como «Foto pendiente»;
+  `caniche-asiatico`, `yorkshire`, `yorkshire-asiatico`, `westie` y nueve del caniche gigante (`gigante-cordero`, `-teddy`,
+  `-deportivo`, `-cachorro`, `-moderno`, `-aleman`, `-holandes`, `-continental`, `-ingles`; la dueña elegirá cuáles usa).
+  Las del gigante comparten `GS` (fuentes), `GFIG`/`GCARA`/`GCOLA` (fotos) y `gPrep`, `gCara`, `gPies`, `gColaBase` (pasos). Una foto sin `img` sale como «Foto pendiente»;
   `pf(alt, …marcas)` la prepara y, al tenerla, se cambia por `{img, alt, m:[[x,y,'texto'],…]}`. `COMUN`, `GL` y `SEG` guardan las
   fuentes, el glosario y los avisos que comparten las fichas nuevas. Cada una lleva sus
   propias fuentes `src` (`t` título, `u` enlace, `d` qué aporta), fotos `fig` (`alt`, marcas `m` y, si
