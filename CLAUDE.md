@@ -25,6 +25,10 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 6. **Orden de los pasos (lo pidió la dueña):** 1) uñas y almohadillas, 2) limpieza de oídos,
    3) zona higiénica; después cepillado, baño y secado, y el resto del corte. Las fotos de estos
    tres pasos deben mostrar al perro todavía sin cortar (pelo largo).
+7. **Ninguna foto lleva marca de IA (lo pidió la dueña el 22 dic. 2026).** Ni etiqueta «Foto IA» ni sello
+   encima de la foto, ni un aviso debajo de cada una, tampoco en las fichas nuevas. El aviso va solo una vez
+   en la portada de la ficha y otra en el pie (`foot`). Los números, flechas y líneas que explican el corte
+   sí se mantienen.
 5. **Primero el móvil.** Se comprueba a 390 px de ancho, sin desplazamiento horizontal.
 
 ## Estructura de una ficha (copiar la del schnauzer)
