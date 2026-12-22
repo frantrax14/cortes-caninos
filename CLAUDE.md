@@ -70,11 +70,13 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 ## Código: dónde está cada cosa (`index.html`, todo en un archivo)
 
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
-  «En preparación». Pendientes: cachorro, león, bichón cabeza redonda, cocker y shih tzu de verano.
+  «En preparación». Pendientes: cachorro y león (genéricos, de varias razas).
 - `FICHAS[id]`: una entrada por ficha con el texto hecho. Con fotos: `schnauzer` y `maltes`. Sin fotos todavía
   (la dueña lo pidió así el 22 dic. 2026): `habanero`, `maltes-asiatico`, `osito` (caniche, corte Teddy),
   `caniche-asiatico`, `yorkshire`, `yorkshire-asiatico`, `westie` y nueve del caniche gigante (`gigante-cordero`, `-teddy`,
-  `-deportivo`, `-cachorro`, `-moderno`, `-aleman`, `-holandes`, `-continental`, `-ingles`; la dueña elegirá cuáles usa).
+  `-deportivo`, `-cachorro`, `-moderno`, `-aleman`, `-holandes`, `-continental`, `-ingles`; la dueña elegirá cuáles usa),
+  y las razas más habituales: `shihtzu`, `bichon`, `lhasa`, `pomerania`, `cavalier`, `cocker-americano`, `cocker-ingles`, `perro-agua`, `golden` y `doodle`
+  (comparten `rsrc`, `rfig`, `rUnas`, `rOidos`, `rHig`, `rCep`, `rSec` y `rTools`).
   Las del gigante comparten `GS` (fuentes), `GFIG`/`GCARA`/`GCOLA` (fotos) y `gPrep`, `gCara`, `gPies`, `gColaBase` (pasos). Una foto sin `img` sale como «Foto pendiente»;
   `pf(alt, …marcas)` la prepara y, al tenerla, se cambia por `{img, alt, m:[[x,y,'texto'],…]}`. `COMUN`, `GL` y `SEG` guardan las
   fuentes, el glosario y los avisos que comparten las fichas nuevas. Cada una lleva sus

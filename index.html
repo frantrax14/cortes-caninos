@@ -149,6 +149,16 @@ const cuts=[
  {id:'maltes-asiatico',n:'Bichón maltés: corte asiático',b:'Bichón maltés',t:['Pequeño','Máquina','Tijera']},
  {id:'osito',n:'Caniche: corte Teddy (osito)',b:'Caniche',t:['Pequeño','Mediano','Máquina','Tijera']},
  {id:'caniche-asiatico',n:'Caniche: corte asiático',b:'Caniche',t:['Pequeño','Mediano','Máquina','Tijera']},
+ {id:'shihtzu',n:'Shih tzu: corte corto',b:'Shih tzu',t:['Pequeño','Máquina','Tijera']},
+ {id:'bichon',n:'Bichón frisé: cabeza redonda',b:'Bichón frisé',t:['Pequeño','Máquina','Tijera']},
+ {id:'lhasa',n:'Lhasa apso: corte corto',b:'Lhasa apso',t:['Pequeño','Máquina','Tijera']},
+ {id:'pomerania',n:'Pomerania: arreglo a tijera',b:'Pomerania',t:['Pequeño','Tijera']},
+ {id:'cavalier',n:'Cavalier: arreglo natural',b:'Cavalier king charles spaniel',t:['Pequeño','Tijera']},
+ {id:'cocker-americano',n:'Cocker americano: corte clásico',b:'Cocker spaniel americano',t:['Mediano','Máquina','Tijera']},
+ {id:'cocker-ingles',n:'Cocker inglés: corte clásico',b:'Cocker spaniel inglés',t:['Mediano','Máquina','Tijera']},
+ {id:'perro-agua',n:'Perro de agua español: esquilado',b:'Perro de agua español',t:['Mediano','Máquina']},
+ {id:'golden',n:'Golden retriever: arreglo natural',b:'Golden retriever',t:['Grande','Tijera']},
+ {id:'doodle',n:'Doodle: corte corto',b:'Cruces de caniche: goldendoodle, labradoodle',t:['Mediano','Grande','Máquina','Tijera']},
  {id:'gigante-cordero',n:'Caniche gigante: corte cordero',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
  {id:'gigante-teddy',n:'Caniche gigante: corte Teddy',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
  {id:'gigante-deportivo',n:'Caniche gigante: corte deportivo',b:'Caniche gigante',t:['Grande','Máquina','Tijera']},
@@ -163,9 +173,6 @@ const cuts=[
  {id:'westie',n:'Westie: corte clásico',b:'West highland white terrier',t:['Pequeño','Máquina','Tijera']},
  {id:'cachorro',n:'Corte cachorro',b:'Mestizos, caniche, bichón, shih tzu',t:['Pequeño','Mediano','Máquina','Tijera']},
  {id:'leon',n:'Corte león',b:'Pomerania, lhasa apso, chow chow',t:['Pequeño','Mediano','Grande','Máquina']},
- {id:'bichon',n:'Bichón cabeza redonda',b:'Bichón frisé',t:['Pequeño','Tijera']},
- {id:'cocker',n:'Cocker',b:'Cocker spaniel inglés y americano',t:['Mediano','Máquina','Tijera']},
- {id:'shihtzu',n:'Shih tzu de verano',b:'Shih tzu, lhasa apso',t:['Pequeño','Máquina']}
 ];
 
 const mkref=SRC=>{const SK=Object.keys(SRC);return (...k)=>k.map(x=>`<sup><a href="#src-${x}" data-src="${x}">[${SK.indexOf(x)+1}]</a></sup>`).join('')};
@@ -1592,6 +1599,575 @@ return {src:SRC,fig,steps,tools,key:'gigante-aleman-pasos-hechos',ba:[],
  s5:`<p>Las cuchillas llevan las medidas de Andis ${ref('andis')}. #2, #1 y #0 son peines que se ponen sobre la cuchilla #30, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,
  gl:gMonio+gCruz+gBisel+'<dt>Hueso de la nalga</dt><dd>La punta de hueso que se toca detrás, debajo de la cola.</dd>'+GL.contra+GL.peine+GL.corv+GL.fundir,
  nota:`iGroomHub no detalla en qué dirección afeitar la cara y los pies: eso sale de la guía de Kathy Rose ${ref('lamb')}. Tampoco dice los milímetros de sus peines; se han puesto los de la numeración antigua de Wahl ${ref('wahl')}, así que compruébalos.`,foot:FOOT};
+})();
+
+// ---- Razas habituales en la peluquería: fuentes, fotos y pasos de preparación que comparten ----
+const RCD=(raza,u)=>({t:`Christies Direct: cómo arreglar un ${raza} (tienda profesional de peluquería)`,u,d:'Cepillado, baño, secado, almohadillas, pies y zonas que se recortan en esta raza.'});
+const rsrc=(propias)=>({...propias,akc:COMUN.akc,andis:COMUN.andis,irr:COMUN.irr});
+const rfig=r=>({
+ unas:pf(`Corte de la punta de una uña del ${r}, todavía con el pelo largo`,'Cortar solo la punta, antes de la vena','Pelo de las almohadillas'),
+ oidos:pf(`Limpieza de la parte visible del oído del ${r} con un algodón`,'Algodón solo en la parte visible','Levantar la oreja con suavidad'),
+ higiene:pf(`Corte higiénico en el bajo vientre del ${r}`,'Bajo vientre e ingles cortos','Levantar un poco la pata trasera'),
+ cepillado:pf(`Peluquera cepillando el pelo del ${r}`,'Cepillar por zonas pequeñas, hasta la piel','Comprobar con el peine'),
+ secado:pf(`Peluquera secando el pelo del ${r}`,'Secador','Cepillar justo donde da el aire')
+});
+const rUnas=(ref,pads,esp='Cuchilla #15')=>({t:'Uñas y almohadillas',fig:'unas',do:[`Corta solo la punta, por delante de la vena (la parte viva de la uña) ${ref('akc')}`,`Ten a mano polvo cortasangre por si tocas la vena ${ref('akc')}`,...(pads||[`Pelo de las almohadillas: cuchilla #15 ${ref('andis')}`])],spec:['Cortaúñas',esp]});
+const rOidos=(ref,...x)=>({t:'Limpieza de oídos',fig:'oidos',do:[`Limpia solo la parte visible, con un algodón y limpiador de oídos ${ref('akc')}`,`Nunca metas nada dentro del conducto auditivo ${ref('akc')}`,...x],spec:['Algodón','Limpiador de oídos']});
+const rHig=(ref,...x)=>({t:'Zona higiénica',fig:'higiene',do:[`Cuchilla #10 para la zona higiénica ${ref('andis')}`,`No vacíes las glándulas anales si un veterinario no te ha enseñado a hacerlo ${ref('akc')}`,...x],spec:['Cuchilla #10']});
+const rCep=(d,...spec)=>({t:'Cepillado y desenredado',fig:'cepillado',do:d,spec});
+const rSec=(d,...spec)=>({t:'Baño y secado',fig:'secado',do:d,spec});
+const rTools=[['Cortaúñas y polvo cortasangre','Solo la punta de la uña',['akc']],['Cuchilla #10','Zona higiénica',['andis']],['Cuchilla #15','Almohadillas',['andis']]];
+const rMM=[['#15',1.2],['#10',1.5]];
+const PLUCK='Alguna guía aconseja quitar el pelo de dentro del oído; no se incluye: consúltalo con el veterinario.';
+const rIntro=(ref,k,q)=>`<p>Primero uñas, oídos y zona higiénica, como se trabaja en la peluquería; después la preparación del pelo y el corte, siguiendo a ${q} ${ref(...k)}. Marca cada paso al terminarlo; se guarda en este móvil.</p>`;
+const gFleco='<dt>Flecos</dt><dd>El pelo largo de orejas, pecho, barriga, patas y cola.</dd>';
+const gCarda='<dt>Quitar el subpelo</dt><dd>Sacar el pelo muerto de debajo con un rastrillo o una cuchilla de carda, siempre a favor del pelo.</dd>';
+const gStop='<dt>Entrecejo</dt><dd>El escalón entre la frente y el hocico.</dd>';
+
+FICHAS.shihtzu=(()=>{
+const SRC=rsrc({
+ av:{t:'Groomer to Groomer: «Styling up the Shih Tzu Shave-Down», Amanda Aaron y Brittney Valle (revista profesional, jul. 2020)',u:'https://groomertogroomer.com/?p=49058',d:'Fuente principal: cuerpo corto con patas y cabeza más largas, figura a figura.'},
+ rose:{t:'Groomer to Groomer: «Shih Tzu Makeover», Kathy Rose (revista profesional, feb. 2013)',u:'https://www.groomertogroomer.com/?p=35449',d:'Otro corte corto de shih tzu, con las cuchillas de cada zona, pies, cola, barba y orejas.'},
+ cd:RCD('shih tzu','https://christiesdirect.ie/blog/how-to-groom-a-shih-tzu.html'),
+ ihd:{t:'iHeartDogs: cada cuánto arreglar a un shih tzu',u:'https://iheartdogs.com/how-often-do-you-need-to-groom-a-shih-tzu/',d:'Frecuencia del cepillado, el baño y el corte.'},
+ fci:{t:'FCI: Estándar n.º 208, Shih Tzu (en español)',u:'https://www.fci.be/Nomenclature/Standards/208g09-es.pdf',d:'Estándar oficial: talla, peso, pelo y orejas.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('shih tzu'),
+ antes:pf('Shih tzu de perfil con el pelo largo antes del corte','Pelo de la cabeza sobre los ojos','Barba larga','Cuerpo con el pelo largo','Pies tapados por el pelo'),
+ final:pf('El mismo shih tzu de perfil con el corte corto terminado','Cabeza redonda','Ojos despejados','Orejas redondeadas','Cuerpo corto','Patas más largas, en columna','Pies redondos'),
+ cuerpo:pf('Peluquera pasando la máquina por el lomo del shih tzu','Empezar justo detrás de la nuca','Hacia la cola, a favor del pelo'),
+ costados:pf('Peluquera pasando la máquina por el costado del shih tzu','Salir a la altura del codo','Parar en lo alto del muslo'),
+ cuello:pf('Peluquera pasando la máquina por la garganta del shih tzu','Levantar la oreja y la barba','Bajar entre las patas delanteras'),
+ patas:pf('Peluquera pasando la máquina con peine por la pata del shih tzu','Peine más largo que el del cuerpo','Rozar menos al bajar'),
+ pies:pf('Peluquera redondeando el pie del shih tzu','Pie apoyado en la mesa','Tijera curva a 45°'),
+ columnas:pf('Peluquera fundiendo la pata con el cuerpo del shih tzu','Fundir con tijera de entresacar','Columna igual por todos los lados'),
+ vientre:pf('Peluquera repasando la línea de la barriga del shih tzu','Línea natural de la barriga'),
+ cola:pf('Peluquera recortando la cola del shih tzu','Forma de bandera suave'),
+ ojos:pf('Peluquera despejando los ojos del shih tzu','Máquina siempre hacia fuera del ojo','Ángulo del ojo despejado'),
+ cabeza:pf('Peluquera pasando el peine de la máquina por la coronilla del shih tzu','Empezar en el centro','Visera de fuera hacia el centro'),
+ barba:pf('Peluquera redondeando la barba y las mejillas del shih tzu','Largo de la barbilla','De la barbilla hacia arriba, en redondo'),
+ orejas:pf('Peluquera recortando las orejas del shih tzu','Borde algo redondeado')
+};
+const steps=[rUnas(ref),rOidos(ref),rHig(ref),
+ rCep([`Peina o cepilla todo el pelo antes del baño para quitar nudos ${ref('cd')}`,`Por capas de 2-3 cm, hasta la piel; empieza por los pies y sube ${ref('cd')}`,`Cuidado con axilas, ingles, orejas, cuello y cola ${ref('cd')}`,`Comprueba con un peine de púas anchas ${ref('cd')}`],'Carda','Peine de púas anchas'),
+ rSec([`Lava la cara con mucho cuidado: en esta raza de hocico chato es peligroso que entre agua por la nariz ${ref('cd')}`,`Champú suave y después acondicionador ${ref('cd')}`,`Toalla y luego aire, de la grupa hacia delante y con el aire hacia abajo ${ref('cd')}`],'Champú suave','Secador'),
+ {t:'Lomo',fig:'cuerpo',do:[`Empieza justo detrás de la nuca y pasa la máquina por todo el lomo ${ref('av')}`,`Kathy Rose usa la cuchilla #4 (unos 9,5 mm), a favor del pelo ${ref('rose','andis')}`],spec:['Cuchilla #4','A favor del pelo']},
+ {t:'Costados y muslos',fig:'costados',do:[`Baja hasta el codo y ve separando la máquina; deja el pelo de la pata ${ref('av')}`,`Detrás, llega a lo alto del muslo y roza solo al salir ${ref('av')}`],spec:['Cuchilla #4']},
+ {t:'Garganta, pecho y barriga',fig:'cuello',do:[`Levanta la oreja y la barba para pasar la máquina por cuello y garganta ${ref('rose')}`,`Baja recto de la garganta hasta entre las patas delanteras ${ref('av')}`,`Barriga: peine #0 sobre la cuchilla #30, a contrapelo ${ref('rose')}`],spec:['Cuchilla #4','Peine #0 sobre #30']},
+ {t:'Patas con máquina',fig:'patas',do:[`Peine al menos dos medidas más largo que el cuerpo ${ref('av')}`,`Rozando cada vez menos al bajar, para que arriba y abajo igualen y quede una columna ${ref('av')}`],spec:['Peine de máquina']},
+ {t:'Pies',fig:'pies',do:[`Antes que las patas: con el pie en la mesa, gira la tijera alrededor ${ref('av')}`,`Tijera curva pequeña a unos 45°: pie redondo, ceñido y en bisel ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Patas a tijera',fig:'columnas',do:[`Funde el cuerpo con la pata con tijera de entresacar ${ref('av')}`,`Mira la columna desde todos los lados, para que no quede más gruesa de uno ${ref('av')}`,`Las patas traseras, paralelas vistas desde atrás ${ref('rose')}`],spec:['Tijera de entresacar','Tijera recta']},
+ {t:'Línea de la barriga',fig:'vientre',do:[`Repásala siguiendo la forma natural, sin exagerarla ni dejarla demasiado recta ${ref('rose')}`],spec:['Tijera de entresacar']},
+ {t:'Cola',fig:'cola',do:[`Recórtala en forma de bandera con tijera curva larga ${ref('rose')}`,`Suaviza con tijera de entresacar ${ref('rose')}`],spec:['Tijera curva larga']},
+ {t:'Ojos y puente de la nariz',fig:'ojos',do:[`Máquina en el pelo de delante de los ojos y de encima de la nariz, siempre alejándote del ojo ${ref('av')}`,`Kathy Rose usa la #15 en el ángulo de los ojos y en la parte delantera de los labios ${ref('rose')}`],spec:['Cuchilla #15']},
+ {t:'Coronilla y visera',fig:'cabeza',do:[`Peine de máquina a favor del pelo: empieza en el centro y ve hacia los lados, y después adelante y atrás ${ref('av')}`,`Visera: del ángulo de fuera de cada ojo hacia el centro ${ref('av')}`],spec:['Peine de máquina','Tijera']},
+ {t:'Barba y mejillas',fig:'barba',do:[`Decide el largo de la barbilla fundiendo la garganta con la barba ${ref('av')}`,`Recorta cada lado desde la barbilla hacia arriba, en redondo, y repite igual en el otro ${ref('av')}`,`Recorta el pelo de delante de la oreja, con la oreja doblada hacia atrás ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Orejas',fig:'orejas',do:[`Déjalas algo redondeadas ${ref('rose')}, según el gusto del cliente ${ref('av')}`],spec:['Tijera']},
+ {t:'Repaso final',fig:'final',do:[`Suaviza la cara con tijera de entresacar fina ${ref('rose')}`],spec:['Peine','Tijera de entresacar']}
+];
+const tools=[['Cuchilla #4','Cuerpo',['rose']],['Peine #0 sobre cuchilla #30','Barriga',['rose']],['Peine de máquina más largo','Patas y coronilla',['av']],['Tijera curva','Pies, cola y barba',['rose']],['Tijera de entresacar','Patas, barriga y cara',['rose','av']],['Carda y peine de púas anchas','Cepillado por capas',['cd']],...rTools];
+return {src:SRC,fig,steps,tools,key:'shihtzu-pasos-hechos',ba:[],blades:[...rMM,['#7FC',3.2],['#5FC',6.3],['#4FC',9.5]],
+ sub:'cuerpo corto, patas y cabeza más largas',
+ facts:[['Cuerpo',`Cuchilla #4 (unos 9,5 mm) ${ref('rose','andis')}`],['Cabeza',`Redonda; peine de máquina y tijera ${ref('av')}`],['Repetir cada',`6-8 semanas ${ref('ihd')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Corto:</b> lomo, costados, garganta y pecho ${ref('av')}.</li><li><b>Más largo:</b> patas en columna ${ref('av')}.</li><li><b>Redondo, a tijera:</b> pies, barba y cabeza ${ref('av','rose')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Hasta 27 cm de alto y de 4,5 a 8 kg ${ref('fci')}.</li><li>Pelo largo y espeso, que no tape la vista ni estorbe al moverse; en la cabeza se recomienda atarlo ${ref('fci')}. Este corte es de compañía, no de exposición.</li></ul>
+ <div class="warn"><b>El largo del cuerpo no está fijado</b>Amanda Aaron y Brittney Valle lo dejan a elección del cliente ${ref('av')}. Kathy Rose usa la #4 y propone también la #5 o la #7 ${ref('rose')}. Andis recomienda la #4 o la ¾″HT ${ref('andis')}. Pregunta antes de empezar.</div>`,
+ s2:rIntro(ref,['av','rose'],'dos guías de la revista Groomer to Groomer'),
+ s3:`<li>Hocico chato: que no entre agua por la nariz en el baño ${ref('cd')}.</li><li>Cerca de los ojos, la máquina siempre hacia fuera ${ref('av')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Más corto</b><p>Cuerpo con la #7 y patas con el peine #2, o cuerpo con la #5 y patas con el #1 ${ref('rose')}.</p></div><div><b>Más largo por igual</b><p>Peines #A, #C o #E en todo el cuerpo; piden más tijera ${ref('rose')}.</p></div><div><b>Pelo largo</b><p>Se deja crecer y se peina con raya en medio; necesita cepillado diario ${ref('cd')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}.</p>`,gl:GL.favor+GL.contra+GL.peine+GL.cor+GL.entre+GL.curva+GL.fundir+gBisel,
+ nota:`${PLUCK} La guía principal no da números de cuchilla; los que aparecen son de Kathy Rose ${ref('rose')}. Kathy Rose tampoco indica los milímetros de sus peines, así que no se ponen.`,foot:FOOT};
+})();
+
+FICHAS.bichon=(()=>{
+const SRC=rsrc({
+ bh:{t:'Groomer to Groomer: «Clipper Guard Bichon Trim», Blake Hernandez (revista profesional, dic. 2022)',u:'https://www.groomertogroomer.com/?p=61297',d:'Fuente principal: corte de bichón frisé con peines de máquina, en 14 figuras y con medidas.'},
+ aa:{t:'Groomer to Groomer: «Bichons in the Salon», Amanda Aaron (revista profesional, ago. 2019)',u:'https://www.groomertogroomer.com/bichons-in-the-salon/',d:'Otro corte de peluquería del bichón frisé, con las patas a tijera y la cabeza paso a paso.'},
+ bbd:{t:'BBird’s GroomBlog: secado del bichón de mascota, Barbara Bird (peluquera titulada, abr. 2007)',u:'https://groomblog.blogspot.com/2007/04/fluff-drying-pet-bichon.html?m=1',d:'Cómo secar y estirar el pelo del bichón antes de cortar.'},
+ bbt:{t:'BBird’s GroomBlog: «Bichon Frise Short Pet Trim», Barbara Bird (may. 2009)',u:'https://groomblog.blogspot.com/2009/05/bichon-frise-short-pet-trim.html?m=1',d:'Versión corta, con las orejas al mismo largo que el cuerpo.'},
+ cd:RCD('bichón frisé','https://christiesdirect.ie/blog/how-to-groom-a-Brichon-Frise.html'),
+ dog:{t:'Dogster: consejos para arreglar a un bichón frisé, Nicole Cosgrove',u:'https://www.dogster.com/dog-health-care/bichon-frise-grooming-tips/',d:'Cepillado, baño y frecuencia de la peluquería.'},
+ fci:{t:'FCI: Estándar n.º 215, Bichón de pelo rizado (en español)',u:'https://www.fci.be/Nomenclature/Standards/215g09-es.pdf',d:'Estándar oficial: talla, pelo y qué se puede recortar en exposición.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('bichón frisé'),
+ antes:pf('Bichón frisé de perfil con el pelo largo antes del corte','Cabeza sin forma','Ojos tapados','Cuerpo con el rizo largo','Pies tapados por el pelo'),
+ final:pf('El mismo bichón frisé de perfil con el corte terminado','Cabeza redonda, con las orejas dentro','Ojos despejados','Cuerpo corto e igualado','Patas más llenas','Pies redondos','Cola larga, sobre el lomo'),
+ lomo:pf('Peluquera pasando la máquina con peine por el lomo del bichón frisé','Empezar donde se juntan los hombros','Peine de ½″ hacia la cola'),
+ costados:pf('Peluquera pasando la máquina por las costillas del bichón frisé','Mismo peine alrededor de las costillas','Por debajo del pecho'),
+ garganta:pf('Peluquera pasando la máquina por la garganta del bichón frisé','De la nuez hacia arriba, a contrapelo'),
+ muslo:pf('Peluquera marcando la parte de atrás del muslo del bichón frisé','Más corto, del hueso de la nalga a detrás de la rodilla'),
+ patas:pf('Peluquera pasando la máquina con un peine largo por la pata del bichón frisé','Peine de 1″ alrededor de la pata'),
+ pies:pf('Peluquera redondeando el pie del bichón frisé','Pie apoyado','Bisel ceñido'),
+ patastij:pf('Peluquera igualando las patas del bichón frisé a tijera','Interior en línea paralela','Fundir arriba con el cuerpo'),
+ grupa:pf('Peluquera redondeando la grupa del bichón frisé','Grupa redondeada','Fundir con el muslo y la ijada'),
+ cola:pf('Peluquera sujetando la cola del bichón frisé sobre el lomo','Cola sobre el lomo','Quitar solo lo que sobresale'),
+ boca:pf('Peluquera repasando el labio y el entrecejo del bichón frisé','Labio de arriba','Entrecejo con la #10'),
+ ojos:pf('Peluquera recortando el pelo de delante de los ojos del bichón frisé','Peinar hacia los ojos','Tijera a 45°, hacia fuera'),
+ cabeza:pf('Peluquera redondeando la cabeza del bichón frisé','Empezar por abajo','Girar la tijera a la altura del ojo','Contorno redondo'),
+ nuca:pf('Peluquera uniendo la cabeza y la nuca del bichón frisé','Línea que baja hacia el hombro')
+};
+const steps=[rUnas(ref),rOidos(ref),rHig(ref),
+ rCep([`Quita los nudos importantes antes del baño ${ref('cd')}`,`El pelo tiene que estar desenredado del todo antes de usar los peines de la máquina ${ref('bbt')}`],'Carda','Peine metálico'),
+ rSec([`Aclara bien, unos 4 minutos, para que no quede champú ${ref('dog')}`,`Toalla sin frotar: aprieta para quitar el agua ${ref('bbd')}`,`Secador de arriba abajo y de delante atrás; después, pegado a la piel y despacio, para estirar el rizo ${ref('bbd')}`,`Casi seco, cepilla y estira con la carda; cuando esté seco del todo, peina hacia arriba ${ref('bbd')}`,`Cabeza con menos fuerza de aire, tapando orejas y ojos ${ref('bbd')}`],'Secador','Carda','Peine'),
+ {t:'Lomo',fig:'lomo',do:[`Peine de ½″ (unos 13 mm) sobre la cuchilla #30, desde donde se juntan los hombros ${ref('bh')}`],spec:['Peine de ½″','Cuchilla #30']},
+ {t:'Costados y pecho',fig:'costados',do:[`El mismo largo alrededor de las costillas y por debajo del pecho ${ref('bh')}`,`Si la ijada no tiene nudos, mejor a tijera, para conservar la silueta ${ref('aa')}`],spec:['Peine de ½″']},
+ {t:'Garganta',fig:'garganta',do:[`Cuchilla #5F a contrapelo, de la nuez hacia arriba ${ref('bh')}`],spec:['Cuchilla #5F','A contrapelo']},
+ {t:'Parte de atrás del muslo',fig:'muslo',do:[`Más corta, ¼″ (unos 6 mm), del hueso de la nalga hasta detrás de la rodilla: marca el ángulo de la pata ${ref('bh')}`],spec:['Peine de ¼″']},
+ {t:'Patas con máquina',fig:'patas',do:[`Peine de 1″ (unos 25 mm) alrededor de las patas traseras y después de las delanteras ${ref('bh')}`],spec:['Peine de 1″']},
+ {t:'Pies',fig:'pies',do:[`Con el pie apoyado, recorta alrededor: redondo y con un bisel ceñido ${ref('bh')}`],spec:['Tijera']},
+ {t:'Patas a tijera',fig:'patastij',do:[`Interior en línea paralela hasta el pie ${ref('aa')}`,`Funde la parte de arriba con el cuerpo ${ref('aa')}`],spec:['Tijera recta']},
+ {t:'Grupa e ijada',fig:'grupa',do:[`Levanta la cola y define la grupa a tijera ${ref('aa')}`,`Fúndela con el muslo, la ijada y las costillas, todo redondeado ${ref('aa')}`],spec:['Tijera curva']},
+ {t:'Cola',fig:'cola',do:[`Con la cola sobre el lomo, quita solo el pelo que rompe la silueta ${ref('bh')}`,`Déjala larga y natural ${ref('cd')}`],spec:['Tijera']},
+ {t:'Labio y entrecejo',fig:'boca',do:[`Afeita el labio de arriba y una o dos líneas del de abajo, justo bajo la nariz ${ref('bh')}`,`Entrecejo con la #10, para que se vean los ojos ${ref('bh')}`],spec:['Cuchilla #10']},
+ {t:'Ojos',fig:'ojos',do:[`Peina el pelo hacia los ojos y recórtalo a 45°, alejándote del ojo ${ref('bh')}`],spec:['Tijera']},
+ {t:'Cabeza redonda',fig:'cabeza',do:[`Con tijera curva al revés, separa la cabeza del cuello ${ref('bh')}`,`Empieza por abajo, con el labio ceñido, y redondea hacia las orejas ${ref('bh')}`,`A la altura del ojo, gira la tijera hacia arriba: tiene que verse redonda desde todos los lados ${ref('bh')}`,`Empuja las orejas hacia delante, desde detrás, para recortarlas en redondo ${ref('aa')}`],spec:['Tijera curva']},
+ {t:'Nuca',fig:'nuca',do:[`Con la cabeza hacia atrás, recorta la parte más larga en línea recta hacia el hombro ${ref('aa')}`,`Suaviza con tijera curva al revés ${ref('aa')}`],spec:['Tijera curva']},
+ {t:'Repaso final',fig:'final',do:[`Pasa la tijera por todo el perro para igualar ${ref('aa')}`,`Sin líneas ni marcas a la vista ${ref('cd')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Peine de ½″ sobre cuchilla #30','Cuerpo',['bh']],['Peine de ¼″','Parte de atrás del muslo',['bh']],['Peine de 1″','Patas',['bh']],['Cuchilla #5F','Garganta',['bh']],['Tijera curva','Cabeza, grupa y nuca',['bh','aa']],['Secador, carda y peine','Estirar el rizo antes de cortar',['bbd']],...rTools];
+return {src:SRC,fig,steps,tools,key:'bichon-pasos-hechos',ba:[],blades:[...rMM,['#5FC',6.3],['#4FC',9.5],['¾″HT',19]],
+ sub:'cuerpo corto, patas llenas y cabeza redonda',
+ facts:[['Cuerpo',`Peine de ½″ (unos 13 mm) sobre cuchilla #30 ${ref('bh')}`],['Cabeza',`Redonda, a tijera ${ref('bh')}`],['Repetir cada',`6-8 semanas ${ref('bh')}, o 4-6 ${ref('dog')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Corto:</b> lomo, costados, garganta y parte de atrás del muslo ${ref('bh')}.</li><li><b>Más lleno:</b> patas ${ref('bh')}.</li><li><b>Redondo, a tijera:</b> cabeza y pies ${ref('bh')}. <b>Larga:</b> la cola ${ref('cd')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>De 25 a 29 cm de alto y unos 5 kg ${ref('fci')}.</li><li>En exposición se admite recortar: cabeza redonda o de campana, patas en cilindro y el lomo nunca por debajo de 3 cm. La cola no se recorta ${ref('fci')}. El corte de esta ficha deja menos de 3 cm: es de compañía.</li></ul>
+ <div class="warn"><b>Las fuentes no coinciden en el largo</b>Blake Hernandez usa ½″ en el cuerpo ${ref('bh')} y Amanda Aaron, el peine #2, sin decir los milímetros ${ref('aa')}. Andis da de la 3¾ a la ¾″HT para un aspecto lleno, y la #4 o la #5 para uno corto ${ref('andis')}.</div>
+ <div class="warn"><b>Patas: a máquina o a tijera</b>Hernandez usa un peine de 1″ ${ref('bh')}. Aaron las hace enteras a tijera ${ref('aa')}, y Christies Direct las deja a 2,5-5 cm ${ref('cd')}.</div>`,
+ s2:rIntro(ref,['bh','aa'],'Blake Hernandez y Amanda Aaron'),
+ s3:`<li>Los peines de máquina no pasan si el pelo no está bien desenredado ${ref('bbt')}.</li><li>Ojos: recorta siempre alejándote del ojo ${ref('bh')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Patas a tijera</b><p>Más llenas, para contrastar con el cuerpo corto ${ref('aa')}.</p></div><div><b>Versión corta</b><p>Orejas al mismo largo que el cuerpo y patas delanteras cortas ${ref('bbt')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}. Los peines de esta ficha van en pulgadas: ¼″ son unos 6 mm, ½″ unos 13 mm y 1″ unos 25 mm.</p>`,gl:GL.contra+GL.peine+GL.ij+GL.curva+GL.fundir+gBisel+gStop,
+ nota:`${PLUCK} Las fuentes no dan una medida para la cabeza, así que no se indica.`,foot:FOOT};
+})();
+
+FICHAS.lhasa=(()=>{
+const SRC=rsrc({
+ joy:{t:'Joyce’s Lhasa Blog: «Clipping Your Lhasa», Joyce Johanson (criadora y expositora, may. 2010)',u:'https://joyceslhasablog.blogspot.com/2010/05/clipping-your-lhasa.html',d:'Fuente principal: cómo cortar corto a un lhasa apso, con las cuchillas y el orden.'},
+ rose:{t:'Groomer to Groomer: «Asian Style Lhasa», Kathy Rose (revista profesional, feb. 2015)',u:'https://www.groomertogroomer.com/?p=14578',d:'Lhasa con cuerpo corto y patas largas: cuello, ojos, labios, barriga, pies y barba.'},
+ cd:RCD('lhasa apso','https://christiesdirect.ie/blog/how-to-groom-a-lhasa-apso.html'),
+ hep:{t:'Hepper: 5 cortes para el lhasa apso, Ashley Bates',u:'https://articles.hepper.com/lhasa-apso-haircuts/',d:'Qué cortes se le hacen al lhasa y en qué se diferencian.'},
+ ihd:{t:'iHeartDogs: cada cuánto arreglar a un lhasa apso',u:'https://iheartdogs.com/how-often-do-you-need-to-groom-a-lhasa-apso/',d:'Frecuencia del cepillado, el baño y el corte.'},
+ fci:{t:'FCI: Estándar n.º 227, Lhasa Apso (en español)',u:'https://www.fci.be/Nomenclature/Standards/227g09-es.pdf',d:'Estándar oficial: talla, pelo y orejas.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('lhasa apso'),
+ antes:pf('Lhasa apso de perfil con el pelo largo antes del corte','Pelo de la cabeza sobre los ojos','Barba y orejas largas','Manto largo','Pies tapados por el pelo'),
+ final:pf('El mismo lhasa apso de perfil con el corte corto terminado','Cara recortada','Orejas con pelo largo','Cuerpo corto','Patas cortas','Pies redondos','Cola larga'),
+ lomo:pf('Peluquera pasando la máquina por el lomo del lhasa apso','Empezar detrás de la cabeza','Hasta la base de la cola'),
+ costados:pf('Peluquera pasando la máquina por el costado del lhasa apso','A favor del pelo'),
+ cuello:pf('Peluquera pasando la máquina por la garganta del lhasa apso','Levantar la barba','Pecho y entre las patas delanteras'),
+ vientre:pf('Dos personas sujetan al lhasa apso para pasar la máquina por la barriga','Ayudante sujetando al perro','Barriga con la #10'),
+ patas:pf('Peluquera pasando la máquina por la pata del lhasa apso','Patas y pies, después del cuerpo'),
+ linea:pf('Peluquera fundiendo la línea de la barriga del lhasa apso','Arco en la ijada','Tijera de entresacar'),
+ pies:pf('Peluquera redondeando el pie del lhasa apso','Primero un cuadrado','Después, redondear'),
+ ojos:pf('Peluquera despejando los ojos del lhasa apso','Ángulo del ojo','Parte delantera de los labios'),
+ cara:pf('Peluquera recortando la cara del lhasa apso','Máquina pequeña','Terminar a tijera'),
+ barba:pf('Peluquera redondeando la barba del lhasa apso','Abrir la barba en abanico','Redondear con tijera curva'),
+ orejas:pf('Peluquera peinando las orejas y la cola del lhasa apso','Orejas largas','Cola larga')
+};
+const steps=[rUnas(ref),rOidos(ref),rHig(ref),
+ rCep([`Peina todo el pelo antes del baño para quitar nudos ${ref('cd')}`,`Por capas, hasta la piel: empieza por los pies y sube por patas, cuerpo, cuello, orejas y cola ${ref('cd')}`,`Sin arañar; cuidado en axilas, ingles y orejas ${ref('cd')}`],'Carda','Peine de púas anchas'),
+ rSec([`Champú suave y acondicionador ${ref('cd')}`,`Toalla y luego aire, de la grupa hacia delante y hacia abajo ${ref('cd')}`,`Termina cepillando solo donde da el aire ${ref('cd')}`],'Champú suave','Secador','Carda'),
+ {t:'Cuello y lomo',fig:'lomo',do:[`Cuchilla #7F: de detrás de la cabeza, por el cuello y el lomo, hasta la base de la cola ${ref('joy')}`],spec:['Cuchilla #7F','A favor del pelo']},
+ {t:'Costados y parte de atrás',fig:'costados',do:[`Los dos costados, en la dirección en que crece el pelo ${ref('joy')}`,`Después, la parte de atrás ${ref('joy')}`],spec:['Cuchilla #7F','A favor del pelo']},
+ {t:'Garganta y pecho',fig:'cuello',do:[`Levanta la barba y corta los lados del cuello y debajo de la mandíbula ${ref('rose')}`,`Sigue por el pecho y entre las patas delanteras, a favor del pelo ${ref('rose')}`],spec:['Cuchilla #7F']},
+ {t:'Barriga',fig:'vientre',do:[`Cuchilla #10; si el perro no se tumba, que otra persona lo sujete de pie ${ref('joy')}`],spec:['Cuchilla #10']},
+ {t:'Patas',fig:'patas',do:[`Patas y pies a máquina, después del cuerpo ${ref('joy')}`],spec:['Cuchilla #7F']},
+ {t:'Línea de la barriga',fig:'linea',do:[`Funde con tijera de entresacar y marca un arco en la ijada ${ref('rose')}`],spec:['Tijera de entresacar']},
+ {t:'Pies',fig:'pies',do:[`Recorta primero en cuadrado y luego redondea con tijera curva larga ${ref('cd')}`,`Cepilla entre los dedos para que no se hagan nudos ${ref('cd')}`],spec:['Tijera curva larga']},
+ {t:'Ojos y labios',fig:'ojos',do:[`Ángulo de los ojos con tijera de entresacar ${ref('rose')}`,`Parte delantera de los labios con la #10 ${ref('rose')}`],spec:['Tijera de entresacar','Cuchilla #10']},
+ {t:'Cara',fig:'cara',do:[`Máquina pequeña de retoques y después tijera ${ref('joy')}`],spec:['Máquina pequeña','Tijera']},
+ {t:'Barba y bigote',fig:'barba',do:[`Abre la barba y el bigote en abanico y recórtalos en redondo con tijera curva ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Orejas y cola',fig:'orejas',do:[`Deja las orejas largas ${ref('cd')}`,`Dejar largo el pelo de la cola y las orejas es opcional ${ref('joy')}`],spec:['Peine']},
+ {t:'Repaso final',fig:'final',do:[`Comprueba con un peine de púas anchas que no queda nada enredado ${ref('cd')}`],spec:['Peine','Tijera de entresacar']}
+];
+const tools=[['Cuchilla #7F','Cuerpo y patas',['joy']],['Cuchilla #10','Barriga y labios',['joy','rose']],['Máquina pequeña de retoques','Cara',['joy']],['Tijera de entresacar','Ojos y línea de la barriga',['rose']],['Tijera curva','Pies y barba',['cd','rose']],['Carda y peine de púas anchas','Cepillado por capas',['cd']],...rTools];
+return {src:SRC,fig,steps,tools,key:'lhasa-pasos-hechos',ba:[],blades:[...rMM,['#7FC',3.2],['#5FC',6.3],['¾″HT',19]],
+ sub:'cuerpo corto, orejas y cola largas',
+ facts:[['Cuerpo',`Cuchilla #7F (unos 3 mm) ${ref('joy','andis')}`],['Cabeza',`Máquina pequeña y tijera ${ref('joy')}`],['Repetir cada',`6-8 semanas ${ref('ihd')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Corto:</b> cuerpo, patas y barriga ${ref('joy')}.</li><li><b>Largo, si se quiere:</b> orejas y cola ${ref('joy')}.</li><li><b>Redondeado:</b> pies y barba ${ref('cd','rose')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Unos 25 cm de alto los machos; las hembras, algo menos ${ref('fci')}.</li><li>Pelo largo, abundante, liso y duro ${ref('fci')}. El corte corto es de compañía, no de exposición.</li></ul>
+ <div class="warn"><b>El largo del cuerpo cambia mucho según la fuente</b>Joyce Johanson usa la #7F, unos 3 mm ${ref('joy','andis')}. Andis recomienda más largo: de la #5 (unos 6 mm) a la ¾″HT (19 mm) ${ref('andis')}. Si el pelo no tiene nudos, pregunta al cliente si lo quiere más largo.</div>
+ <div class="warn"><b>Patas: cortas o largas</b>Joyce Johanson las corta a máquina, como el cuerpo ${ref('joy')}. Kathy Rose las deja largas y solo recorta el pie ${ref('rose')}.</div>`,
+ s2:rIntro(ref,['joy','rose'],'Joyce Johanson y Kathy Rose'),
+ s3:`<li>Un número de cuchilla más alto corta más corto ${ref('joy')}.</li><li>Los peines de máquina no pasan por el pelo con nudos ${ref('joy')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Cachorro</b><p>Cuerpo corto y cabeza algo más larga y con forma ${ref('hep')}.</p></div><div><b>Estilo asiático</b><p>Cuerpo corto, patas largas en campana y coletas ${ref('rose')}.</p></div><div><b>Pelo largo</b><p>Raya en medio, de la cabeza a la cola; pide cepillado diario ${ref('cd')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}.</p>`,gl:GL.favor+GL.ij+GL.entre+GL.curva+GL.fundir,
+ nota:`${PLUCK} La guía principal es de una criadora y explica el orden y las cuchillas, pero no detalla la cara; esa parte se completa con Kathy Rose ${ref('joy','rose')}.`,foot:FOOT};
+})();
+
+FICHAS['cocker-americano']=(()=>{
+const SRC=rsrc({
+ av:{t:'Groomer to Groomer: «Beveled Cocker Spaniel Pet Trim», Amanda Aaron y Brittney Valle (revista profesional, nov. 2020)',u:'https://www.groomertogroomer.com/beveled-cocker-spaniel-pet-trim/',d:'Fuente principal: corte de mascota en 19 figuras: orejas, cara, cuello, lomo, pies en bisel y falda.'},
+ dgt:{t:'Dog Grooming Tutorial: «How to Groom an American Cocker Spaniel», Zsolt (mar. 2018)',u:'https://www.doggroomingtutorial.com/?p=2894',d:'Orden completo: cepillado, cara, garganta, cuerpo, cola, baño, pies, falda y moño.'},
+ dog:{t:'Dogster: consejos para arreglar a un cocker (revisado por veterinaria)',u:'https://www.dogster.com/dog-health-care/cocker-spaniel-grooming-tips/',d:'Cepillado, oídos y frecuencia del corte.'},
+ fci:{t:'FCI: Estándar n.º 167, Cocker Spaniel Americano (en español)',u:'https://www.fci.be/Nomenclature/Standards/167g08-es.pdf',d:'Estándar oficial: talla, pelo, flecos y pies.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('cocker americano'),
+ antes:pf('Cocker americano de perfil con el pelo largo antes del corte','Cabeza con pelo de más','Orejas tapadas de pelo desde arriba','Lomo sin alisar','Falda y pies sin forma'),
+ final:pf('El mismo cocker americano de perfil con el corte terminado','Coronilla corta y redondeada','Cara afeitada','Parte alta de la oreja corta','Lomo liso','Falda larga e igualada','Pies redondos en bisel'),
+ lomo:pf('Peluquera quitando el subpelo del lomo del cocker americano','Piel estirada con la otra mano','Cuchilla de carda plana, a favor del pelo'),
+ orejas:pf('Peluquera pasando la máquina por la parte alta de la oreja del cocker americano','Línea a la altura de la mandíbula','Por dentro y por fuera, igual'),
+ cara:pf('Peluquera afeitando la mejilla del cocker americano','Del ángulo del ojo al oído','De esa línea hacia abajo'),
+ garganta:pf('Peluquera afeitando la garganta y el labio del cocker americano','Garganta hacia arriba','Labio estirado hacia atrás'),
+ entrecejo:pf('Peluquera marcando el entrecejo del cocker americano','V pequeña entre los ojos'),
+ coronilla:pf('Peluquera fundiendo la coronilla del cocker americano','Nuca corta','Fundir con tijera de entresacar'),
+ cuello:pf('Peluquera pasando la máquina por el lado del cuello del cocker americano','De la oreja a la punta del hombro','Fundir con el hombro'),
+ cola:pf('Peluquera recortando la cola del cocker americano','Hacia fuera, alejándose del cuerpo'),
+ piestras:pf('Peluquera haciendo el bisel del pie trasero del cocker americano','Tijera a 45° por detrás','Empezar plano e ir subiendo'),
+ piesdel:pf('Peluquera haciendo el bisel del pie delantero del cocker americano','Bisel por delante'),
+ falda:pf('Peluquera igualando la falda del cocker americano','Misma inclinación que los pies','Fundir con la pata trasera'),
+ flecos:pf('Peluquera recortando el borde de la oreja del cocker americano','Pelo entre los dedos','Quitar solo las puntas')
+};
+const steps=[rUnas(ref),rOidos(ref,`Revísalos cada semana; si hay rojez, secreción o sacude la cabeza, al veterinario ${ref('dog')}`),rHig(ref,`En perros de compañía, también axilas, barriga e interior de los muslos con la #10 ${ref('dgt')}`),
+ rCep([`Peine primero y después carda, en la dirección del pelo ${ref('dog')}`,`Usa un producto desenredante en los nudos ${ref('dgt')}`,`Si desenredar le va a hacer daño, es mejor cortar ese pelo ${ref('dgt')}`],'Peine','Carda','Desenredante'),
+ rSec([`Champú, aclara a fondo y acondicionador ${ref('dgt')}`,`Seca mientras cepillas ${ref('dgt')}`],'Champú','Secador','Cepillo de púas'),
+ {t:'Lomo',fig:'lomo',do:[`Quita el subpelo con la cuchilla de carda plana, paralela a la piel; en ángulo puede cortar el pelo ${ref('av')}`,`Estira la piel con la otra mano ${ref('av')}`,`Repasa con piedra para que el pelo quede liso ${ref('av')}`,`En mascotas también se puede pasar la máquina ${ref('av')}: Andis recomienda de la #7 a la #5 ${ref('andis')}`],spec:['Cuchilla de carda','Piedra','Cuchilla #7 a #5 (opcional)']},
+ {t:'Parte alta de las orejas',fig:'orejas',do:[`Afeita hasta donde la oreja deja de doblarse y queda plana, más o menos a la altura de la mandíbula ${ref('av')}`,`Por dentro y por fuera, a la misma altura. En el ejemplo: #9 a contrapelo por fuera y #30 por dentro ${ref('av')}`,`Limpia los bordes con tijera ${ref('av')}`],spec:['Cuchilla #9 y #30','Tijera']},
+ {t:'Mejillas',fig:'cara',do:[`Cuchilla #9: del ángulo del ojo a la entrada del oído, y de ahí hacia abajo ${ref('av')}`,`Estira la piel para que no se pille ${ref('dgt')}`],spec:['Cuchilla #9']},
+ {t:'Garganta y labios',fig:'garganta',do:[`Cuchilla #10: garganta hacia arriba, y después barbilla y labio hasta unir con la mejilla ${ref('av')}`,`Estira el labio hacia atrás y afeita el de abajo a contrapelo ${ref('av')}`,`Labios de arriba: limpios pero con aspecto blando; en el ejemplo, con la #7 ${ref('av')}`],spec:['Cuchilla #10','Cuchilla #7']},
+ {t:'Entrecejo',fig:'entrecejo',do:[`Haz una V pequeña con la máquina entre los ojos ${ref('av')}`],spec:['Máquina']},
+ {t:'Nuca y coronilla',fig:'coronilla',do:[`Pasa la máquina por la nuca, desde justo detrás del punto más alto de la cabeza ${ref('av')}`,`Repasa la coronilla con piedra y fúndela con la nuca con tijera de entresacar ${ref('av')}`,`Para igualar: peina a un lado y recorta, al otro lado y recorta, y luego por encima ${ref('dgt')}`],spec:['Máquina','Piedra','Tijera de entresacar']},
+ {t:'Cuello y hombros',fig:'cuello',do:[`Cuchilla #10 del borde de la oreja a la punta del hombro ${ref('av')}`,`Funde el cuello afeitado con el hombro con tijera de entresacar ${ref('av')}`],spec:['Cuchilla #10','Tijera de entresacar']},
+ {t:'Cola',fig:'cola',do:[`Recorta hacia arriba, alejándote del cuerpo ${ref('dgt')}`],spec:['Máquina o tijera']},
+ {t:'Pies traseros',fig:'piestras',do:[`Tijera a 45° para marcar el largo; empieza por el bisel de detrás ${ref('av')}`,`A los lados, empieza con la tijera plana en la mesa y ve subiendo el ángulo poco a poco ${ref('av')}`],spec:['Tijera curva']},
+ {t:'Pies delanteros',fig:'piesdel',do:[`Igual que los de atrás: empieza plano y ve subiendo el ángulo ${ref('av')}`],spec:['Tijera curva']},
+ {t:'Falda',fig:'falda',do:[`Recorta el borde con la misma inclinación que los pies, para que no se note el cambio ${ref('av')}`,`Funde la falda con la parte de delante de la pata trasera ${ref('av')}`,`Entre el cuerpo y la falda no se tiene que ver escalón ${ref('dgt')}`],spec:['Tijera','Tijera de entresacar']},
+ {t:'Flecos de las orejas',fig:'flecos',do:[`Sujeta los flecos entre los dedos y recorta solo un poco con tijera curva ${ref('dgt')}`],spec:['Tijera curva']},
+ {t:'Repaso final',fig:'final',do:[`Cepilla todo y repasa el escalón entre cuerpo y falda ${ref('dgt')}`],spec:['Cepillo','Tijera de entresacar']}
+];
+const tools=[['Cuchilla de carda y piedra','Lomo y coronilla',['av']],['Cuchilla #9','Orejas por fuera y mejillas',['av']],['Cuchilla #30','Orejas por dentro',['av']],['Cuchilla #10','Garganta y cuello',['av']],['Tijera de entresacar','Fundir coronilla, cuello y falda',['av']],['Tijera curva','Pies y orejas',['av','dgt']],...rTools];
+return {src:SRC,fig,steps,tools,key:'cocker-americano-pasos-hechos',ba:[],blades:[['#30',.5],...rMM,['#7FC',3.2],['#5FC',6.3]],
+ sub:'lomo liso, falda larga y pies en bisel',
+ facts:[['Cuerpo',`Carda y piedra ${ref('av')}, o cuchilla #7 a #5 ${ref('andis')}`],['Cabeza',`Mejillas con #9; garganta con #10 ${ref('av')}`],['Repetir cada',`8 semanas como mucho ${ref('dog')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Muy corto:</b> cara, garganta y parte alta de las orejas ${ref('av')}.</li><li><b>Liso:</b> lomo y cuello ${ref('av')}.</li><li><b>Largo:</b> falda, patas y flecos de las orejas ${ref('dgt')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Unos 38 cm los machos y 35,5 cm las hembras ${ref('fci')}.</li><li>Pelo sedoso, liso o algo ondulado; flecos suficientes pero que no tapen la silueta ${ref('fci')}.</li><li>No conviene la máquina en el lomo, y el recorte tiene que parecer natural ${ref('fci')}.</li></ul>
+ <div class="warn"><b>Lomo: carda o máquina</b>El estándar no quiere máquina en el lomo ${ref('fci')} y la guía principal lo hace con carda y piedra ${ref('av')}. En perros de compañía, Andis recomienda cuchillas de la #7 a la #5 ${ref('andis')}. Pregunta al cliente.</div>
+ <div class="warn"><b>Tampoco coinciden en la cara y las orejas</b>Cara: #9 y #10 ${ref('av')}, o #15 ${ref('dgt')}. Orejas: #9 y #30 ${ref('av')}, o de la #10 a la #15 ${ref('andis')}. Una guía corta más o menos el tercio de arriba de la oreja ${ref('dgt')} y otra llega a la altura de la mandíbula ${ref('av')}.</div>`,
+ s2:rIntro(ref,['av','dgt'],'Groomer to Groomer y Dog Grooming Tutorial'),
+ s3:`<li>Estira la piel en mejillas y labios para que la máquina no la pille ${ref('dgt','av')}.</li><li>Oídos con rojez o secreción: al veterinario ${ref('dog')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Lomo a máquina</b><p>Más rápido, solo para perros de compañía: se empieza donde el cuello se une al hombro ${ref('av')}.</p></div><div><b>Falda larga de exposición</b><p>Casi llega al suelo ${ref('dgt')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}. De la #9 no se ha encontrado la medida en su tabla, así que no aparece en las barras.</p>`,gl:'<dt>Falda</dt><dd>El pelo largo que cuelga de los costados y la barriga.</dd>'+gFleco+gCarda+GL.contra+GL.cor+GL.entre+gBisel+GL.fundir,
+ nota:`La guía principal dice solo «cocker spaniel», pero lo compara con el inglés, así que se entiende que es el americano ${ref('av')}. Dog Grooming Tutorial es una web de tutoriales cuyo autor solo firma como Zsolt ${ref('dgt')}.`,foot:FOOT};
+})();
+
+FICHAS['cocker-ingles']=(()=>{
+const SRC=rsrc({
+ cd:RCD('cocker inglés','https://christiesdirect.ie/blog/how-to-groom-an-english-cocker-spaniel.html'),
+ dgt:{t:'Dog Grooming Tutorial: «How to Groom an English Cocker Spaniel», Zsolt (abr. 2018)',u:'https://www.doggroomingtutorial.com/?p=2955',d:'Orden completo: barriga, línea de los flecos, cuerpo, cabeza, patas, cola, baño y pies.'},
+ dog:{t:'Dogster: consejos para arreglar a un cocker (revisado por veterinaria)',u:'https://www.dogster.com/dog-health-care/cocker-spaniel-grooming-tips/',d:'Oídos y frecuencia del corte.'},
+ skk:{t:'Kennel Club sueco: estándar FCI n.º 5, Cocker Spaniel Inglés (en sueco)',u:'https://www.skk.se/contentassets/248a81d4bf5546b0926f18e1c300cf96/rasstandard-cocker-spaniel-fci-5.pdf',d:'Estándar oficial: talla, peso, pelo, orejas y pies.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('cocker inglés'),
+ antes:pf('Cocker inglés de perfil con el pelo largo antes del corte','Pelusa en la cabeza','Orejas cargadas de pelo','Lomo con pelo muerto','Pies y corvejones sin arreglar'),
+ final:pf('El mismo cocker inglés de perfil con el arreglo terminado','Cabeza lisa','Parte alta de la oreja corta','Garganta corta','Lomo liso','Flecos naturales en pecho y barriga','Pies redondos'),
+ cuerpo:pf('Peluquera quitando el pelo muerto del lomo del cocker inglés','Siempre a favor del pelo','Pelo plano y pegado'),
+ cabeza:pf('Peluquera arreglando la cabeza del cocker inglés','Del ojo hacia la nuca','Quitar la pelusa larga'),
+ orejas:pf('Peluquera pasando la máquina por la parte alta de la oreja del cocker inglés','Tercio de arriba corto','Fundir con el pelo largo'),
+ hocico:pf('Peluquera arreglando el hocico y los labios del cocker inglés','Borde de los labios limpio'),
+ garganta:pf('Peluquera pasando la máquina por la garganta del cocker inglés','Parar 2-3 dedos por encima del hueso del pecho','Fundir el remolino'),
+ delanteras:pf('Peluquera arreglando la pata delantera del cocker inglés','Parte de delante lisa','Flecos por detrás'),
+ vientre:pf('Peluquera repasando la línea de los flecos de la barriga del cocker inglés','Flecos con forma natural'),
+ muslos:pf('Peluquera entresacando el muslo del cocker inglés','Muslo entresacado','Flecos largos por detrás'),
+ cola:pf('Peluquera arreglando la cola del cocker inglés','Por arriba, como el cuerpo','Por debajo, tijera de entresacar'),
+ corvejones:pf('Peluquera arreglando el corvejón del cocker inglés','Del corvejón al pie, limpio'),
+ pies:pf('Peluquera redondeando el pie del cocker inglés','Sacar el pelo de entre los dedos','Contorno redondo')
+};
+const steps=[rUnas(ref),rOidos(ref,`Revísalos cada semana; con rojez o secreción, al veterinario ${ref('dog')}`),rHig(ref,`En perros de compañía, también axilas, barriga e interior de los muslos con la #10 ${ref('dgt')}`),
+ rCep([`Con aire, suelta la caspa y el pelo muerto ${ref('cd')}`,`Quita el pelo suelto con rastrillo o cepillo de goma ${ref('cd')}`,`Desenreda los flecos con carda firme y comprueba con un peine ancho ${ref('cd')}`],'Secador','Rastrillo de subpelo','Carda','Peine'),
+ rSec([`Champú suave, y acondicionador en las zonas largas ${ref('cd')}`,`Seca cepillando en la dirección del pelo para que quede plano ${ref('dgt')}`],'Champú suave','Secador','Cepillo de púas'),
+ {t:'Cuerpo',fig:'cuerpo',do:[`Quita el pelo muerto a mano o con carda, siempre a favor del pelo, hasta que quede plano ${ref('cd')}`,`En mascotas también se puede cortar con la #7F a la #4F y pasar la carda después ${ref('cd')}`],spec:['Cuchilla de carda','Cuchilla #7F a #4F (opcional)']},
+ {t:'Cabeza',fig:'cabeza',do:[`Quita a mano o con tijera la pelusa larga de la cabeza y de alrededor de las orejas ${ref('cd')}`,`Trabaja del ojo hacia la coronilla y el cuello ${ref('dgt')}`,`Si tiene mucho pelo: coronilla y mejillas con la #4F a la #7F ${ref('cd')}`],spec:['Tijera de entresacar','Cuchilla #4F a #7F (opcional)']},
+ {t:'Orejas',fig:'orejas',do:[`Tercio de arriba, o hasta la línea de la mandíbula, con la #10 o la #15 ${ref('cd')}`,`Funde con el pelo largo y repasa los bordes ${ref('cd')}`],spec:['Cuchilla #10 o #15','Tijera de entresacar']},
+ {t:'Hocico y labios',fig:'hocico',do:[`Borde de los labios con la #15 ${ref('cd')}`,`Hocico con la #10 o la #15, solo si hace falta ${ref('cd')}`],spec:['Cuchilla #15']},
+ {t:'Garganta',fig:'garganta',do:[`De la #7F a la #15; para dos o tres dedos por encima del hueso del pecho ${ref('cd')}`,`Si tiene poco pelo, sáltate este paso ${ref('cd')}`,`Funde el remolino con tijera de entresacar ${ref('cd')}`],spec:['Cuchilla #7F a #15','Tijera de entresacar']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Por delante, corto y liso, separado del pecho ${ref('cd')}`,`Por detrás, flecos largos ${ref('cd')}, sin que toquen el suelo ${ref('dgt')}`],spec:['Tijera de entresacar']},
+ {t:'Línea de la barriga',fig:'vientre',do:[`Deja los flecos y repasa solo la línea ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Muslos',fig:'muslos',do:[`Entresaca el muslo para que se note el músculo ${ref('cd')}`,`Deja largos los flecos de detrás ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Cola',fig:'cola',do:[`Por arriba, igual que el cuerpo; por debajo, tijera de entresacar o máquina ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Corvejones',fig:'corvejones',do:[`Limpia el pelo del corvejón al pie ${ref('dgt')}, sin apurar demasiado ${ref('dgt')}`],spec:['Tijera de entresacar']},
+ {t:'Pies',fig:'pies',do:[`Cepilla hacia arriba el pelo de entre los dedos y recórtalo ${ref('cd')}`,`Deja el pie redondo ${ref('dgt')}`],spec:['Tijera de entresacar','Tijera']},
+ {t:'Repaso final',fig:'final',do:[`Peina los flecos ${ref('dgt')}`,`Termina con un paño de gamuza suave para dar brillo ${ref('dgt')}`],spec:['Peine','Gamuza']}
+];
+const tools=[['Cuchilla de carda o rastrillo','Cuerpo',['cd']],['Cuchilla #10 o #15','Orejas, hocico y labios',['cd']],['Cuchilla #7F','Garganta',['cd']],['Tijera de entresacar','Cabeza, patas, muslos y pies',['cd']],['Carda firme y peine ancho','Flecos',['cd']],...rTools];
+return {src:SRC,fig,steps,tools,key:'cocker-ingles-pasos-hechos',ba:[],blades:[...rMM,['#7FC',3.2],['#5FC',6.3],['#4FC',9.5]],
+ sub:'lomo liso y flecos naturales',
+ facts:[['Cuerpo',`Carda ${ref('cd')}; a máquina, #7F a #4F ${ref('cd')}`],['Cabeza',`Tijera de entresacar; orejas con #10 o #15 ${ref('cd')}`],['Repetir cada',`8 semanas como mucho ${ref('dog')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Corto y liso:</b> cabeza, tercio de arriba de las orejas, garganta y lomo ${ref('cd')}.</li><li><b>Largo:</b> flecos de orejas, patas, muslos y barriga ${ref('cd')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Machos de unos 39-41 cm, hembras de 38-39 cm, y de 13 a 14,5 kg ${ref('skk')}.</li><li>Pelo liso y sedoso, nunca rizado ni demasiado abundante; flecos claros en patas y cuerpo ${ref('skk')}.</li><li>Pies firmes, de gato ${ref('skk')}.</li></ul>
+ <div class="warn"><b>Lomo: a mano o a máquina</b>Dog Grooming Tutorial desaconseja la máquina si no es necesaria, porque el pelo sale más grueso y rizado ${ref('dgt')}. Christies Direct la admite en mascotas, de la #7F a la #4F ${ref('cd')}, y Andis, de la #7 a la #5 ${ref('andis')}. Pregunta al cliente.</div>
+ <div class="warn"><b>Cara: tijera o máquina</b>Una guía deja la máquina solo para cuando sea imprescindible ${ref('dgt')}; la otra usa la #10 o la #15 en el hocico si hace falta ${ref('cd')}.</div>`,
+ s2:rIntro(ref,['cd','dgt'],'Christies Direct y Dog Grooming Tutorial'),
+ s3:`<li>Oídos con rojez o secreción: al veterinario ${ref('dog')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Cuerpo a máquina</b><p>De la #7F a la #4F, o un peine corto de hasta ¾″; después, carda ${ref('cd')}.</p></div><div><b>Flecos más cortos</b><p>Algunos dueños los prefieren así: pregunta el largo antes de empezar ${ref('cd')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}.</p>`,gl:gFleco+gCarda+GL.favor+GL.corv+GL.entre+GL.fundir,
+ nota:`${PLUCK} El estándar de la FCI en español no se ha podido abrir; se ha usado la versión del Kennel Club sueco ${ref('skk')}. Dog Grooming Tutorial es una web de tutoriales cuyo autor solo firma como Zsolt ${ref('dgt')}.`,foot:FOOT};
+})();
+
+FICHAS.golden=(()=>{
+const SRC=rsrc({
+ av:{t:'Groomer to Groomer: «Stay Golden, Pony Boy», Amanda Aaron y Brittney Valle (revista profesional, mar. 2021)',u:'https://www.groomertogroomer.com/stay-golden-pony-boy/',d:'Fuente principal: arreglo del golden paso a paso: subpelo, pies, corvejones, patas, orejas y cabeza.'},
+ grca:{t:'Golden Retriever Club of America: «Grooming Your Golden», Joanne Lastoka',u:'https://grca.org/about-the-breed/articles/grooming-your-golden-joanne-lastoka/',d:'Club de la raza: orejas, pies, corvejones, cola, cuello y secado, con medidas.'},
+ akcg:{t:'American Kennel Club: cómo arreglar a un golden retriever',u:'https://www.akc.org/expert-advice/health/how-to-groom-golden-retriever/',d:'Cepillado, baño, oídos, frecuencia y por qué no se rapa.'},
+ fci:{t:'FCI: Estándar n.º 111, Golden Retriever (en español)',u:'https://www.fci.be/Nomenclature/Standards/111g08-es.pdf',d:'Estándar oficial: talla, pelo, pies y cola.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('golden retriever'),
+ antes:pf('Golden retriever de perfil antes del arreglo','Orejas con pelusa','Cuello cargado de pelo','Pies y corvejones con pelo de más','Cola demasiado larga'),
+ final:pf('El mismo golden retriever de perfil con el arreglo terminado','Orejas limpias, con forma natural','Manto liso, sin rapar','Flecos naturales','Pies redondos','Corvejones limpios','Cola hasta el corvejón'),
+ subpelo:pf('Peluquera pasando el rastrillo de subpelo por el lomo del golden retriever','Empezar detrás de la nuca','Piel estirada por encima'),
+ pantalones:pf('Peluquera quitando subpelo de los muslos del golden retriever','Del hueso de la nalga a encima del corvejón','Sin redondear'),
+ carda:pf('Peluquera pasando la cuchilla de carda por el hombro del golden retriever','Hombro','Parte de fuera de la pata trasera'),
+ piescont:pf('Peluquera recortando el contorno del pie del golden retriever','Corte recto delante','Lados paralelos'),
+ piesarr:pf('Peluquera repasando la parte de arriba del pie del golden retriever','Pelo peinado hacia arriba','Tijera de entresacar'),
+ corvejon:pf('Peluquera arreglando el corvejón del golden retriever','Peinar recto hacia fuera','Dejar unos 2 cm'),
+ delanteras:pf('Peluquera recortando los flecos de la pata delantera del golden retriever','Flecos entre los dedos','Corte a unos 45°'),
+ orejas:pf('Peluquera arreglando la oreja del golden retriever','Borde de atrás','Tijera de entresacar por encima'),
+ cuello:pf('Peluquera entresacando el cuello del golden retriever','Solo el subpelo','A favor del pelo'),
+ cola:pf('Peluquera midiendo la cola del golden retriever','Pulgar a la altura del corvejón','Cortar por debajo de la marca'),
+ cabeza:pf('Peluquera repasando la cabeza del golden retriever con piedra pómez','Pelusa de la cabeza')
+};
+const steps=[rUnas(ref,[`Almohadillas: recorta a ras el pelo que sobresale, sin vaciar el hueco entre ellas ${ref('av','grca')}`],'Tijera recta'),
+ rOidos(ref,`Revísalos cada semana, y más si nada ${ref('akcg')}`),
+ rHig(ref,`Solo lo justo: en el golden no se pasa la máquina por el resto del manto ${ref('akcg')}`),
+ rCep([`Cepilla siempre antes del baño, con cepillo de púas ${ref('akcg')}`,`Peine en los flecos: detrás de las orejas, pecho, patas y cola ${ref('akcg')}`],'Cepillo de púas','Peine'),
+ rSec([`Moja hasta la piel; champú, acondicionador y dos aclarados ${ref('akcg')}`,`Con el acondicionador puesto, saca el subpelo suelto con el rastrillo ${ref('av')}`,`Aire fresco, de la piel hacia fuera, hasta que quede seco del todo ${ref('grca')}`,`Flecos: sin movimientos en círculo, que hacen nudos ${ref('grca')}`],'Champú','Rastrillo de subpelo','Secador con aire fresco'),
+ {t:'Subpelo de cuello, lomo y costados',fig:'subpelo',do:[`Rastrillo desde justo detrás de la nuca por cuello, lomo y costados ${ref('av')}`,`Sigue por los lados del cuello hasta los hombros, con la piel estirada por encima ${ref('av')}`],spec:['Rastrillo de subpelo']},
+ {t:'Pantalones',fig:'pantalones',do:[`Quita volumen del hueso de la nalga a justo encima del corvejón, sin redondearlos ${ref('av')}`],spec:['Rastrillo de subpelo']},
+ {t:'Repasar con carda',fig:'carda',do:[`Cuchilla de carda donde haya mucho pelo, hasta que quede liso ${ref('av')}`,`Hombro y parte de fuera de las patas traseras ${ref('av')}`],spec:['Cuchilla de carda']},
+ {t:'Pies: contorno',fig:'piescont',do:[`Corte recto por delante, a la altura de las uñas ${ref('av')}`,`Dos cortes rectos y paralelos a los lados, como una caja ${ref('av')}`,`No dejes las uñas al descubierto ${ref('grca')}`],spec:['Tijera recta']},
+ {t:'Pies: parte de arriba',fig:'piesarr',do:[`Saca hacia arriba el pelo de entre los dedos y entresaca poco a poco ${ref('av','grca')}`,`Funde con los lados hasta que quede suave y con el pie arqueado ${ref('av')}`],spec:['Carda','Tijera de entresacar']},
+ {t:'Corvejones',fig:'corvejon',do:[`Peina recto hacia fuera y corta en vertical, dejando unos 2 cm ${ref('grca')}`,`Suaviza con tijera de entresacar, quitando muy poco ${ref('av')}`],spec:['Tijera recta','Tijera de entresacar']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Peina del codo hacia abajo y recoge los flecos entre los dedos ${ref('av')}`,`Recorta a unos 45° solo lo que queda cerca del suelo ${ref('av')}`],spec:['Peine','Tijera']},
+ {t:'Orejas',fig:'orejas',do:[`Quita lo que sobra del borde de atrás y suaviza la línea con tijera de entresacar ${ref('av')}`,`Pelusa de detrás de la oreja: pasadas cortas, cepillando y mirando después de cada una ${ref('grca')}`,`Mantén la forma natural, sin apurar el borde de delante ${ref('grca')}`],spec:['Tijera recta','Tijera de entresacar']},
+ {t:'Cuello y hombros',fig:'cuello',do:[`Entresaca solo el subpelo, a favor del pelo y peinando entre pasadas; nunca la capa de arriba ${ref('grca')}`],spec:['Tijera de entresacar']},
+ {t:'Cola',fig:'cola',do:[`Desenreda la cola ${ref('grca')}`,`Tiene que llegar justo al corvejón: marca el sitio con el pulgar y corta un poco por debajo ${ref('grca')}`,`Funde los lados con cortes ligeros ${ref('grca')}`],spec:['Tijera de entresacar']},
+ {t:'Cabeza',fig:'cabeza',do:[`Piedra pómez para la pelusa de la cabeza ${ref('av')}`,`Remolinos de la cara con tijera de entresacar ${ref('av')}`,`Los bigotes solo se recortan si el dueño quiere ${ref('av')}`],spec:['Piedra pómez','Tijera de entresacar']},
+ {t:'Repaso final',fig:'final',do:[`Última pasada de aire en la dirección en la que debe caer el pelo, y peine ${ref('grca')}`],spec:['Secador','Peine']}
+];
+const tools=[['Rastrillo de subpelo','Cuello, lomo, costados y pantalones',['av']],['Cuchilla de carda','Hombros y patas traseras',['av']],['Tijera de entresacar','Pies, corvejones, orejas, cuello y cola',['av','grca']],['Tijera recta','Contorno de los pies y almohadillas',['av','grca']],['Piedra pómez','Cabeza',['av']],['Cepillo de púas y peine','Cepillado',['akcg']],['Cortaúñas y polvo cortasangre','Solo la punta de la uña',['akc']],['Cuchilla #10','Solo la zona higiénica',['andis']]];
+return {src:SRC,fig,steps,tools,key:'golden-pasos-hechos',ba:[],blades:[['#10',1.5]],
+ sub:'arreglo natural, sin rapar',
+ facts:[['Cuerpo',`Sin máquina: rastrillo y carda ${ref('av','akcg')}`],['Cabeza',`Piedra pómez y tijera de entresacar ${ref('av')}`],['Repetir cada',`4-6 semanas ${ref('akcg')}`]],
+ s1:`<h3 class="sub">Qué se recorta y qué no</h3><ul class="list"><li><b>Se quita:</b> subpelo suelto ${ref('av')}.</li><li><b>Se recorta:</b> pies, corvejones, orejas y punta de la cola ${ref('grca')}.</li><li><b>No se rapa:</b> la capa de arriba protege del agua ${ref('akcg')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Machos de 56 a 61 cm; hembras de 51 a 56 cm ${ref('fci')}.</li><li>Pelo liso u ondulado, con buenos flecos y subpelo denso ${ref('fci')}.</li><li>Pies redondos, de gato, y cola que llega al corvejón ${ref('fci')}.</li></ul>
+ <div class="warn"><b>Recortar antes o después del baño</b>El club de la raza prefiere recortar antes y retocar después ${ref('grca')}. La guía de peluquería baña y seca primero ${ref('av')}. Esta ficha sigue la segunda.</div>
+ <div class="warn"><b>Flecos: tocar poco</b>El American Kennel Club aconseja no pasar la máquina por los flecos; en perros de compañía, solo tijera de entresacar ${ref('akcg')}.</div>`,
+ s2:rIntro(ref,['av','grca'],'Groomer to Groomer y el club americano del golden'),
+ s3:`<li>No rapes el manto ${ref('akcg')}.</li><li>Seca hasta la piel: la humedad puede causar irritaciones ${ref('grca')}. Si ves una herida, al veterinario.</li><li>Seca bien la grupa y el nacimiento de la cola ${ref('grca')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Punta de la cola redondeada</b><p>Se enrollan los últimos flecos, se cortan a unos 2,5 cm de la punta y se redondea ${ref('grca')}.</p></div><div><b>Con o sin bigotes</b><p>A elección del dueño ${ref('av')}.</p></div>`,
+ s5:`<p>En el golden la máquina solo se usa en la zona higiénica. Medida de Andis ${ref('andis')}.</p>`,gl:gFleco+gCarda+'<dt>Pantalones</dt><dd>El pelo largo de la parte de atrás de los muslos.</dd>'+GL.corv+GL.entre+GL.fundir,
+ nota:`Andis no incluye al golden en su tabla de cortes ${ref('andis')}. No se ha puesto ningún corte a máquina porque las fuentes lo desaconsejan ${ref('akcg')}.`,foot:FOOT};
+})();
+
+FICHAS.pomerania=(()=>{
+const SRC=rsrc({
+ aa:{t:'Groomer to Groomer: «Positively Pomeranian», Amanda Aaron (revista profesional, may. 2019)',u:'https://www.groomertogroomer.com/positively-pomeranian/',d:'Fuente principal: arreglo a tijera en 19 figuras, sin rapar.'},
+ rose:{t:'Groomer to Groomer: «Pet Pomeranian», Kathy Rose (revista profesional, mar. 2014)',u:'https://www.groomertogroomer.com/pet-pomeranian/',d:'Versión corta a máquina, con la cuchilla #4.'},
+ phq:{t:'Pomeranian Headquarters: guía de cuidados del pelo, Denise Leo (criadora)',u:'https://pomeranian.org/blog/2025/11/11/pomeranian-grooming/',d:'Cepillado, baño, secado y frecuencia; aconseja no rapar.'},
+ fci:{t:'FCI: Estándar n.º 97, Spitz alemán (en español)',u:'https://www.fci.be/Nomenclature/Standards/097g05-es.pdf',d:'Estándar oficial: talla del pomerania, pelo, orejas, cola y pies.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('pomerania'),
+ antes:pf('Pomerania de perfil antes del arreglo','Orejas con pelo de más','Contorno desigual','Pantalones largos','Pies tapados por el pelo'),
+ final:pf('El mismo pomerania de perfil con el arreglo terminado','Orejas pequeñas y redondeadas','Melena igualada','Contorno redondo','Cola en abanico sobre el lomo','Pies de gato'),
+ pies:pf('Peluquera redondeando el pie del pomerania','Tijera de entresacar','Pie redondo, de gato'),
+ orejas:pf('Peluquera recortando la punta de la oreja del pomerania','Solo alrededor de la punta'),
+ colapunta:pf('Peluquera buscando la punta de la cola del pomerania','Cola recta hacia atrás','Localizar la punta antes de cortar'),
+ cola:pf('Peluquera recortando los lados de la cola del pomerania','Pelo peinado a un lado','Línea recta hacia la punta'),
+ pantalones:pf('Peluquera recortando los pantalones del pomerania','Hasta justo debajo del corvejón','Seguir hacia el lado'),
+ vientre:pf('Peluquera repasando la línea de la barriga del pomerania','Línea de abajo','Pelos sueltos de las costillas'),
+ delanteras:pf('Peluquera recortando los flecos de la pata delantera del pomerania','Pata hacia delante','Flecos en triángulo'),
+ bajos:pf('Peluquera limpiando el pelo de debajo del pomerania','Levantar al perro con cuidado'),
+ melena:pf('Peluquera igualando la melena del pomerania','Tijera de entresacar, quitando poco')
+};
+const steps=[rUnas(ref),rOidos(ref),rHig(ref,`Despeja también el pelo de debajo de la cola ${ref('aa')}`),
+ rCep([`Cepilla del todo antes del baño, para que no se apelmace ${ref('phq')}`,`Por capas, y comprueba con el peine ${ref('phq')}`],'Cepillo de púas','Peine'),
+ rSec([`Agua templada; que no entre champú ni agua en ojos y oídos ${ref('phq')}`,`Toalla sin frotar y aire sin calor, cepillando a la vez ${ref('phq')}`,`Usa el aire para sacar el subpelo suelto; después, spray y carda suave ${ref('aa')}`,`Pasa el peine para sacar lo que quede ${ref('aa')}`],'Secador sin calor','Carda suave','Peine'),
+ {t:'Pies',fig:'pies',do:[`Redondéalos con tijera de entresacar, como un pie de gato ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Orejas',fig:'orejas',do:[`Recorta alrededor de la punta con tijera de entresacar ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Punta de la cola',fig:'colapunta',do:[`Estira la cola recta hacia atrás y busca dónde acaba el hueso ${ref('aa')}`,`Recorta con cuidado solo el pelo que pasa de la punta ${ref('aa')}`],spec:['Tijera']},
+ {t:'Lados de la cola',fig:'cola',do:[`Peina el pelo a un lado y corta una línea recta hacia la punta; repite en el otro ${ref('aa')}`,`Levanta la cola e iguala por debajo ${ref('aa')}`],spec:['Peine','Tijera']},
+ {t:'Pantalones',fig:'pantalones',do:[`Recorta un poco, hasta justo debajo del corvejón, y sigue hacia el lado ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Línea de la barriga y costillas',fig:'vientre',do:[`Repasa la línea de abajo ${ref('aa')}`,`Quita los pelos sueltos de las costillas ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Lleva la pata hacia delante y recorta los flecos en triángulo ${ref('aa')}`,`Quita el pelo que toca el suelo y limpia por dentro y por fuera ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Bajos',fig:'bajos',do:[`Levanta al perro con cuidado y limpia por debajo el pelo que se mancha al orinar ${ref('aa')}`],spec:['Tijera']},
+ {t:'Melena',fig:'melena',do:[`Iguala un poco la melena con tijera de entresacar ${ref('aa')}`],spec:['Tijera de entresacar']},
+ {t:'Repaso final',fig:'final',do:[`Peina y repasa el contorno: no tiene que notarse el recorte ${ref('fci')}`,`Los bigotes son opcionales ${ref('aa')}`],spec:['Peine','Tijera de entresacar']}
+];
+const tools=[['Tijera de entresacar','Pies, orejas, pantalones, barriga, patas y melena',['aa']],['Tijera recta','Cola',['aa']],['Secador sin calor','Secar y sacar el subpelo',['phq','aa']],['Carda suave, cepillo de púas y peine','Cepillado',['aa','phq']],...rTools];
+return {src:SRC,fig,steps,tools,key:'pomerania-pasos-hechos',ba:[],blades:[...rMM,['#4FC',9.5]],
+ sub:'arreglo natural a tijera, sin rapar',
+ facts:[['Cuerpo',`Sin máquina: tijera de entresacar ${ref('aa')}`],['Cabeza',`Solo la punta de las orejas y la melena ${ref('aa')}`],['Repetir cada',`4-6 semanas ${ref('phq')}`]],
+ s1:`<h3 class="sub">Qué se recorta y qué no</h3><ul class="list"><li><b>Se redondea:</b> pies y puntas de las orejas ${ref('aa')}.</li><li><b>Se iguala:</b> cola, pantalones, barriga, patas y melena ${ref('aa')}.</li><li><b>No se rapa:</b> es un perro de doble capa ${ref('aa','phq')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Unos 21 cm de alto, con 3 cm de margen ${ref('fci')}.</li><li>Capa de arriba larga, recta y levantada, con subpelo denso; el pelo no debe estar modelado de forma visible ${ref('fci')}.</li><li>Pies pequeños y redondos, de gato, y cola enrollada sobre el lomo ${ref('fci')}.</li></ul>
+ <div class="warn"><b>¿Se puede rapar?</b>Amanda Aaron y la criadora Denise Leo lo desaconsejan, por el riesgo para el pelo y su aislamiento ${ref('aa','phq')}. Kathy Rose sí enseña una versión corta con la cuchilla #4, unos 9,5 mm ${ref('rose','andis')}. Si el cliente la pide, avísale antes de ese riesgo.</div>`,
+ s2:rIntro(ref,['aa'],'Amanda Aaron'),
+ s3:`<li>No rapes a un perro de doble capa ${ref('phq','aa')}.</li><li>Nada de secador de pelo humano: puede quemar la piel ${ref('phq')}.</li><li>Cola y orejas: localiza la punta antes de cortar ${ref('aa')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Cola corta</b><p>Más recortada, para que se enrolle sobre el lomo ${ref('aa')}.</p></div><div><b>Corto a máquina</b><p>Cuchilla #4 a favor del pelo, dejando un triángulo en la grupa para fundir la cola ${ref('rose')}. Lee antes el aviso.</p></div>`,
+ s5:`<p>El arreglo de esta ficha no usa máquina en el cuerpo. La #4 es la de la versión corta ${ref('rose')}. Medidas de Andis ${ref('andis')}.</p>`,gl:'<dt>Doble capa</dt><dd>Pelo largo por fuera y otro corto y denso debajo, que abriga.</dd><dt>Pantalones</dt><dd>El pelo largo de la parte de atrás de los muslos.</dd>'+gFleco+GL.corv+GL.entre,
+ nota:`Ninguna fuente da medidas para el contorno, así que no se indican. La web Pomeranian Headquarters vive en parte de enlaces a tiendas; solo se han usado sus consejos de cuidado ${ref('phq')}.`,foot:FOOT};
+})();
+
+FICHAS.cavalier=(()=>{
+const SRC=rsrc({
+ cd:RCD('cavalier king charles','https://christiesdirect.ie/blog/how-to-groom-a-cavalier-king-charles-spaniel.html'),
+ akcv:{t:'American Kennel Club: cómo arreglar a un cavalier king charles spaniel',u:'https://www.akc.org/expert-advice/health/how-to-groom-cavalier-king-charles-spaniel/',d:'Cepillado, baño, pies, oídos, ojos y frecuencia.'},
+ fci:{t:'FCI: Estándar n.º 136, Cavalier King Charles Spaniel (en español)',u:'https://www.fci.be/Nomenclature/Standards/136g09-es.pdf',d:'Estándar oficial: peso, pelo, orejas y pies; no admite recortes.'}
+});
+const ref=mkref(SRC);
+const fig={...rfig('cavalier king charles'),
+ antes:pf('Cavalier king charles de perfil antes del arreglo','Pelusa en la cabeza','Puntas de las orejas desiguales','Lomo con pelo muerto','Pelo de más entre los dedos'),
+ final:pf('El mismo cavalier king charles de perfil con el arreglo terminado','Cabeza lisa','Orejas largas, con las puntas igualadas','Lomo plano','Flecos largos','Pies con sus flecos','Cola larga'),
+ lomo:pf('Peluquera quitando el pelo muerto del lomo del cavalier','A favor del pelo','Pelo plano'),
+ cabeza:pf('Peluquera quitando la pelusa de la cabeza del cavalier','Pelusa larga de la coronilla','Alrededor de las orejas'),
+ orejas:pf('Peluquera igualando la punta de las orejas del cavalier','Solo la parte de abajo'),
+ delanteras:pf('Peluquera arreglando la pata delantera del cavalier','Por delante, corto y liso','Flecos por detrás'),
+ vientre:pf('Peluquera repasando los flecos de la barriga del cavalier','Igualar solo la línea'),
+ traseras:pf('Peluquera peinando los flecos de las patas traseras y la cola del cavalier','Muslos largos','Cola larga'),
+ pies:pf('Peluquera recortando el pelo de entre los dedos del cavalier','Cepillar hacia atrás el pelo de los dedos','Dejar los flecos del pie')
+};
+const steps=[rUnas(ref,[`Pelo de las almohadillas: cuchilla #15 ${ref('andis','cd')}, o tijera curva de punta redonda ${ref('akcv')}`]),
+ rOidos(ref,`Míralos cada día y que no se queden húmedos ${ref('akcv','cd')}`),rHig(ref),
+ rCep([`Con aire, suelta la caspa y el pelo muerto ${ref('cd')}`,`Pulveriza un poco de agua y cepilla primero orejas y faldas, y luego los flecos ${ref('akcv')}`,`Repasa axilas, ingles, cola y orejas, y comprueba con un peine ancho ${ref('cd')}`],'Cepillo de púas','Carda firme','Peine ancho'),
+ rSec([`Champú suave y aclarado con agua más fresca ${ref('akcv')}`,`Acondicionador en las zonas largas ${ref('cd')}`,`Seca con secador para perros ${ref('akcv')}`],'Champú suave','Secador'),
+ {t:'Lomo',fig:'lomo',do:[`Quita el subpelo de más con la carda, siempre a favor del pelo, hasta que quede plano ${ref('cd')}`],spec:['Cuchilla de carda','A favor del pelo']},
+ {t:'Cabeza',fig:'cabeza',do:[`Quita a mano o recorta la pelusa larga de la cabeza y de alrededor de las orejas ${ref('cd')}`,`Limpia el hocico con un paño húmedo para quitar las marcas de lágrimas ${ref('cd')}`],spec:['Tijera de entresacar','Paño húmedo']},
+ {t:'Orejas',fig:'orejas',do:[`Iguala solo la parte de abajo ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Patas delanteras',fig:'delanteras',do:[`Por delante, corto y liso, separado del pecho ${ref('cd')}`,`Por detrás, deja los flecos ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Línea de la barriga',fig:'vientre',do:[`Deja los flecos; recorta solo para igualar la línea ${ref('cd')}`],spec:['Tijera de entresacar']},
+ {t:'Patas traseras y cola',fig:'traseras',do:[`Deja largos los muslos, las patas y la cola ${ref('cd')}`,`Peina hasta que caigan sueltos ${ref('cd')}`],spec:['Peine']},
+ {t:'Pies',fig:'pies',do:[`Cepilla hacia atrás el pelo de entre los dedos y recórtalo ${ref('cd')}`,`Deja los flecos de los pies y los corvejones ${ref('cd','akcv')}`],spec:['Tijera de entresacar']},
+ {t:'Repaso final',fig:'final',do:[`Peina todos los flecos y comprueba que no quedan nudos ${ref('cd')}`],spec:['Peine ancho']}
+];
+const tools=[['Cuchilla de carda','Lomo',['cd']],['Tijera de entresacar','Cabeza, orejas, patas y pies',['cd']],['Cepillo de púas y peine ancho','Flecos',['akcv','cd']],['Secador para perros','Después del baño',['akcv']],...rTools];
+return {src:SRC,fig,steps,tools,key:'cavalier-pasos-hechos',ba:[],blades:[...rMM,['#7FC',3.2],['#5FC',6.3],['#4FC',9.5]],
+ sub:'arreglo natural, con los flecos largos',
+ facts:[['Cuerpo',`Carda; a máquina solo si lo pide el cliente ${ref('cd')}`],['Cabeza',`Quitar la pelusa; puntas de las orejas a tijera ${ref('cd')}`],['Repetir cada',`4-6 semanas ${ref('akcv')}`]],
+ s1:`<h3 class="sub">Qué se recorta y qué no</h3><ul class="list"><li><b>Se limpia:</b> lomo, cabeza y parte de delante de las patas ${ref('cd')}.</li><li><b>Se iguala:</b> puntas de las orejas y línea de la barriga ${ref('cd')}.</li><li><b>Se deja largo:</b> flecos de orejas, patas, pies y cola ${ref('cd')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>De 5,4 a 8 kg ${ref('fci')}.</li><li>Pelo largo y sedoso, sin rizos, con muchos flecos ${ref('fci')}.</li><li>No se admite ningún recorte ${ref('fci')}. No recortes a un perro que vaya a exposición.</li></ul>
+ <div class="warn"><b>Recortar o no recortar</b>El estándar no admite recortes ${ref('fci')}. Para perros de compañía, Christies Direct permite incluso cortar el cuerpo con la #7F, la #5F o la #4F ${ref('cd')}, y el American Kennel Club habla de un corte parecido al del cocker para que dé menos trabajo ${ref('akcv')}. Esta ficha hace el arreglo natural.</div>`,
+ s2:rIntro(ref,['cd','akcv'],'Christies Direct y el American Kennel Club'),
+ s3:`<li>Orejas: que no se queden húmedas, porque se infectan con facilidad ${ref('cd')}. Con mal olor o rojez, al veterinario.</li>${SEG(ref)}`,
+ s4:`<div><b>Cuerpo a máquina</b><p>#7F, #5F, #4F o peine de hasta ¾″; después, carda ${ref('cd')}.</p></div><div><b>Cabeza con mucho pelo</b><p>Coronilla y mejillas con la #4F a la #7F ${ref('cd')}.</p></div>`,
+ s5:`<p>Las cuchillas #7FC, #5FC y #4FC solo son para la versión a máquina ${ref('cd')}. Medidas de Andis ${ref('andis')}.</p>`,gl:gFleco+gCarda+GL.favor+GL.corv+GL.entre,
+ nota:`${PLUCK} Andis no incluye al cavalier en su tabla de cortes ${ref('andis')}. No se ha incluido el consejo de poner vaselina bajo los ojos: consúltalo con el veterinario ${ref('akcv')}.`,foot:FOOT};
+})();
+
+FICHAS['perro-agua']=(()=>{
+const SRC=rsrc({
+ con:{t:'Groomer to Groomer: «Spanish Water Dog Style», Daryl Conner (revista profesional, abr. 2017)',u:'https://www.groomertogroomer.com/?p=30522',d:'Fuente principal: esquilado del perro de agua español paso a paso, con consejos de una criadora.'},
+ dgt:{t:'Dog Grooming Tutorial: «How to Groom a Spanish Water Dog’s Coat», Zsolt (sep. 2018)',u:'https://www.doggroomingtutorial.com/?p=3052',d:'Cordones, baño, secado, orejas y frecuencia del esquilado.'},
+ four:{t:'Four Paws Groom School: consejos para el perro de agua español',u:'https://www.fourpawsgroomschool.co.uk/spanish-waterdog-grooming-tips/',d:'Escuela de peluquería: nudos con los dedos, baño, secado y esquilado igualado.'},
+ pp:{t:'Plush Puppy: guía de peluquería del perro de agua español',u:'https://plushpuppy.co.uk/wp-content/uploads/2024/04/Breed-Grooming-Article_Spanish-Water-Dog.pdf',d:'Fabricante de cosmética canina: baño y secado sin perder el rizo.'},
+ inte:{t:'Interempresas Mascotas: el Perro de Agua Español, David Colmenero (criador, dic. 2022)',u:'https://www.interempresas.net/Mascotas/462118-El-Perro-de-Agua-Espanol-(PDAE)-morfologia-seleccion-y-cria.html',d:'El pelo según el estándar: largos de exposición y esquilado admitido.'},
+ fci:{t:'FCI: Estándar n.º 336, Perro de Agua Español (en español)',u:'https://www.fci.be/Nomenclature/Standards/336g08-es.pdf',d:'Estándar oficial: talla, pelo y cómo debe ser el esquilado.'},
+ wahl:COMUN.wahl
+});
+const ref=mkref(SRC);
+const fig={...rfig('perro de agua español'),
+ cepillado:pf('Peluquera separando con los dedos los rizos del perro de agua español','Separar con los dedos, sin cepillo','Orejas, patas traseras y zona del collar'),
+ secado:pf('Peluquera apretando el pelo del perro de agua español con una toalla','Apretar con la toalla, sin frotar','El rizo se forma al secar'),
+ antes:pf('Perro de agua español de perfil con el pelo largo antes del esquilado','Ojos tapados por los rizos','Rizo largo, en cordones','Pies tapados por el pelo'),
+ final:pf('El mismo perro de agua español de perfil recién esquilado','Mismo largo en la cabeza','Mismo largo en el cuerpo','Mismo largo en las patas','Rizo corto y natural'),
+ primer:pf('Peluquera dando la primera pasada de máquina al perro de agua español','De la nariz a la cola','Despacio y parejo'),
+ detalles:pf('Peluquera repasando el ángulo del ojo del perro de agua español','Ángulo del ojo','Debajo de la oreja'),
+ cuerpo:pf('Peluquera dando la segunda pasada al cuerpo del perro de agua español','Todo al mismo largo'),
+ patas:pf('Peluquera pasando la máquina por la pata del perro de agua español','Patas al mismo largo que el cuerpo'),
+ cabeza:pf('Peluquera pasando la máquina por la cabeza del perro de agua español','Cabeza al mismo largo que el cuerpo'),
+ orejas:pf('Peluquera recortando el borde de la oreja del perro de agua español','Solo el borde'),
+ labios:pf('Peluquera recortando el pelo de alrededor de la boca del perro de agua español','Borde de los labios','Peinar a contrapelo para comprobar'),
+ pies:pf('Peluquera recortando alrededor del pie del perro de agua español','Contorno del pie','Cola igualada')
+};
+const steps=[rUnas(ref,[`Quita el pelo apelmazado de debajo de las almohadillas ${ref('dgt')} con la cuchilla #15 ${ref('andis')}`]),rOidos(ref),rHig(ref),
+ {t:'Nudos con los dedos',fig:'cepillado',do:[`Pasa los dedos por el pelo, busca los nudos y sepáralos a mano ${ref('four')}`,`Fíjate en orejas, patas traseras y zona del collar ${ref('four')}`,`Hazlo antes del baño: mojados cuestan más ${ref('four')}`,`No peines los cordones ${ref('dgt')}`],spec:['Los dedos']},
+ {t:'Primera pasada de máquina',fig:'primer',do:[`Antes del baño, toda la capa con la #4, la #5 o la #7F, despacio y parejo ${ref('con')}`,`Con nudos: #7F de la nariz a la cola. Sin nudos y si se quiere más largo: #4 o #5F ${ref('con')}`],spec:['Cuchilla #7F, #5F o #4']},
+ rSec([`Champú de perro; empapa y amasa hasta la piel, sin frotar, y aclara del todo ${ref('four')}`,`Si no queda limpio, repite ${ref('con')}. Acondicionador ligero ${ref('con')}`,`Aprieta con la toalla, sin frotar: así se forma el rizo ${ref('con')}`,`Al aire o con aire suave y templado, sin cepillar mientras se seca ${ref('con','pp')}`],'Champú','Toallas','Secador suave'),
+ {t:'Ojos y debajo de las orejas',fig:'detalles',do:[`Con el perro seco, repasa el ángulo de los ojos y, si hace falta, debajo de las orejas ${ref('con')}`],spec:['Máquina pequeña']},
+ {t:'Segunda pasada: cuerpo',fig:'cuerpo',do:[`Vuelve a pasar la máquina por todo el cuerpo para igualar ${ref('con')}`,`Todo al mismo largo ${ref('con')}`],spec:['Misma cuchilla']},
+ {t:'Segunda pasada: patas',fig:'patas',do:[`El mismo largo que el cuerpo: el esquilado es completo, simétrico y uniforme ${ref('inte','fci')}`],spec:['Misma cuchilla']},
+ {t:'Segunda pasada: cabeza',fig:'cabeza',do:[`También al mismo largo; aquí no se hace una cabeza con forma ${ref('fci','dgt')}`],spec:['Misma cuchilla']},
+ {t:'Orejas',fig:'orejas',do:[`Recorta el borde con tijera ${ref('con')}`,`Con cuidado de no dejarlo demasiado corto ${ref('dgt')}`],spec:['Tijera']},
+ {t:'Labios',fig:'labios',do:[`Recorta muy cerca del labio para que los rizos no entren en la boca ${ref('con')}`,`Peina a contrapelo para ver si queda alguno ${ref('con')}`],spec:['Tijera','Peine']},
+ {t:'Pies y cola',fig:'pies',do:[`Recorta alrededor de los pies y de la cola ${ref('con')}`],spec:['Tijera']},
+ {t:'Repaso final',fig:'final',do:[`Comprueba que todo está al mismo largo y con aspecto natural, no esculpido como un caniche ${ref('dgt')}`],spec:['Máquina','Tijera']}
+];
+const tools=[['Cuchilla #7F, #5F o #4','Todo el cuerpo, al mismo largo',['con']],['Máquina pequeña','Ojos y debajo de las orejas',['con']],['Tijera','Orejas, labios, pies y cola',['con']],['Toallas','Secar apretando, sin frotar',['con','four']],['Los dedos','Separar los nudos: no se cepilla',['four','dgt']],...rTools];
+return {src:SRC,fig,steps,tools,key:'perro-agua-pasos-hechos',ba:[],blades:[...rMM,['#7FC',3.2],['#5FC',6.3],['#4FC',9.5]],
+ sub:'esquilado natural, todo al mismo largo',
+ facts:[['Cuerpo',`Cuchilla #7F, #5F o #4, según nudos y gusto ${ref('con')}`],['Cabeza',`Al mismo largo que el cuerpo ${ref('fci')}`],['Repetir cada',`Una o dos veces al año ${ref('dgt')}`]],
+ s1:`<h3 class="sub">Qué queda corto</h3><ul class="list"><li><b>Todo igual:</b> cabeza, cuerpo, patas y cola al mismo largo ${ref('con','fci')}.</li><li><b>Con tijera, solo los bordes:</b> orejas, labios, pies y cola ${ref('con')}.</li></ul>
+ <h3 class="sub">Lo que pide el estándar de la raza</h3><ul class="list"><li>Machos de 44 a 50 cm y de 18 a 22 kg; hembras de 40 a 46 cm y de 14 a 18 kg ${ref('fci')}.</li><li>Pelo siempre rizado y lanoso: rizado si es corto, en cordones si es largo ${ref('fci')}.</li><li>El esquilado tiene que ser completo y uniforme. Los esquilados «estéticos» no se admiten nunca ${ref('fci')}.</li></ul>
+ <div class="warn"><b>No coinciden en el largo mínimo para exposición</b>La FCI recomienda de 3 a 12 cm ${ref('fci')}. Un criador español habla de 1,5 cm como mínimo ${ref('inte')}, y otra guía, de unos 2,5 cm ${ref('dgt')}. Antes de competir, consulta el reglamento.</div>
+ <div class="warn"><b>Ni en la máquina</b>Groomer to Groomer usa la #7F, la #5F o la #4 ${ref('con')}. Dog Grooming Tutorial pone un peine de ½″, unos 13 mm, sobre la #40 ${ref('dgt')}; con peines Wahl no lo hagas: el fabricante no los admite sobre esa cuchilla ${ref('wahl')}.</div>`,
+ s2:rIntro(ref,['con','four'],'Groomer to Groomer y una escuela de peluquería').replace('después la preparación del pelo y el corte','en esta raza no se cepilla y la máquina se pasa dos veces, antes y después del baño'),
+ s3:`<li>No cepilles el rizo ni lo seques frotando ${ref('dgt','four')}.</li><li>Seca bien los cordones por dentro ${ref('pp')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Más largo</b><p>Cuchilla #4 o #5F, si no hay nudos ${ref('con')}.</p></div><div><b>En cordones</b><p>Se deja crecer y se separan los cordones con los dedos ${ref('dgt','pp')}.</p></div>`,
+ s5:`<p>Medidas de Andis ${ref('andis')}. La misma cuchilla sirve para todo el cuerpo ${ref('con')}.</p>`,gl:'<dt>Cordones</dt><dd>Mechones de rizo largo que se enrollan solos.</dd><dt>Esquilar</dt><dd>Cortar todo el pelo a máquina, al mismo largo.</dd>'+GL.contra,
+ nota:`Andis no incluye al perro de agua español en su tabla, solo al portugués, así que esas cuchillas no se han usado ${ref('andis')}. Alguna fuente dice que en España sí se usan peines y cepillos ${ref('dgt')}, pero las demás lo desaconsejan.`,foot:FOOT};
+})();
+
+FICHAS.doodle=(()=>{
+const SRC=rsrc({
+ av:{t:'Groomer to Groomer: «Doodle Dandy», Amanda Aaron y Brittney Valle (revista profesional, abr. 2021)',u:'https://www.groomertogroomer.com/?p=54940',d:'Fuente principal: corte de un doodle en 24 pasos, con peine de ½″ en el cuerpo.'},
+ rose:{t:'Groomer to Groomer: «Wavy Doodle Short Trim», Kathy Rose (revista profesional, abr. 2018)',u:'https://www.groomertogroomer.com/wavy-doodle-short-trim/',d:'Corte corto de un doodle de pelo ondulado: líneas del cuerpo, pies, ojos, barba, orejas y cola.'},
+ dog:{t:'Dogster: consejos para arreglar a un goldendoodle, Kathryn Copeland',u:'https://www.dogster.com/dog-health-care/grooming/must-know-goldendoodle-grooming-tips',d:'Cepillado, baño, secado y frecuencia de la peluquería.'},
+ wahl:COMUN.wahl,wahl2:COMUN.wahl2
+});
+const ref=mkref(SRC);
+const fig={...rfig('doodle'),
+ antes:pf('Doodle de perfil con el pelo largo antes del corte','Ojos tapados por el pelo','Barba y orejas largas','Cuerpo con el pelo largo y desigual','Pies tapados por el pelo'),
+ final:pf('El mismo doodle de perfil con el corte corto terminado','Cabeza redondeada','Ojos despejados','Orejas igualadas','Cuerpo corto','Patas en columna','Pies redondos'),
+ lomo:pf('Peluquera pasando la máquina con peine por el lomo del doodle','Peine de ½″','Hacia la cola, pasadas parejas'),
+ muslo:pf('Peluquera pasando la máquina por la parte de atrás del muslo del doodle','Parte de atrás, corta','Hasta donde se dobla la pata'),
+ hombro:pf('Peluquera pasando la máquina por el hombro del doodle','Del hombro al codo','Costillas hasta la línea de abajo'),
+ barriga:pf('Peluquera pasando la máquina por la barriga del doodle','A contrapelo, del ombligo a las patas delanteras'),
+ cuello:pf('Peluquera pasando la máquina por debajo de la mandíbula del doodle','Debajo de la mandíbula','Lados del cuello'),
+ patas:pf('Peluquera igualando la pata del doodle a tijera','Peinar hacia arriba y hacia fuera','Columna pareja'),
+ pies:pf('Peluquera redondeando el pie del doodle','Recto por delante y a los lados','Esquinas redondeadas'),
+ vientre:pf('Peluquera fundiendo la línea de la barriga del doodle','Más largo entre las patas delanteras','Sube hacia la ijada'),
+ cola:pf('Peluquera recortando la cola del doodle','Sujetar por la punta','Flecos en semicírculo'),
+ ojos:pf('Peluquera despejando los ojos del doodle','Ángulo del ojo','Visera en media luna'),
+ hocico:pf('Peluquera recortando el hocico y la barba del doodle','Sujetar el hocico con la boca cerrada','Semicírculo hacia la oreja'),
+ cabeza:pf('Peluquera redondeando la cabeza del doodle','Peinar a un lado y cortar donde empieza la oreja','Contorno redondo'),
+ orejas:pf('Peluquera recortando la oreja del doodle','Oreja en posición natural'),
+ nuca:pf('Peluquera fundiendo la nuca del doodle con el lomo','Hocico hacia arriba','Recto hacia la cruz')
+};
+const steps=[rUnas(ref),rOidos(ref),rHig(ref),
+ rCep([`Cepilla antes del baño ${ref('dog')}`,`Carda primero y después peine metálico, para encontrar los nudos que quedan ${ref('dog')}`],'Carda','Peine metálico'),
+ rSec([`Champú, acondicionador y secado a fondo con aire ${ref('rose')}`],'Champú','Acondicionador','Secador'),
+ {t:'Lomo',fig:'lomo',do:[`Peine de ½″ (unos 13 mm) en el cuerpo, con pasadas parejas hasta la parte de atrás ${ref('av')}`,`Kathy Rose empieza en el punto más alto del lomo ${ref('rose')}`],spec:['Peine de ½″']},
+ {t:'Parte de atrás de las patas',fig:'muslo',do:[`Deja corto el muslo por arriba y por detrás, hasta donde se dobla la pata: marca el ángulo y quita el pelo que roza ${ref('av')}`,`Con el mismo peine, roza los lados para quitar volumen ${ref('av')}`],spec:['Peine de ½″']},
+ {t:'Hombros y costados',fig:'hombro',do:[`Del hombro al codo; el resto de la pata va a tijera ${ref('av')}`,`Costados siguiendo las costillas hasta la línea de abajo ${ref('av')}`],spec:['Peine de ½″']},
+ {t:'Barriga',fig:'barriga',do:[`A contrapelo con la #4, del ombligo hasta entre las patas delanteras ${ref('av')}`],spec:['#4','A contrapelo']},
+ {t:'Mandíbula y cuello',fig:'cuello',do:[`Debajo de la mandíbula, con máquina: separa la cabeza del cuerpo ${ref('av')}`,`Lados del cuello con un peine una medida más corto ${ref('rose')}`,`Peina todo el perro y vuelve a pasar la máquina si hace falta ${ref('av')}`],spec:['Máquina','Peine']},
+ {t:'Pies',fig:'pies',do:[`Primero recto por delante, luego los lados y después redondea las esquinas ${ref('rose')}`,`Mejor con tijera curva ${ref('av')}`],spec:['Tijera curva']},
+ {t:'Patas a tijera',fig:'patas',do:[`Peina el pelo hacia arriba y hacia fuera y recorta todo alrededor ${ref('av')}`,`Quita solo las puntas, y no olvides el interior ${ref('av')}`,`Patas en columnas paralelas ${ref('rose')}`],spec:['Peine fino','Tijera','Tijera de entresacar']},
+ {t:'Línea de la barriga',fig:'vientre',do:[`Sigue la forma natural: lo más largo queda entre las patas delanteras ${ref('rose')}`,`Funde el muslo con la ijada y los costados con la línea de abajo ${ref('rose')}`],spec:['Tijera curva','Tijera de entresacar']},
+ {t:'Cola',fig:'cola',do:[`Funde el nacimiento de la cola con la cola relajada ${ref('av')}`,`Sujétala por la punta e iguala los flecos en semicírculo ${ref('rose')}`],spec:['Tijera curva']},
+ {t:'Ojos y visera',fig:'ojos',do:[`Ángulo de los ojos con tijera de entresacar ${ref('av','rose')}`,`Peina el pelo sobre los ojos y recorta una visera en media luna, de un ángulo al otro ${ref('av')}`],spec:['Tijera de entresacar','Tijera curva']},
+ {t:'Hocico y barba',fig:'hocico',do:[`Con la boca cerrada y el hocico sujeto, recorta lo que cae por delante de la nariz ${ref('av')}`,`Peina la barba hacia abajo y corta un semicírculo del hocico a la oreja ${ref('rose')}`],spec:['Tijera de entresacar','Tijera curva']},
+ {t:'Cabeza',fig:'cabeza',do:[`Peina el pelo a un lado y corta donde empieza la oreja; repite en el otro ${ref('av')}`,`Redondea la cabeza y las mejillas hacia arriba ${ref('av')}`,`Echa la oreja hacia atrás y recorta debajo ${ref('av')}`],spec:['Tijera curva','Peine']},
+ {t:'Orejas',fig:'orejas',do:[`Con la oreja relajada, peina hacia abajo y da forma al borde con tijera curva ${ref('rose','av')}`],spec:['Tijera curva']},
+ {t:'Nuca',fig:'nuca',do:[`Levanta la oreja y funde los lados del cuello ${ref('av')}`,`Con el hocico hacia arriba, recorta recto hacia la cruz, desde varios ángulos ${ref('av')}`],spec:['Tijera']},
+ {t:'Repaso final',fig:'final',do:[`Peina otra vez y repasa las puntas ${ref('av')}`],spec:['Peine','Tijera']}
+];
+const tools=[['Peine de ½″ (unos 13 mm)','Cuerpo y lados de las patas',['av']],['Peine #1 o #0','Cuerpo, según Kathy Rose',['rose','wahl']],['#4','Barriga',['av']],['Tijera curva','Pies, visera, barba, orejas y cola',['rose','av']],['Tijera de entresacar','Ojos, hocico y patas',['av']],['Carda y peine metálico','Cepillado',['dog']],...rTools];
+return {src:SRC,fig,steps,tools,key:'doodle-pasos-hechos',ba:[],blades:[['#15',1.2],['#10',1.5],['#4FC',9.5],['#1',13],['#0',16]],
+ sub:'corto y fácil de mantener',
+ facts:[['Cuerpo',`Peine de ½″ (unos 13 mm) ${ref('av')}`],['Cabeza',`Redondeada, a tijera ${ref('av')}`],['Repetir cada',`6-8 semanas ${ref('dog')}`]],
+ s1:`<h3 class="sub">Qué queda corto y qué queda largo</h3><ul class="list"><li><b>Corto:</b> cuerpo, barriga y parte de atrás de los muslos ${ref('av')}.</li><li><b>Más lleno, a tijera:</b> patas y cabeza ${ref('av')}.</li><li><b>Redondos:</b> pies ${ref('rose')}.</li></ul>
+ <h3 class="sub">Estándar de la raza</h3><p>El doodle es un cruce con caniche y no se ha encontrado un estándar oficial. El tamaño y el tipo de pelo cambian mucho de un perro a otro, así que decide el largo con el cliente.</p>
+ <div class="warn"><b>Largo del cuerpo</b>Amanda Aaron y Brittney Valle usan un peine de ½″ ${ref('av')}. Kathy Rose usa el #1 o el #0 ${ref('rose')}, que en la numeración antigua de Wahl son unos 13 y 16 mm ${ref('wahl')}.</div>
+ <div class="warn"><b>Barriga: mira bien el número</b>La guía habla de «#4» como peine, pero no dice los milímetros ${ref('av')}. La cuchilla #4 de Andis deja unos 9,5 mm ${ref('andis')}. Compruébalo antes de pasarla.</div>`,
+ s2:rIntro(ref,['av','rose'],'dos guías de la revista Groomer to Groomer'),
+ s3:`<li>Hocico: sujétalo con la boca cerrada antes de recortar ${ref('av')}.</li><li>Barriga corta: evita nudos y ayuda a la higiene ${ref('av')}.</li>${SEG(ref)}`,
+ s4:`<div><b>Osito (Teddy)</b><p>Más redondo y con más pelo; pide peluquería cada mes, más o menos ${ref('dog')}.</p></div><div><b>Pelo ondulado, corto</b><p>Cuerpo con el peine #1 o #0 y cuello una medida más corto ${ref('rose')}.</p></div>`,
+ s5:`<p>#15, #10 y #4FC son cuchillas, con las medidas de Andis ${ref('andis')}. #1 y #0 son peines, con las medidas de Wahl ${ref('wahl')}.</p>${NUMPEINE(ref)}`,gl:'<dt>Doodle</dt><dd>Cruce de caniche con otra raza, como el golden (goldendoodle) o el labrador (labradoodle).</dd>'+gCruz+GL.contra+GL.peine+GL.ij+GL.entre+GL.fundir,
+ nota:`Las guías hablan de «doodle» sin decir el cruce ni la talla: ajusta el largo al perro ${ref('av','rose')}. Andis no lo incluye en su tabla de cortes ${ref('andis')}.`,foot:FOOT};
 })();
 
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
