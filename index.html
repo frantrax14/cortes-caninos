@@ -51,6 +51,9 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .hero{background:var(--plum);color:#fff;padding:6px 0 22px;padding-top:max(6px,env(safe-area-inset-top))}
 .hero h1{font-size:clamp(30px,8vw,46px);margin:8px 0 6px}
 .hero>.wrap>p{margin:0 0 14px;color:#e4d4ee}
+.sel{display:block;margin:12px 0}
+.sel span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.sel select{appearance:none;width:100%;max-width:460px;height:52px;border:0;border-radius:14px;padding:0 46px 0 16px;font:600 17px Inter,system-ui,sans-serif;color-scheme:light;color:#22142b;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a5f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:14px}
 .facts div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
 .facts b{display:block;font-size:12px;font-weight:500;color:#e4d4ee}
@@ -2170,11 +2173,15 @@ return {src:SRC,fig,steps,tools,key:'doodle-pasos-hechos',ba:[],blades:[['#15',1
  nota:`Las guías hablan de «doodle» sin decir el cruce ni la talla: ajusta el largo al perro ${ref('av','rose')}. Andis no lo incluye en su tabla de cortes ${ref('andis')}.`,foot:FOOT};
 })();
 
+// Los cortes con el mismo perro («b») comparten una sola tarjeta en la portada y se eligen con el desplegable de la ficha.
+const hermanos=x=>cuts.filter(c=>c.b===x.b);
+const perro=x=>x.n.split(': ')[0];
+const corte=x=>{const c=x.n.split(': ')[1]||x.n;return c[0].toUpperCase()+c.slice(1)};
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const filters=['Todos','Pequeño','Mediano','Grande','Máquina','Tijera','Stripping'];
 let q='',f='Todos';
 const app=document.getElementById('app');
-let CUR=null,KEY='',done=[];
+let CUR=null,KEY='',done=[],selFoco=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 // Diciembre 2026: uñas, oídos y zona higiénica pasan a ser los pasos 1, 2 y 3. Se traducen los pasos ya marcados con el orden anterior.
 try{const K='schnauzer-pasos-hechos';if(localStorage.getItem(K+'-orden')!=='2'){const M=[3,4,0,1,5,6,2];const d=JSON.parse(localStorage.getItem(K)||'[]').map(i=>i<7?M[i]:i);localStorage.setItem(K,JSON.stringify(d));localStorage.setItem(K+'-orden','2')}}catch(e){}
@@ -2193,10 +2200,15 @@ const legend=k=>(CUR.fig[k].img?'':'<p class="nofigt">En la foto se marcará:</p
 function list(){
  const s=norm(q);
  const r=cuts.filter(x=>(f==='Todos'||x.t.includes(f))&&(!s||norm(x.n+' '+x.b+' '+x.t.join(' ')).includes(s)));
- document.getElementById('res').innerHTML=r.map(x=>`<a class="card${x.img?'':' off'}" href="#${x.id}">
-  <div class="ph">${x.img?`<img src="${x.img}" alt="${x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>
-  <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${x.img?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación'}</span></div></a>`).join('')||'<p>No hay cortes con esa búsqueda.</p>';
- document.getElementById('cnt').textContent=r.length+(r.length===1?' corte':' cortes');
+ const g=r.filter((x,i)=>r.findIndex(y=>y.b===x.b)===i);
+ document.getElementById('res').innerHTML=g.map(x=>{
+  const h=hermanos(x),v=h.length>1,ci=h.filter(c=>c.img).length,img=x.img||(h.find(c=>c.img)||{}).img;
+  const estado=v&&ci&&ci<h.length?`${ci} de ${h.length} cortes con fotos`:ci?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación';
+  const nombres=h.map(c=>corte(c).replace(/^Corte /,''));
+  return `<a class="card${img?'':' off'}" href="#${x.id}">
+  <div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>
+  <div class="tx"><h3>${v?perro(x):x.n}</h3><small>${v?`${h.length} cortes: ${nombres.length>4?nombres.slice(0,3).join(', ')+` y ${nombres.length-3} más`:nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1)}`:x.b}</small><span class="ok">${estado}</span></div></a>`}).join('')||'<p>No hay cortes con esa búsqueda.</p>';
+ document.getElementById('cnt').textContent=`${g.length} ${g.length===1?'ficha':'fichas'} · ${r.length} ${r.length===1?'corte':'cortes'}`;
 }
 
 function home(){
@@ -2226,12 +2238,12 @@ function progress(){
 }
 
 function ficha(x){
- const F=FICHAS[x.id];CUR=F;KEY=F.key;
+ const F=FICHAS[x.id],H=hermanos(x);CUR=F;KEY=F.key;
  done=[];try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){done=[]}
  const steps=F.steps,ref=mkref(F.src),SK=Object.keys(F.src),mx=Math.max(...F.blades.map(b=>b[1]));
  const S=[['s1','Antes y después'],['s2','Paso a paso'],['s3','Seguridad'],['s4','Variantes'],['s5','Cuchillas'],['s6','Herramientas'],['s7','Fuentes']];
  app.innerHTML=`<div class="hero"><div class="wrap"><a class="back" href="#">← Todos los cortes</a>
- <h1>${x.n}</h1><p>${x.b} · ${F.sub}</p>
+ ${H.length>1?`<h1>${perro(x)}</h1><label class="sel"><span>Elige el corte (${H.length})</span><select id="corte">${H.map(c=>`<option value="${c.id}"${c===x?' selected':''}>${corte(c)}</option>`).join('')}</select></label><p>${F.sub[0].toUpperCase()+F.sub.slice(1)}</p>`:`<h1>${x.n}</h1><p>${x.b} · ${F.sub}</p>`}
  ${F.ba.length?`<div class="ba" id="ba"><img src="${F.ba[1]}" alt="Después del corte" width="1280" height="720"><div class="top" id="bat"><img src="${F.ba[0]}" alt="Antes del corte" width="1280" height="720"></div><span class="bar" id="bab"></span><span class="lab" style="left:10px">Antes</span><span class="lab" style="right:10px">Después</span><input type="range" min="0" max="100" value="50" id="bar" aria-label="Comparar antes y después"></div>
  <p class="bahint">Desliza sobre la foto para comparar el antes y el después. Toca cualquier otra foto (⤢) para ampliarla. Fotos generadas con IA, orientativas.</p>`:'<p class="bahint">Las fotos de esta ficha están pendientes.</p>'}
  <div class="facts">${F.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div></div>
@@ -2262,6 +2274,11 @@ ${F.gl}</dl></section>
  <div class="warn"><b>Qué no se ha incluido</b>${F.nota}</div></section>
  <footer>${F.foot}</footer></div>`;
  scrollTo(0,0);
+ // Cambiar de corte no añade pasos al historial: «atrás» vuelve a la portada.
+ const sel=document.getElementById('corte');
+ if(sel)sel.addEventListener('change',()=>{selFoco=true;location.replace('#'+sel.value)});
+ if(sel&&selFoco)sel.focus({preventScroll:true});
+ selFoco=false;
  const ba=document.getElementById('bar'),bt=document.getElementById('bat'),bb=document.getElementById('bab');
  if(ba){const setBa=()=>{bt.style.clipPath=`inset(0 ${100-ba.value}% 0 0)`;bb.style.left=ba.value+'%'};
  ba.addEventListener('input',setBa);setBa()}
