@@ -86,7 +86,7 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
   `facts` y los textos de cada pestaña (`s1` … `s5`, `gl` glosario, `nota` «Qué no se ha incluido»,
   `foot`). Dentro de cada ficha, `ref('clave', …)` pone las citas `[n]` según el orden de sus fuentes.
 - **Varios cortes de un mismo perro (lo pidió la dueña):** los `cuts` con el mismo texto en `b` salen en una sola tarjeta de la
-  portada, y dentro de la ficha se cambia de corte con el desplegable «Elige el corte». Para añadir otro corte a un perro, usar
+  portada, con un desplegable justo debajo del nombre que abre el corte elegido; dentro de la ficha hay otro para cambiar de corte. Para añadir otro corte a un perro, usar
   exactamente el mismo `b` y un nombre `n` con la forma «Perro: corte tal». Cada corte guarda sus propios pasos hechos.
 - `ficha(x)` pinta cualquier ficha con el mismo aspecto; `route()` elige según el `#` de la dirección.
 - **Para añadir una ficha:** copiar el bloque `FICHAS.maltes=(()=>{…})();`, cambiar los datos y añadir

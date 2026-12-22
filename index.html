@@ -54,6 +54,10 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .sel{display:block;margin:12px 0}
 .sel span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .sel select{appearance:none;width:100%;max-width:460px;height:52px;border:0;border-radius:14px;padding:0 46px 0 16px;font:600 17px Inter,system-ui,sans-serif;color-scheme:light;color:#22142b;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a5f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px}
+.card .ir{display:block;color:inherit;text-decoration:none}
+.card .ir h3{padding:10px 12px 0}
+.elige{appearance:none;width:100%;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 34px 0 12px;font:600 16px Inter,system-ui,sans-serif;color:var(--ink);text-overflow:ellipsis;cursor:pointer;background:var(--plum2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5a5f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/20px}
+.elige option{background:var(--card);color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:14px}
 .facts div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
 .facts b{display:block;font-size:12px;font-weight:500;color:#e4d4ee}
@@ -2204,10 +2208,12 @@ function list(){
  document.getElementById('res').innerHTML=g.map(x=>{
   const h=hermanos(x),v=h.length>1,ci=h.filter(c=>c.img).length,img=x.img||(h.find(c=>c.img)||{}).img;
   const estado=v&&ci&&ci<h.length?`${ci} de ${h.length} cortes con fotos`:ci?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación';
-  const nombres=h.map(c=>corte(c).replace(/^Corte /,''));
-  return `<a class="card${img?'':' off'}" href="#${x.id}">
-  <div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>
-  <div class="tx"><h3>${v?perro(x):x.n}</h3><small>${v?`${h.length} cortes: ${nombres.length>4?nombres.slice(0,3).join(', ')+` y ${nombres.length-3} más`:nombres.slice(0,-1).join(', ')+' y '+nombres.at(-1)}`:x.b}</small><span class="ok">${estado}</span></div></a>`}).join('')||'<p>No hay cortes con esa búsqueda.</p>';
+  const foto=`<div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>`;
+  if(!v)return `<a class="card${img?'':' off'}" href="#${x.id}">${foto}
+  <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${estado}</span></div></a>`;
+  return `<div class="card${img?'':' off'}"><a class="ir" href="#${x.id}">${foto}<h3>${perro(x)}</h3></a>
+  <div class="tx"><select class="elige" aria-label="Elige el corte de ${perro(x)}"><option value="" selected disabled hidden>Cortes (${h.length})</option>${h.map(c=>`<option value="${c.id}">${corte(c)}</option>`).join('')}</select><span class="ok">${estado}</span></div></div>`}).join('')||'<p>No hay cortes con esa búsqueda.</p>';
+ document.querySelectorAll('.elige').forEach(e=>e.addEventListener('change',()=>{if(e.value)location.hash=e.value}));
  document.getElementById('cnt').textContent=`${g.length} ${g.length===1?'ficha':'fichas'} · ${r.length} ${r.length===1?'corte':'cortes'}`;
 }
 
