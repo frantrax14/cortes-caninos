@@ -40,7 +40,6 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .card .ph{aspect-ratio:1/1;position:relative;background:var(--plum2);display:grid;place-items:center}
 .card .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 50%;display:block}
 .card .ph em{font-style:normal;color:var(--soft);font-size:13px;text-align:center;padding:0 12px}
-.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px}
 .card .tx{padding:10px 12px 14px}
 .card h3{font-size:18px}
 .card small{display:block;color:var(--soft);font-size:13px;line-height:1.35;margin-top:4px}
@@ -78,7 +77,6 @@ header.top p{margin:6px 0 16px;color:#e4d4ee}
 .fig img{display:block;width:100%;height:auto}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .zoom{position:absolute;left:8px;top:8px;width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.6);color:#fff;font-size:18px;border-radius:50%}
-.ai{font-size:12px;color:var(--soft);margin:6px 2px 0}
 .legend{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 .legend li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.4}
 .legend i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:14px}
@@ -100,7 +98,6 @@ section h3.sub{font-size:20px;margin:22px 0 10px}
 .step.done{background:var(--done)}
 .step .fig{border-radius:0}
 .step .bd{padding:14px 16px 16px}
-.step .ai{margin:0 0 6px}
 .step h3{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .n{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:15px;font-family:Inter,sans-serif}
 .step.done .n{background:#1e8a4c}
@@ -300,7 +297,7 @@ return {src:SRC,fig,steps,tools,blades,key:'schnauzer-pasos-hechos',ba:['img/s-a
  <dt>Tijera de entresacar</dt><dd>Tijera con dientes en una hoja; sirve para fundir el corte de máquina con el pelo largo.</dd>
  <dt>Carda</dt><dd>Cepillo de púas metálicas finas (slicker) para desenredar.</dd>`,
  nota:`Ninguna fuente consultada da una medida exacta para la profundidad de la «V» del cuello ni para la línea del costado sobre el codo, así que no se indican. Tampoco se indica el depilado del pelo del oído: es una práctica sobre la que conviene consultar al veterinario.`,
- foot:`Fuentes consultadas en diciembre de 2026. Fotos generadas con IA: las marcas y los textos son los que valen.`};
+ foot:`Fuentes consultadas en diciembre de 2026.`};
 })();
 FICHAS.maltes=(()=>{
 const SRC={
@@ -420,7 +417,7 @@ return {src:SRC,fig,steps,tools,key:'maltes-pasos-hechos',ba:['img/m-antes.jpg',
  <dt>Tijera de entresacar</dt><dd>Tijera con dientes en una hoja; sirve para fundir zonas y borrar las marcas de la máquina.</dd>
  <dt>Tijera curva</dt><dd>Tijera con las hojas curvadas; ayuda a redondear pies, cola, cara y orejas.</dd>`,
  nota:`Ninguna fuente profesional consultada dice cada cuántas semanas repetir el corte cachorro del maltés, así que no se indica; solo se da la frecuencia del baño ${ref('ag')}. Tampoco se indica qué peine exacto usar en la cabeza y las patas, porque las fuentes no dan una medida. No se incluyen productos concretos para las manchas de lágrimas ni el depilado del pelo del oído: son temas para consultar al veterinario.`,
- foot:'Fuentes consultadas en diciembre de 2026. Fotos generadas con IA: las marcas y los textos son los que valen.'};
+ foot:'Fuentes consultadas en diciembre de 2026.'};
 })();
 
 FICHAS.osito=(()=>{
@@ -2208,7 +2205,7 @@ function list(){
  document.getElementById('res').innerHTML=g.map(x=>{
   const h=hermanos(x),v=h.length>1,ci=h.filter(c=>c.img).length,img=x.img||(h.find(c=>c.img)||{}).img;
   const estado=v&&ci&&ci<h.length?'':ci?'Ficha completa':FICHAS[x.id]?'Texto listo, faltan las fotos':'En preparación';
-  const foto=`<div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}"><span class="tag">Foto IA</span>`:'<em>Foto pendiente</em>'}</div>`;
+  const foto=`<div class="ph">${img?`<img src="${img}" alt="${v?perro(x):x.n}">`:'<em>Foto pendiente</em>'}</div>`;
   if(!v)return `<a class="card${img?'':' off'}" href="#${x.id}">${foto}
   <div class="tx"><h3>${x.n}</h3><small>${x.b}</small><span class="ok">${estado}</span></div></a>`;
   return `<div class="card${img?'':' off'}"><a class="ir" href="#${x.id}">${foto}<h3>${perro(x)}</h3></a>
@@ -2251,7 +2248,7 @@ function ficha(x){
  app.innerHTML=`<div class="hero"><div class="wrap"><a class="back" href="#">← Todos los cortes</a>
  ${H.length>1?`<h1>${perro(x)}</h1><label class="sel"><span>Elige el corte (${H.length})</span><select id="corte">${H.map(c=>`<option value="${c.id}"${c===x?' selected':''}>${corte(c)}</option>`).join('')}</select></label><p>${F.sub[0].toUpperCase()+F.sub.slice(1)}</p>`:`<h1>${x.n}</h1><p>${x.b} · ${F.sub}</p>`}
  ${F.ba.length?`<div class="ba" id="ba"><img src="${F.ba[1]}" alt="Después del corte" width="1280" height="720"><div class="top" id="bat"><img src="${F.ba[0]}" alt="Antes del corte" width="1280" height="720"></div><span class="bar" id="bab"></span><span class="lab" style="left:10px">Antes</span><span class="lab" style="right:10px">Después</span><input type="range" min="0" max="100" value="50" id="bar" aria-label="Comparar antes y después"></div>
- <p class="bahint">Desliza sobre la foto para comparar el antes y el después. Toca cualquier otra foto (⤢) para ampliarla. Fotos generadas con IA, orientativas.</p>`:'<p class="bahint">Las fotos de esta ficha están pendientes.</p>'}
+ <p class="bahint">Desliza sobre la foto para comparar el antes y el después. Toca cualquier otra foto (⤢) para ampliarla.</p>`:'<p class="bahint">Las fotos de esta ficha están pendientes.</p>'}
  <div class="facts">${F.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div></div>
  <nav class="tabs"><div class="wrap">${S.map((s,i)=>`<a href="#${x.id}" data-s="${s[0]}"${i?'':' class="on"'}>${s[1]}</a>`).join('')}</div></nav>
  <div class="wrap">
@@ -2262,7 +2259,7 @@ ${F.s1}
  <section id="s2"><h2>Paso a paso</h2>
 ${F.s2}
  <div class="prog"><div class="tr"><i id="pi"></i></div><b id="pb"></b><button id="rst">Reiniciar</button></div>
- ${steps.map((s,i)=>`<article class="step${done.includes(i)?' done':''}" id="p${i}">${figure(s.fig)}<div class="bd">${F.fig[s.fig].img?'<p class="ai">Foto generada con IA, orientativa</p>':''}<h3><span class="n">${i+1}</span>${s.t}</h3>
+ ${steps.map((s,i)=>`<article class="step${done.includes(i)?' done':''}" id="p${i}">${figure(s.fig)}<div class="bd"><h3><span class="n">${i+1}</span>${s.t}</h3>
  ${legend(s.fig)}<ul class="do">${s.do.map(d=>`<li>${d}</li>`).join('')}</ul>
  <div class="spec">${s.spec.map(p=>`<span>${p}</span>`).join('')}</div>
  <label class="chk"><input type="checkbox" data-i="${i}"${done.includes(i)?' checked':''}> Hecho</label></div></article>`).join('')}

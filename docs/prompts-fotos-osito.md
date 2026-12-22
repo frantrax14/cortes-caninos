@@ -6,7 +6,7 @@ Modelo `gpt-image-2.5-sunburst`, una variación por foto. Igual que en el malté
 
 **Coste estimado (22 dic 2026):** 190 créditos la foto final (comprobado con `estimate_only`) y unos 433 cada una de las otras 19 (precio del maltés), unos 8.400 en total, sin contar repeticiones. Volver a comprobarlo con `estimate_only` antes de generar.
 
-Al terminar: guardar cada foto en `img/`, añadir `img` y las coordenadas de las marcas en `FICHAS.osito`, poner las dos fotos en `ba`, `img:'img/osito-final.jpg'` en `cuts`, decir en `foot` que las fotos son de IA y ejecutar `python3 build-sw.py`.
+Al terminar: guardar cada foto en `img/`, añadir `img` y las coordenadas de las marcas en `FICHAS.osito`, poner las dos fotos en `ba`, `img:'img/osito-final.jpg'` en `cuts` y ejecutar `python3 build-sw.py`.
 
 ## Foto final — `osito-final.jpg` (sin referencia; luego sirve de referencia)
 
