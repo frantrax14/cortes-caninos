@@ -75,8 +75,8 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
 
 - `cuts`: la galería de la portada. Los cortes sin `img` salen como «Foto pendiente» y su ficha como
   «En preparación». Pendientes: cachorro y león (genéricos, de varias razas).
-- `FICHAS[id]`: una entrada por ficha con el texto hecho. Con fotos: `schnauzer` y `maltes`. Sin fotos todavía
-  (la dueña lo pidió así el 22 dic. 2026): `habanero`, `maltes-asiatico`, `osito` (caniche, corte Teddy),
+- `FICHAS[id]`: una entrada por ficha con el texto hecho. Con fotos: `schnauzer`, `maltes` y `maltes-asiatico` (este aprovecha 5 fotos `m-*.jpg` del corte cachorro). Sin fotos todavía
+  (la dueña lo pidió así el 22 dic. 2026): `habanero`, `osito` (caniche, corte Teddy),
   `caniche-asiatico`, `yorkshire`, `yorkshire-asiatico`, `westie` y nueve del caniche gigante (`gigante-cordero`, `-teddy`,
   `-deportivo`, `-cachorro`, `-moderno`, `-aleman`, `-holandes`, `-continental`, `-ingles`; la dueña elegirá cuáles usa),
   y las razas más habituales: `shihtzu`, `bichon`, `lhasa`, `pomerania`, `cavalier`, `cocker-americano`, `cocker-ingles`, `perro-agua`, `golden` y `doodle`
@@ -124,7 +124,7 @@ de detalle, mismo estilo de fotos y mismas reglas. Habla con ella en español, s
   `estimate_only`. No repetir una generación para reintentar: cobra otra vez.
 - **Archivos:** los PNG originales van fuera del repositorio. Aquí solo van los JPG en `img/`,
   con nombres `<prefijo>-<paso>.jpg` (schnauzer: `s-*.jpg` y `schnauzer-final.jpg`; maltés: `m-*.jpg` y
-  `maltes-final.jpg`). Los prompts de cada ficha están en `docs/prompts-fotos-<raza>.md`.
+  `maltes-final.jpg`; maltés asiático: `ma-*.jpg`). Los prompts de cada ficha están en `docs/prompts-fotos-<raza>.md`.
 
 ## Funcionar sin internet y publicar
 
