@@ -53,7 +53,9 @@ Use the reference image for the dog's identity: the exact same small pure white 
 
 ## Ojos y entrecejo — `ma-entrecejo.jpg` (referencia: foto final)
 
-Use the reference image for the dog's identity: the exact same small pure white Maltese (same face, black nose, dark eyes, size). Photorealistic photo in a professional grooming salon. Close-up of the face from the front, with a simple topknot without bow. The groomer supports the chin with one hand and with the other uses a very small cordless trimmer on the short area between the two eyes, at the top of the muzzle, clearing only that small spot, with the blade pointing away from the eyes. Muzzle hair still full. The dog is calm. Sharp detail, soft background. No text.
+Segunda versión. La primera pedía solo «the blade pointing away from the eyes» y la máquina salió pegada al ojo.
+
+Use the reference image for the dog's identity: the exact same small pure white Maltese (same face, black nose, dark eyes, size). Photorealistic photo in a professional grooming salon. Symmetrical close-up of the face looking straight at the camera, with a simple topknot without bow. Both dark eyes are fully open, completely visible and unobstructed: nothing touches, covers or comes near either eye. A groomer's hand comes from above, over the top of the head, holding a very small, slim, pen-sized cordless trimmer upright on the exact vertical centre line of the face, halfway between the two eyes, with its handle going straight up along the middle of the forehead. Its tiny narrow blade, much narrower than the gap between the eyes, points straight down towards the nose and rests on the short hair at the very top of the muzzle, midway between the eyes. The other hand gently supports the chin from below. There is clear space of white hair between the trimmer and each eye. Muzzle hair still full. The dog is calm. Sharp detail, soft background. No text.
 
 ## Hocico — `ma-hocico.jpg` (referencia: foto final)
 
